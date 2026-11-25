@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import '@/styles/content.css'
 import '@/styles/help.css'
+import '@/styles/pg-app.css'
+import { Canvas } from '@/components/canvas'
 import { Icon } from '@/components/Icon'
 import HelpFeedback from '@/components/content/HelpFeedback'
 import { href, CONTACT_EMAIL } from '@/data/site'
@@ -38,14 +40,17 @@ export default async function HelpArticlePage({ params }: P) {
   const related = HELP.filter((h) => h.slug !== a.slug && !h.legal && (h.topic === a.topic || h.audience === a.audience)).slice(0, 4)
   const c = ctaFor(a)
   return (
-    <div className="wrap">
+    <>
       <JsonLd data={articleLd({ title: a.title, description: a.summary, path: `/help/${a.slug}`, date: '2026-11-01' })} />
-      <Breadcrumbs lang={lang} items={[{ name: 'Help center', path: '/help' }, { name: a.title, path: `/help/${a.slug}` }]} />
-      <header className="ha-head">
-        <p className="ha-tags"><span className="ha-topic">{a.legal ? 'Legal' : a.topic}</span><span>For {a.audience.toLowerCase()}</span><span>· {Math.max(1, Math.round(a.body.join(' ').split(' ').length / 200))} min read</span></p>
-        <h1 className="h2">{a.title}</h1>
-        <p className="ha-sum">{a.summary}</p>
-      </header>
+      <Canvas tone="navy" className="cv--hero pa-hero pa-arthero">
+        <Breadcrumbs lang={lang} items={[{ name: 'Help center', path: '/help' }, { name: a.title, path: `/help/${a.slug}` }]} />
+        <header className="ha-head">
+          <p className="ha-tags"><span className="ha-topic">{a.legal ? 'Legal' : a.topic}</span><span>For {a.audience.toLowerCase()}</span><span>· {Math.max(1, Math.round(a.body.join(' ').split(' ').length / 200))} min read</span></p>
+          <h1 className="pa-arth">{a.title}</h1>
+          <p className="ha-sum">{a.summary}</p>
+        </header>
+      </Canvas>
+      <Canvas label="Article">
       <div className="ct-post ha-post">
         <article className="ha-body">
           {a.legal ? a.body.map((p, i) => <p key={i}>{p}</p>) : (
@@ -71,6 +76,7 @@ export default async function HelpArticlePage({ params }: P) {
           <Link className="tlink" style={{ justifySelf: 'start' }} href={href(lang, '/help')} prefetch={false}>All help articles</Link>
         </aside>
       </div>
-    </div>
+      </Canvas>
+    </>
   )
 }

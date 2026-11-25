@@ -1,9 +1,12 @@
-// Connect your AI: use MegaEvolution from Claude, ChatGPT, Cursor or Gemini. Plus the AI-native app teaser.
+// Connect your AI on the canvas shell: navy hero with the chat demo, setup steps, a split
+// (always asks you first | what it can do), the navy AI-native app teaser, FAQ.
 import '@/styles/content.css'
 import '@/styles/connect-ai.css'
+import '@/styles/pg-product.css'
 import { pageMeta } from '@/lib/seo'
-import { Breadcrumbs, RoadmapTag, StickyCta, SectionHead } from '@/components/ui'
-import { Icon } from '@/components/Icon'
+import { Breadcrumbs, RoadmapTag, StickyCta } from '@/components/ui'
+import { Canvas, CanvasSplit, CvHead } from '@/components/canvas'
+import { Icon, Arrow } from '@/components/Icon'
 import { WaitlistForm } from '@/components/forms'
 import { CopyUrl } from '@/components/content/Interactive'
 import { ChatDemo, SetupSteps } from '@/components/content/ConnectAi'
@@ -39,62 +42,66 @@ export default async function ConnectAi({ params }: P) {
   const { lang } = await params
   return (
     <>
-      <div className="wrap"><Breadcrumbs lang={lang} items={[{ name: 'Connect your AI', path: '/connect-ai' }]} /></div>
-
-      <section className="cai-hero on-dark">
-        <div className="wrap cai-hero__grid">
-          <div className="cai-hero__copy">
-            <p className="eyebrow">Connect your AI <span className="tag tag--accent">New</span> <RoadmapTag status="live" /></p>
-            <h1 className="h1">Run MegaEvolution<span className="it">from the chat you already use.</span></h1>
-            <p className="lede">Add one connector to Claude, ChatGPT, Cursor or Gemini. Then ask in plain words: find creators, check orders, draft replies.</p>
-            <div className="cai-url">
+      <Canvas tone="navy" className="cv--hero on-dark pg-hero" label="Connect your AI">
+        <Breadcrumbs lang={lang} items={[{ name: 'Connect your AI', path: '/connect-ai' }]} />
+        <div className="pg-hero__top">
+          <div className="cv-head cv-head--solo">
+            <div>
+              <p className="cv-k pg-k">Connect your AI <span className="tag tag--accent">New</span> <RoadmapTag status="live" /></p>
+              <h1>Run MegaEvolution<span className="it">from the chat you already use.</span></h1>
+            </div>
+          </div>
+          <div className="cv-side">
+            <h2>One connector.<span className="it">Every AI app.</span></h2>
+            <p>Add it to Claude, ChatGPT, Cursor or Gemini. Then ask in plain words: find creators, check orders, draft replies.</p>
+            <div className="cai-url pg-url">
               <span className="cai-url__k">Connector URL</span>
               <CopyUrl source="hero" />
             </div>
-            <ul className="cai-works" aria-label="Works with">
-              <li>Works with</li><li>Claude</li><li>ChatGPT</li><li>Cursor</li><li>Gemini</li><li>any MCP app</li>
-            </ul>
+            <div className="cv-side__btns">
+              <a className="btn" href="#connect" data-cta="connect_ai_hero_setup">Set it up in two minutes<Arrow /></a>
+            </div>
           </div>
+        </div>
+        <div className="pg-cai-visual">
           <ChatDemo />
+          <ul className="cai-works pg-works" aria-label="Works with">
+            <li>Works with</li><li>Claude</li><li>ChatGPT</li><li>Cursor</li><li>Gemini</li><li>any MCP app</li>
+          </ul>
         </div>
-      </section>
+      </Canvas>
 
-      <section className="wrap sec" id="connect">
-        <SectionHead eyebrow="Set it up" title="Four steps.|About two minutes.">Pick your AI app. The connector URL is the same everywhere.</SectionHead>
+      <Canvas id="connect" label="Set it up">
+        <CvHead eyebrow="Set it up" title="Four steps.|About two minutes.">Pick your AI app. The connector URL is the same everywhere.</CvHead>
         <SetupSteps />
-      </section>
+      </Canvas>
 
-      <section className="wrap sec cai-trust" aria-label="What the connector can do">
-        <div className="cai-can">
-          <p className="eyebrow">What it can do</p>
-          <h2 className="h3">Everything your account can, by asking.</h2>
-          <ul>{CAN.map(([i, t, d]) => <li key={t}><span><Icon name={i} size={18} /></span><b>{t}</b><small>{d}</small></li>)}</ul>
-        </div>
-        <div className="cai-asks on-dark">
-          <span className="cai-asks__ico"><Icon name="shield" size={24} /></span>
-          <h2 className="h3">Always asks you first</h2>
-          <ul>{ASKS.map((a) => <li key={a}><Icon name="lock" size={15} />{a}</li>)}</ul>
-          <p>The connector acts as you. It sees only what your account sees, and important actions wait for your approval on MegaEvolution.</p>
-        </div>
-      </section>
+      <CanvasSplit>
+        <Canvas tone="navy" className="on-dark" label="Always asks you first">
+          <CvHead eyebrow="Your approval" title="It always asks|you first." />
+          <ul className="pg-asks">{ASKS.map((a) => <li key={a}><span><Icon name="lock" size={15} /></span>{a}</li>)}</ul>
+          <p className="pg-split__p">The connector acts as you. It sees only what your account sees, and important actions wait for your approval on MegaEvolution.</p>
+        </Canvas>
+        <Canvas label="What it can do">
+          <p className="cv-k">What it can do</p>
+          <ul className="pg-can">{CAN.map(([i, t, d]) => <li key={t}><span><Icon name={i} size={18} /></span><div><b>{t}</b><small>{d}</small></div></li>)}</ul>
+        </Canvas>
+      </CanvasSplit>
 
-      <section className="wrap sec" id="app">
-        <div className="cai-app">
-          <div className="cai-app__copy">
-            <p className="eyebrow">Coming next <RoadmapTag status="planned" /></p>
-            <h2 className="h2">An AI manager for every creator,<span className="it">and a brand dashboard you run by chat.</span></h2>
-            <div className="cai-app__form"><WaitlistForm source="ai_native_app" /></div>
-          </div>
-          <div className="cai-app__two">
+      <Canvas tone="navy" id="app" className="on-dark" label="Coming next">
+        <CvHead eyebrow="Coming next" title="An AI manager for creators.|A dashboard you run by chat.">Join the waitlist and we’ll invite you to the first version. <RoadmapTag status="planned" /></CvHead>
+        <div className="pg-app">
+          <div className="pg-app__two">
             <div><Icon name="user" size={20} /><b>For creators</b><small>Answers brand requests, keeps your rates current and chases approvals.</small></div>
             <div><Icon name="building" size={20} /><b>For brands</b><small>Ask for a campaign, get a shortlist, approve drafts and read the report in one chat.</small></div>
           </div>
+          <div className="cv-panel cv-panel--white pg-app__form"><WaitlistForm source="ai_native_app" /></div>
         </div>
-      </section>
+      </Canvas>
 
-      <section className="wrap sec">
+      <Canvas label="FAQ">
         <FaqCards lang={lang} items={FAQ} title="Before you|connect." />
-      </section>
+      </Canvas>
       <StickyCta lang={lang} to="#connect" cta="connect_ai" label="Connect your AI" />
     </>
   )

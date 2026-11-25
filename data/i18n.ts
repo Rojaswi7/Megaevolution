@@ -9,7 +9,7 @@ const en = {
   searchPlaceholder: 'Search creators, tools, help…',
   login: 'Log in',
   signup: 'Sign up',
-  request: 'Request a campaign',
+  request: 'Explore your campaign options',
   searchCreators: 'Search creators',
   menu: 'Menu',
   close: 'Close',

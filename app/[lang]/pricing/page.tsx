@@ -1,13 +1,16 @@
-// All plans in one place: tools, Studio (one-time + Plus / Max), audience analytics access,
-// pay-per-use and enterprise. Every value comes from data/pricing.ts.
+// All plans in one place, on the canvas shell: navy hero with the price-at-a-glance card, tool
+// plans, navy Studio prices, audience analytics access, a navy enterprise close, FAQ.
+// Every value comes from data/pricing.ts.
 import '@/styles/tools.css'
 import '@/styles/studio.css'
 import '@/styles/pricing.css'
+import '@/styles/pg-product.css'
 import { CTA } from '@/data/site'
 import { TOOL_PLANS, STUDIO, STUDIO_SUBSCRIPTIONS, ANALYTICS_LIMITS, isTBD } from '@/data/pricing'
 import { PRICING_FAQ } from '@/data/faq'
 import { pageMeta, productLd, offerLd, abs } from '@/lib/seo'
-import { Cta, TLink, SectionHead, Breadcrumbs, JsonLd, RoadmapTag, StickyCta } from '@/components/ui'
+import { Breadcrumbs, JsonLd, RoadmapTag, StickyCta } from '@/components/ui'
+import { Canvas, CvHead, ArrowCta, CvCta } from '@/components/canvas'
 import { Icon, Arrow } from '@/components/Icon'
 import { Money } from '@/components/Money'
 import PlanTable from '@/components/tools/PlanTable'
@@ -46,36 +49,40 @@ export default async function Pricing({ params }: P) {
         productLd({ name: 'Video Editing Studio', description: 'Edited short and long videos, ordered online.', path: '/video-editing', offers: STUDIO.products.map((p) => ({ ...offerLd(p.price, 'USD', abs('/video-editing/checkout')), name: p.name })) }),
       ]} />
 
-      <div className="wrap"><Breadcrumbs lang={lang} items={[{ name: 'Pricing', path: '/pricing' }]} /></div>
-
-      <section className="pr-hero on-dark">
-        <div className="wrap pr-hero__grid">
-          <div className="pr-hero__copy">
-            <p className="eyebrow">Pricing</p>
-            <h1 className="h1">Every price,<span className="it">on one page.</span></h1>
-            <p className="lede">Searching creators is free. You pay for tools, edited videos and deeper audience data. Numbers marked TBD are still being set.</p>
-          </div>
-          <div className="pr-glance">
-            <div className="pr-glance__free">
-              <span className="pr-glance__badge">Free</span>
-              <p><b>Search every creator, open profiles and rates, save lists.</b> No card, no trial clock.</p>
+      <Canvas tone="navy" className="cv--hero on-dark pg-hero" label="Pricing">
+        <Breadcrumbs lang={lang} items={[{ name: 'Pricing', path: '/pricing' }]} />
+        <div className="pg-hero__top">
+          <CvHead as="h1" eyebrow="Pricing" title="Every price,|on one page." />
+          <div className="cv-side">
+            <h2>Searching is free.<span className="it">Pay for what you run.</span></h2>
+            <p>Tools, edited videos and deeper audience data each have their own price. Numbers marked TBD are still being set.</p>
+            <div className="cv-side__btns">
+              <a className="btn" href="#tools" data-cta="pricing_hero_choose_plan">{CTA.plan}<Arrow /></a>
+              <ArrowCta lang={lang} to="/video-editing/checkout" cta="pricing_hero_order_video" ghost>{CTA.video}</ArrowCta>
             </div>
-            <ul aria-label="On this page">
-              {glance.map((g) => (
-                <li key={g.k}><a href={g.to} data-cta={`pricing_jump_${g.to.slice(1)}`}><span className="pr-glance__k">{g.k}</span><b>{g.v}</b><Arrow size={14} /></a></li>
-              ))}
-            </ul>
           </div>
         </div>
-      </section>
+        <div className="pr-glance pg-glance">
+          <div className="pr-glance__free">
+            <span className="pr-glance__badge">Free</span>
+            <p><b>Search every creator, open profiles and rates, save lists.</b> No card, no trial clock.</p>
+          </div>
+          <ul aria-label="On this page">
+            {glance.map((g) => (
+              <li key={g.k}><a href={g.to} data-cta={`pricing_jump_${g.to.slice(1)}`}><span className="pr-glance__k">{g.k}</span><b>{g.v}</b><Arrow size={14} /></a></li>
+            ))}
+          </ul>
+        </div>
+      </Canvas>
 
-      <section className="wrap pr-sec" id="tools">
-        <SectionHead eyebrow="Tools" title="Tool plans.|Start free.">AI Listup, Performance Report, AI Video Edit, Script Studio and, soon, Creator Commerce Data. <RoadmapTag status="planned" /></SectionHead>
+      <Canvas id="tools" label="Tool plans">
+        <CvHead eyebrow="Tools" title="Tool plans.|Start free.">AI Listup, Performance Report, AI Video Edit, Script Studio and, soon, Creator Commerce Data. <RoadmapTag status="planned" /></CvHead>
         <PlanTable lang={lang} source="pricing" />
-      </section>
+        <CvCta lang={lang} to="/signup?plan=free" cta="pricing_tools_start_free" label={CTA.startFree} note="No card needed. Upgrade when you run campaigns every month." dark />
+      </Canvas>
 
-      <section className="wrap pr-sec" id="studio">
-        <SectionHead eyebrow="Video Editing Studio" title="Pay per video,|or subscribe.">Order online by card. Bundles of several videos cost less. <RoadmapTag status="dev" /></SectionHead>
+      <Canvas tone="navy" id="studio" className="on-dark" label="Video Editing Studio">
+        <CvHead eyebrow="Video Editing Studio" title="Pay per video,|or subscribe.">Order online by card. Bundles of several videos cost less. <RoadmapTag status="dev" /></CvHead>
         <div className="pr-studio">
           <div className="pr-once">
             <p className="tl-k">One-time order</p>
@@ -89,7 +96,7 @@ export default async function Pricing({ params }: P) {
               <span><b>Extra revision</b><Money usd={STUDIO.paidRevision} /></span>
             </div>
             <small className="pr-once__note">{n(STUDIO.freeRevisions)} revisions included. Bundles apply at checkout.</small>
-            <Cta lang={lang} to="/video-editing/checkout" cta="pricing_order_video" block>{CTA.video}</Cta>
+            <ArrowCta lang={lang} to="/video-editing/checkout" cta="pricing_order_video" dark>{CTA.video}</ArrowCta>
           </div>
           {STUDIO_SUBSCRIPTIONS.map((s) => {
             const rec = 'recommended' in s && s.recommended
@@ -103,16 +110,16 @@ export default async function Pricing({ params }: P) {
                   <li><Icon name="check" size={16} />{pct(s.saving)} off every video</li>
                   <li><Icon name="check" size={16} />Change or cancel any time</li>
                 </ul>
-                <Cta lang={lang} to={`/video-editing/checkout?plan=${s.id}`} cta={`pricing_subscribe_${s.id}`} block variant={rec ? 'accent' : 'ghost'}>Choose {s.name}</Cta>
+                <ArrowCta lang={lang} to={`/video-editing/checkout?plan=${s.id}`} cta={`pricing_subscribe_${s.id}`} dark>{`Choose ${s.name}`}</ArrowCta>
               </article>
             )
           })}
         </div>
         <div className="pr-trust"><StudioTrust row /></div>
-      </section>
+      </Canvas>
 
-      <section className="wrap pr-sec" id="analytics">
-        <SectionHead eyebrow="Audience analytics" title="Audience breakdowns|you can open a day.">Where a creator’s followers live, their age and gender split, and what else they watch. <RoadmapTag status="dev" /></SectionHead>
+      <Canvas id="analytics" label="Audience analytics">
+        <CvHead eyebrow="Audience analytics" title="Audience breakdowns|you can open a day.">Where a creator’s followers live, their age and gender split, and what else they watch. <RoadmapTag status="dev" /></CvHead>
         <ol className="pr-meter">
           {tiers.map((t, i) => (
             <li key={t.who} className={i === 1 ? 'is-free' : ''} style={{ ['--lvl' as string]: (i + 1) / 4 }}>
@@ -120,30 +127,24 @@ export default async function Pricing({ params }: P) {
               <p className="tl-k">{t.who}</p>
               <p className="pr-meter__n"><b className="num">{t.limit}</b><span>a day</span></p>
               <p className="small">{t.note}</p>
-              {t.cta ? <Cta lang={lang} to={t.cta[1]} cta={t.cta[2]} size="sm" variant={i === 1 ? 'accent' : 'ghost'}>{t.cta[0]}</Cta> : <span className="small muted">Then the panel blurs until you sign up.</span>}
+              {t.cta ? <ArrowCta lang={lang} to={t.cta[1]} cta={t.cta[2]} size="sm" dark={i !== 1}>{t.cta[0]}</ArrowCta> : <span className="small muted">Then the panel blurs until you sign up.</span>}
             </li>
           ))}
         </ol>
         <p className="pr-note"><Icon name="lock" size={15} />After the daily limit the audience panel is blurred with “Unlock full audience data”. PDF export of analytics or a rate card needs a paid plan.</p>
-      </section>
+      </Canvas>
 
-      <section className="wrap pr-sec" id="enterprise">
-        <div className="pr-ent on-dark">
-          <span className="pr-ent__ico"><Icon name="building" size={24} /></span>
-          <div>
-            <h2 className="h3">Agencies and multi-brand groups</h2>
-            <p>Organisations with teams and roles, per-brand invoices on shared orders, custom limits and a named account manager.</p>
-          </div>
-          <div className="pr-ent__cta">
-            <Cta lang={lang} to="/about-agency#inquiry" cta="pricing_enterprise_contact" variant="accent">Contact us</Cta>
-            <TLink lang={lang} to="/about-agency" cta="pricing_cross_agency">Or let our team run the campaign</TLink>
-          </div>
+      <Canvas tone="navy" id="enterprise" className="on-dark" label="Enterprise">
+        <CvHead eyebrow="Agencies and multi-brand groups" title="Bigger team?|Let’s talk.">Organisations with teams and roles, per-brand invoices on shared orders, custom limits and a named account manager.</CvHead>
+        <div className="cv-cta">
+          <ArrowCta lang={lang} to="/about-agency#inquiry" cta="pricing_enterprise_contact">Contact us</ArrowCta>
+          <ArrowCta lang={lang} to="/about-agency" cta="pricing_cross_agency" ghost>Or let our team run the campaign</ArrowCta>
         </div>
-      </section>
+      </Canvas>
 
-      <section className="wrap pr-sec" id="faq">
+      <Canvas id="faq" label="FAQ">
         <FaqCards lang={lang} items={PRICING_FAQ} title="Pricing|questions." />
-      </section>
+      </Canvas>
 
       <StickyCta lang={lang} to="/pricing#tools" cta="choose_plan" label={CTA.plan} />
     </>

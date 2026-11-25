@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import '@/styles/content.css'
+import '@/styles/pg-app.css'
+import { Canvas, CvHead } from '@/components/canvas'
 import { href } from '@/data/site'
 import { BLOG, postBySlug } from '@/data/blog'
 import { MARKETS } from '@/data/markets'
@@ -33,14 +35,17 @@ export default async function BlogPost({ params }: P) {
   const related = [...BLOG.filter((x) => x.slug !== p.slug && x.category === p.category), ...BLOG.filter((x) => x.slug !== p.slug && x.category !== p.category)].slice(0, 4)
   const html = String(p.body).replace(/<script[\s\S]*?<\/script>/gi, '')
   return (
-    <div className="wrap">
+    <>
       <JsonLd data={articleLd({ title: p.title, description: clip(p.excerpt), path: `/blog/${p.slug}`, date: p.date })} />
-      <Breadcrumbs lang={lang} items={[{ name: 'Blog', path: '/blog' }, { name: p.title, path: `/blog/${p.slug}` }]} />
-      <header className="ct-post__head">
-        <p className="eyebrow">{p.category}</p>
-        <h1>{p.title}</h1>
-        <div className="ct-post__meta"><time dateTime={p.date}>{fmtDate(p.date)}</time><span>MegaEvolution</span>{market ? <Link className="ulink" href={href(lang, `/markets/${market.slug}`)} prefetch={false}>Influencer marketing in {market.name}</Link> : null}</div>
-      </header>
+      <Canvas tone="navy" className="cv--hero pa-hero pa-arthero">
+        <Breadcrumbs lang={lang} items={[{ name: 'Blog', path: '/blog' }, { name: p.title, path: `/blog/${p.slug}` }]} />
+        <header className="ct-post__head">
+          <p className="cv-k">{p.category}</p>
+          <h1 className="pa-arth">{p.title}</h1>
+          <div className="ct-post__meta"><time dateTime={p.date}>{fmtDate(p.date)}</time><span>MegaEvolution</span>{market ? <Link className="ulink" href={href(lang, `/markets/${market.slug}`)} prefetch={false}>Influencer marketing in {market.name}</Link> : null}</div>
+        </header>
+      </Canvas>
+      <Canvas label="Article">
       <div className={`ct-post__cover tone-${p.tone}`} role="img" aria-label={`Cover: ${p.title}`}>{p.title.split(':')[0]}</div>
       <div className="ct-post">
         <article className="ct-prose" dangerouslySetInnerHTML={{ __html: html }} />
@@ -67,13 +72,11 @@ export default async function BlogPost({ params }: P) {
           </nav>
         </aside>
       </div>
-      <div className="slab ct-news">
-        <div>
-          <h2 className="h2">The market report,<span className="it">once a month.</span></h2>
-          <p>What’s selling, which platforms are moving and what creators charge, by market.</p>
-        </div>
-        <NewsletterForm source="blog" />
-      </div>
-    </div>
+      </Canvas>
+      <Canvas tone="navy" label="Newsletter" className="pa-news">
+        <CvHead eyebrow="Newsletter" title="The market report,|once a month.">What’s selling, which platforms are moving and what creators charge, by market.</CvHead>
+        <div className="cv-panel cv-panel--white pa-news__form"><NewsletterForm source="blog" /></div>
+      </Canvas>
+    </>
   )
 }

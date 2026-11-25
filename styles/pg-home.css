@@ -1,0 +1,51 @@
+/* Home on the canvas shell (hm-). Shares the Pattern A v2 pieces in agency2.css. */
+
+/* hero search card */
+.hm-find { gap: 14px; }
+.hm-find .ag2-mk__n { margin-bottom: 4px; }
+.hm-find__search { margin-block: auto 0; }
+.hm-find__search .hs { box-shadow: inset 0 0 0 1.5px var(--navy); background: var(--surface-2); }
+.hm-find__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hm-find__chips .chip { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.hm-find__chips .chip:hover { background: var(--accent); box-shadow: inset 0 0 0 1.5px var(--navy); }
+.hm-find .tlink { margin-top: 2px; }
+
+/* creator photos with a caption, linked to the profile */
+.hm-hero .ag2-ph { align-items: flex-end; transition: transform 0.2s ease; }
+.hm-hero .ag2-ph:hover { transform: translateY(-3px); }
+.hm-face { display: grid; gap: 1px; padding: 8px 11px; border-radius: 12px; background: rgba(255, 255, 255, 0.88); color: var(--navy); }
+.hm-face b { font-size: 13.5px; font-weight: 600; }
+.hm-face small { font-size: 11.5px; color: var(--ink-2); }
+
+/* creator search inside a white canvas */
+.hm-results .ct { background: none; box-shadow: none; padding: 0; }
+.hm-results .ct__title { width: 100%; }
+.hm-results .ct__title .cv-head { margin-bottom: 8px; }
+
+/* three ways in: whole row is the link */
+.hm-ways li { padding: 0; }
+.hm-ways li a { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; border-radius: 16px; transition: background 0.15s; }
+.hm-ways li a > div { flex: 1; }
+.hm-ways li a:hover { background: var(--inner); }
+.hm-ways li a > svg { color: var(--accent-on-dark); flex: none; }
+.hm-tools a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the brief form on navy */
+.hm-brief .bf { box-shadow: none; }
+.hm-ok { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13.5px; color: var(--on-dark-2); }
+.hm-ok li { display: inline-flex; align-items: center; gap: 6px; }
+.hm-ok svg { color: var(--accent-on-dark); }
+
+/* old id rules from the previous home (#brief, #proof) must not trim the canvases */
+.cv#brief, .cv#proof { padding-bottom: var(--cv-pad-y); }
+/* the brief card is white inside the navy canvas: its text goes back to ink; the canvas head replaces its own heading */
+.hm-brief .bf__form { color: var(--ink); }
+.hm-brief .bf__form > .eyebrow, .hm-brief .bf__form > .h2 { display: none; }
+.hm-brief .bf { border-radius: 24px; }
+
+/* hero search card: fields on one row, the button full width below */
+.hm-find .hs { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); margin-top: 0; }
+.hm-find .hs__f--plat { grid-column: 1 / -1; border-top: 1px solid var(--line); border-right: 0; }
+.hm-find .hs__go { grid-column: 1 / -1; width: 100%; margin: 6px; width: calc(100% - 12px); }
+.hm-brief .bf__sum { background: var(--inner); }
+@media (max-width: 560px) { .hm-face small { display: none; } .hm-hero .ag2-ph__chip { font-size: 11px; padding: 5px 9px; } }

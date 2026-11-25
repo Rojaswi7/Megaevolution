@@ -1,0 +1,130 @@
+/* Site shell from the reviewed Pattern A v2 page: rounded canvases on a pale page, a pill nav,
+   big two-line headings, pill buttons with a round arrow, and one CTA row closing each canvas. */
+
+:root {
+  --page: #f4f5f9;
+  --cv-frame: 14px;
+  --cv-pad: clamp(22px, 4.4vw, 80px);
+  --cv-pad-y: clamp(36px, 5vw, 76px);
+  --cv-r: clamp(22px, 2.4vw, 32px);
+  --fs-h1: clamp(2.75rem, 5.6vw, 5.1rem);
+  --fs-h2: clamp(2rem, 4.2vw, 3.75rem);
+  --hdr: 86px;
+}
+body { background: var(--page); }
+
+/* ---------- canvases ---------- */
+.cv { position: relative; margin: 0 var(--cv-frame) var(--cv-frame); padding: var(--cv-pad-y) var(--cv-pad); border-radius: var(--cv-r); background: #fff; color: var(--ink); }
+.cv--navy { background: var(--navy); color: #fff; }
+.cv--ice { background: var(--surface-2); }
+.cv--tight { padding-block: clamp(16px, 2vw, 28px); }
+.cv--flush { padding: 0; overflow: hidden; }
+.cv__in { max-width: 1280px; margin-inline: auto; display: grid; gap: clamp(28px, 3.4vw, 52px); }
+/* the first canvas runs up under the floating nav, like the reference hero */
+main > .cv:first-child, main > .cv--hero { margin-top: calc(-1 * var(--hdr) + 0px); padding-top: calc(var(--hdr) + clamp(28px, 4vw, 72px)); }
+.cv--split { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: var(--cv-frame); margin: 0 var(--cv-frame) var(--cv-frame); padding: 0; background: none; }
+.cv--split > .cv { margin: 0; }
+@media (max-width: 960px) { .cv--split { grid-template-columns: 1fr; } }
+
+/* headings */
+.cv-k { font-size: 11.5px; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase; color: var(--ink-2); }
+.cv--navy .cv-k { color: var(--accent-on-dark); }
+.cv-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 18px clamp(28px, 5vw, 96px); }
+.cv-head > div { display: grid; gap: 16px; }
+.cv-head h1, .cv-head h2 { font-weight: 700; letter-spacing: -0.045em; line-height: 0.98; }
+.cv-head h1 { font-size: var(--fs-h1); }
+.cv-head h2 { font-size: var(--fs-h2); }
+.cv-head .it { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+.cv--navy .cv-head .it { color: var(--accent-on-dark); }
+.cv-head__note { color: var(--ink-2); font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; max-width: 46ch; }
+.cv--navy .cv-head__note { color: var(--on-dark-2); }
+.cv-head--solo { grid-template-columns: 1fr; }
+@media (max-width: 900px) { .cv-head { grid-template-columns: 1fr; } }
+
+/* hero side: rule on top, statement, buttons stacked */
+.cv-side { display: grid; gap: 16px; justify-items: start; padding-top: 18px; border-top: 1px solid var(--on-dark-line); }
+.cv:not(.cv--navy) .cv-side { border-top-color: var(--line); }
+.cv-side h2 { font-size: clamp(1.6rem, 2.4vw, 2.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.06; }
+.cv-side h2 .it { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent-on-dark); }
+.cv:not(.cv--navy) .cv-side h2 .it { color: var(--ink); }
+.cv-side p { color: var(--on-dark-2); max-width: 44ch; }
+.cv:not(.cv--navy) .cv-side p { color: var(--ink-2); }
+.cv-side__btns { display: grid; gap: 10px; justify-items: start; }
+
+/* CTA row closing a canvas */
+.cv-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.cv-cta > p { font-size: 15px; color: var(--ink-2); }
+.cv--navy .cv-cta > p { color: var(--on-dark-2); }
+.cv-cta--center { justify-content: center; }
+
+/* inner panels */
+.cv-panel { padding: clamp(20px, 2.4vw, 32px); border-radius: clamp(18px, 1.8vw, 24px); background: var(--surface-2); }
+.cv--navy .cv-panel { background: var(--inner); }
+.cv-panel--navy { background: var(--navy); color: #fff; }
+.cv-panel--white { background: #fff; color: var(--ink); }
+
+/* ---------- buttons: pill + round arrow ---------- */
+.btn { box-shadow: none; padding: 0 8px 0 24px; gap: 14px; font-size: 15px; }
+.btn:not(:has(.arr)) { padding: 0 24px; }
+.btn:hover, .btn:active { transform: none; box-shadow: none; background: var(--accent-press); }
+.btn .arr { width: 32px; height: 32px; padding: 8px; border-radius: 50%; background: var(--navy); color: var(--accent); transform: rotate(-45deg); flex: none; }
+.btn:hover .arr { transform: rotate(-45deg) translateX(2px); }
+.btn--sm { --h: 40px; padding-left: 18px; font-size: 13.5px; }
+.btn--sm .arr { width: 26px; height: 26px; padding: 6px; }
+.btn--lg { --h: 56px; font-size: 16px; }
+.btn--lg .arr { width: 38px; height: 38px; padding: 10px; }
+.btn--dark, .cv:not(.cv--navy) .btn--on-light { background: var(--navy); color: #fff; }
+.btn--dark:hover, .cv:not(.cv--navy) .btn--on-light:hover { background: var(--inner); }
+.btn--dark .arr, .cv:not(.cv--navy) .btn--on-light .arr { background: var(--accent); color: var(--navy); }
+.btn--ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.cv--navy .btn--ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45); }
+.btn--ghost:hover { background: rgba(127, 127, 160, 0.12); box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn--ghost .arr { background: transparent; color: inherit; }
+
+/* ---------- floating pill nav ---------- */
+.hdr { position: sticky; top: 0; z-index: 60; padding: 14px var(--cv-frame) 0; background: transparent; box-shadow: none; pointer-events: none; }
+.hdr.is-stuck { box-shadow: none; }
+.hdr .hdr__row { pointer-events: auto; max-width: 1220px; height: 58px; margin-inline: auto; padding: 0 8px 0 20px; border-radius: 999px; background: rgba(14, 13, 57, 0.94); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); gap: 14px; }
+.hdr.is-stuck .hdr__row { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), 0 12px 30px -16px rgba(14, 13, 57, 0.55); }
+.hdr__logo img { height: 21px; width: auto; }
+.hdr .hdr__nav { justify-content: center; gap: 2px; margin-left: 0; }
+.hdr .hdr__nav a, .hdr .hdr__morenav summary { height: 36px; padding: 0 12px; font-size: 14px; color: var(--on-dark-2); border-radius: 999px; background: none; }
+.hdr .hdr__nav a:hover, .hdr .hdr__morenav summary:hover { color: #fff; background: none; }
+.hdr .hdr__nav a[aria-current='page'] { color: #fff; background: none; box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; height: 30px; padding: 0 2px; margin-inline: 10px; }
+.hdr .hdr__tools { gap: 4px; }
+.hdr .hdr__search, .hdr .hdr__loc summary, .hdr .hp { box-shadow: none; }
+.hdr .hdr__search { width: 38px; height: 38px; }
+.hdr .hdr__cta { min-height: 42px; }
+@media (max-width: 1080px) { .hdr .hdr__row { padding-left: 16px; } }
+@media (max-width: 860px) { :root { --hdr: 76px; } .hdr { padding-top: 10px; } .hdr .hdr__row { height: 54px; } }
+
+/* breadcrumbs sit quietly inside the hero */
+.cv .crumbs { padding-top: 0; margin-bottom: -8px; }
+.cv--navy .crumbs, .cv--navy .crumbs [aria-current] { color: var(--on-dark-2); }
+.cv--navy .crumbs a:hover { color: #fff; }
+
+/* ---------- compact footer ---------- */
+.ftr { margin: 0 var(--cv-frame) var(--cv-frame); padding: clamp(28px, 3.4vw, 52px) var(--cv-pad) 22px; border-radius: var(--cv-r); background: #fff; color: var(--ink); }
+.ftr .wrap { padding: 0; max-width: 1280px; }
+.ftr__news { display: none; }
+.ftr__grid { gap: 28px; padding-bottom: 24px; }
+.ftr__brand img { filter: none; }
+.ftr__col h3 { color: var(--ink-3); }
+.ftr__col a, .ftr__line a, .ftr__bot a { color: var(--ink-2); }
+.ftr__col a:hover, .ftr__line a:hover, .ftr__bot a:hover { color: var(--ink); }
+.ftr__line, .ftr__bot { border-top-color: var(--line); color: var(--ink-3); }
+.ftr__mail, .ftr__brand p { color: var(--ink-2); }
+.ftr__soc a { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+/* the sticky phone CTA keeps the new button look */
+.sticky .btn { min-height: 48px; }
+
+/* shared fixes: wide children (marquees, carousels) never stretch a canvas; hero detection skips JSON-LD scripts */
+.cv__in { grid-template-columns: minmax(0, 1fr); }
+.cv__in > * { min-width: 0; }
+main > script + .cv, main > script + script + .cv, main > script + script + script + .cv { margin-top: calc(-1 * var(--hdr)); padding-top: calc(var(--hdr) + clamp(28px, 4vw, 72px)); }
+/* white inner panels stay white inside navy canvases; no hard button shadows on dark canvases */
+.cv--navy .cv-panel.cv-panel--white { background: #fff; color: var(--ink); }
+.cv--navy .cv-panel.cv-panel--navy { background: var(--navy); }
+.cv.on-dark .btn:not(.btn--ghost), .cv--navy .btn:not(.btn--ghost) { box-shadow: none; }
+.ftr__line > span { color: var(--ink); font-weight: 600; }
