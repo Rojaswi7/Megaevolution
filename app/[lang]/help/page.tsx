@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import '@/styles/content.css'
 import '@/styles/help.css'
-import '@/styles/pg-app.css'
 import { href } from '@/data/site'
 import { HELP, HELP_TOPICS } from '@/data/help'
 import { pageMeta, itemListLd } from '@/lib/seo'
@@ -23,8 +22,9 @@ export default async function HelpPage({ params }: P) {
   return (
     <>
       <JsonLd data={itemListLd(articles.map((a) => ({ name: a.title, url: `/help/${a.slug}` })))} />
-      <HelpCenter lang={lang} articles={articles} topics={HELP_TOPICS} crumbs={<div className="hc-crumbs"><Breadcrumbs lang={lang} items={[{ name: 'Help center', path: '/help' }]} /><RoadmapTag status="dev" /></div>} />
-      <nav className="cv cv--tight hc-legal" aria-label="Legal">
+      <div className="wrap hc-crumbs"><Breadcrumbs lang={lang} items={[{ name: 'Help center', path: '/help' }]} /><RoadmapTag status="dev" /></div>
+      <HelpCenter lang={lang} articles={articles} topics={HELP_TOPICS} />
+      <nav className="wrap hc-legal" aria-label="Legal">
         <span>Legal</span>
         {HELP.filter((h) => h.legal).map((h) => <Link key={h.slug} href={href(lang, `/help/${h.slug}`)} prefetch={false}>{h.title}</Link>)}
       </nav>

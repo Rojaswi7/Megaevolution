@@ -1,16 +1,14 @@
-// Tools hub on the canvas shell: navy hero with the live preview, the five tools in campaign
-// order, the plan table, a navy "we run it for you" close, FAQ. Primary CTA: Choose plan.
+// Tools hub: a live preview, a card per tool in campaign order, then the plan table.
+// Primary CTA: Choose plan.
 import Link from 'next/link'
 import '@/styles/tools.css'
 import '@/styles/tools-hub.css'
-import '@/styles/pg-product.css'
 import { href, CTA } from '@/data/site'
 import { TOOLS, type Tool } from '@/data/tools'
 import { TOOL_FROM, TOOL_PLANS, PAY_PER_USE } from '@/data/pricing'
 import { PRICING_FAQ } from '@/data/faq'
 import { pageMeta, productLd, offerLd, abs, itemListLd } from '@/lib/seo'
-import { Breadcrumbs, JsonLd, RoadmapTag, StickyCta } from '@/components/ui'
-import { Canvas, CvHead, ArrowCta, CvCta } from '@/components/canvas'
+import { Cta, TLink, SectionHead, Breadcrumbs, JsonLd, RoadmapTag, StickyCta } from '@/components/ui'
 import { Icon, Arrow } from '@/components/Icon'
 import { Money } from '@/components/Money'
 import PlanTable from '@/components/tools/PlanTable'
@@ -65,44 +63,50 @@ export default async function ToolsHub({ params }: P) {
         }),
       ]} />
 
-      <Canvas tone="navy" className="cv--hero on-dark pg-hero th-hero" label="Tools">
-        <Breadcrumbs lang={lang} items={[{ name: 'Tools', path: '/tools' }]} />
-        <div className="pg-hero__top">
-          <CvHead as="h1" eyebrow="Influencer marketing tools" title="The tools our managers use,|open to you." />
-          <div className="cv-side">
-            <h2>Five tools.<span className="it">One for each job.</span></h2>
-            <p>Use one for a single run, or put the set on a plan. Every tool has a monthly and a pay-per-use price. <RoadmapTag status="dev" /></p>
-            <div className="cv-side__btns">
-              <ArrowCta lang={lang} to="/tools#plans" cta="tools_hero_choose_plan">{CTA.plan}</ArrowCta>
-              <ArrowCta lang={lang} to="/signup?plan=free" cta="tools_hero_start_free" ghost>{CTA.startFree}</ArrowCta>
+      <div className="wrap"><Breadcrumbs lang={lang} items={[{ name: 'Tools', path: '/tools' }]} /></div>
+
+      <section className="th-hero on-dark">
+        <div className="wrap">
+          <div className="th-hero__copy">
+            <div>
+              <p className="eyebrow">Tools <RoadmapTag status="dev" /></p>
+              <h1 className="h1">The tools our managers use,<span className="it">open to you.</span></h1>
+            </div>
+            <div className="th-hero__side">
+              <p className="lede">Five tools, one for each job in a campaign. Use one for a single run, or put the set on a plan.</p>
+              <div className="th-hero__cta">
+                <Cta lang={lang} to="/tools#plans" cta="tools_hero_choose_plan" size="lg">{CTA.plan}</Cta>
+                <TLink lang={lang} to="/signup?plan=free" cta="tools_hero_start_free">{CTA.startFree}</TLink>
+              </div>
             </div>
           </div>
+          <ToolsShowcase lang={lang} />
         </div>
-        <ToolsShowcase lang={lang} />
-      </Canvas>
+      </section>
 
-      <Canvas label="All tools">
-        <CvHead eyebrow="All tools, in campaign order" title="One job each.|Priced on their own.">Find creators, check what they sell, script, draft and report. Start with the one you need today.</CvHead>
+      <section className="wrap sec" aria-label="All tools">
+        <SectionHead eyebrow="All tools, in campaign order" title="One job each.|Priced on their own.">Every tool has a monthly price and a pay-per-use price, so you only pay for what you run.</SectionHead>
         <div className="th-grid">
-          {FLOW.map(([k, s], i) => <ToolCard key={s} t={toolBySlug[s]} lang={lang} step={k} lead={i === 0} />)}
+          {FLOW.map(([k, s], i) => <ToolCard key={s} t={toolBySlug[s]} lang={lang} step={`${String(i + 1).padStart(2, '0')} · ${k}`} lead={i === 0} />)}
         </div>
-        <CvCta lang={lang} to="/tools#plans" cta="tools_after_cards_plan" label={CTA.plan} note="Pay only for what you run. Start free." dark />
-      </Canvas>
+        <div className="th-agency on-dark">
+          <span className="th-agency__ico"><Icon name="users" size={22} /></span>
+          <p><b>Short on time?</b> Our managers run the same tools for you, from the first list to the final report.</p>
+          <Cta lang={lang} to="/about-agency" cta="tools_cross_agency" size="sm">{CTA.agency}</Cta>
+        </div>
+      </section>
 
-      <Canvas id="plans" label="Plans">
-        <CvHead eyebrow="Plans" title="Monthly, yearly|or pay per use.">Start free. Move up when you run campaigns every month. <RoadmapTag status="planned" /></CvHead>
+      <section className="wrap sec" id="plans">
+        <SectionHead eyebrow="Plans" title="Monthly, yearly|or pay per use.">Start free. Move up when you run campaigns every month. <RoadmapTag status="planned" /></SectionHead>
         <PlanTable lang={lang} source="tools" />
-        <CvCta lang={lang} to="/pricing" cta="tools_to_pricing" label="Compare every price" note="Tools, edited videos and audience data, on one page." dark />
-      </Canvas>
+        <div className="row tl-after">
+          <TLink lang={lang} to="/pricing" cta="tools_to_pricing">Compare everything on the pricing page</TLink>
+        </div>
+      </section>
 
-      <Canvas tone="navy" className="on-dark" label="Agency">
-        <CvHead eyebrow="Short on time?" title="Our managers run them|for you.">From the first creator list to the final report, in each market’s own language. No brief needed to start.</CvHead>
-        <CvCta lang={lang} to="/about-agency" cta="tools_cross_agency" label={CTA.agency} note="A reply within one business day." />
-      </Canvas>
-
-      <Canvas id="faq" label="FAQ">
+      <section className="wrap sec" id="faq">
         <FaqCards lang={lang} items={PRICING_FAQ} title="Plans and|billing." />
-      </Canvas>
+      </section>
 
       <StickyCta lang={lang} to="/tools#plans" cta="choose_plan" label={CTA.plan} />
     </>

@@ -21,7 +21,7 @@ function score(a: HelpArticle, words: string[]) {
   return words.reduce((n, w) => n + (t.includes(w) ? 5 : 0) + (s.includes(w) ? 2 : 0) + (b.includes(w) ? 1 : 0), 0)
 }
 
-export default function HelpCenter({ lang, articles, topics, crumbs }: { lang: string; articles: HelpArticle[]; topics: string[]; crumbs?: React.ReactNode }) {
+export default function HelpCenter({ lang, articles, topics }: { lang: string; articles: HelpArticle[]; topics: string[] }) {
   const [q, setQ] = useState('')
   const [who, setWho] = useState('')
   const [topic, setTopic] = useState('')
@@ -47,10 +47,8 @@ export default function HelpCenter({ lang, articles, topics, crumbs }: { lang: s
   return (
     <>
       {/* ---------- ask ---------- */}
-      <section className="cv cv--navy cv--hero hc-hero on-dark">
-        <div className="cv__in">
-        {crumbs}
-        <div className="hc-hero__grid">
+      <section className="hc-hero on-dark">
+        <div className="wrap hc-hero__grid">
           <div className="hc-hero__ask">
             <p className="eyebrow">Help center</p>
             <h1 className="h1">Ask us<span className="it">anything.</span></h1>
@@ -100,16 +98,11 @@ export default function HelpCenter({ lang, articles, topics, crumbs }: { lang: s
             )}
           </aside>
         </div>
-        </div>
       </section>
 
       {/* ---------- topics ---------- */}
-      <section className="cv hc-sec" aria-labelledby="h-topics">
-        <div className="cv__in">
-        <div className="cv-head">
-          <div><p className="cv-k">Topics</p><h2 id="h-topics">Browse<span className="it">by topic.</span></h2></div>
-          <div className="cv-head__note">{topic ? <button className="ulink" onClick={() => setTopic('')}>Show all topics</button> : 'Pick a topic to filter the answers below.'}</div>
-        </div>
+      <section className="wrap hc-sec" aria-labelledby="h-topics">
+        <div className="hc-head"><h2 className="h3" id="h-topics">Browse by topic</h2>{topic ? <button className="ulink" onClick={() => setTopic('')}>Show all topics</button> : null}</div>
         <div className="hc-topics">
           {visibleTopics.map((t, i) => {
             const inT = articles.filter((a) => a.topic === t && forWho(a))
@@ -124,12 +117,10 @@ export default function HelpCenter({ lang, articles, topics, crumbs }: { lang: s
             )
           })}
         </div>
-        </div>
       </section>
 
       {/* ---------- answers, readable in place ---------- */}
-      <section className="cv cv--ice hc-sec" id="answers" aria-labelledby="h-answers">
-        <div className="cv__in">
+      <section className="wrap hc-sec" id="answers" aria-labelledby="h-answers">
         <div className="hc-head">
           <h2 className="h3" id="h-answers">{topic || (words.length ? 'Answers for your question' : 'All answers')}</h2>
           <span className="small muted">{list.length} {list.length === 1 ? 'answer' : 'answers'}</span>
@@ -160,12 +151,10 @@ export default function HelpCenter({ lang, articles, topics, crumbs }: { lang: s
             <button className="btn btn--ghost btn--sm" onClick={() => { setQ(''); setTopic(''); setWho('') }}>Clear search</button>
           </div>
         )}
-        </div>
       </section>
 
       {/* ---------- talk to a person ---------- */}
-      <section className="cv cv--navy hc-sec" aria-labelledby="h-talk">
-        <div className="cv__in">
+      <section className="wrap hc-sec" aria-labelledby="h-talk">
         <div className="hc-talk">
           <div className="hc-talk__intro">
             <p className="eyebrow">Still stuck?</p>
@@ -186,7 +175,6 @@ export default function HelpCenter({ lang, articles, topics, crumbs }: { lang: s
             <b>Campaign question</b><span>A manager replies with options. No brief needed.</span>
             <Link className="tlink" href={href(lang, '/about-agency#inquiry')} data-cta="help_to_agency" prefetch={false}>Explore your campaign options<Arrow size={14} /></Link>
           </div>
-        </div>
         </div>
       </section>
     </>

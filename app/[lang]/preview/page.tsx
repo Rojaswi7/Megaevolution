@@ -1,13 +1,11 @@
 // Index of every logged-in preview screen. noindex, and blocked in robots.txt.
 import Link from 'next/link'
 import '@/styles/wsa.css'
-import '@/styles/pg-app.css'
-import { Canvas, CvHead, ArrowCta } from '@/components/canvas'
 import { href } from '@/data/site'
 import { ACCOUNTS } from '@/data/accounts'
 import { PREVIEW_LINKS } from '@/data/workspaceAgency'
 import { pageMeta } from '@/lib/seo'
-import { Breadcrumbs } from '@/components/ui'
+import { Breadcrumbs, TLink } from '@/components/ui'
 import { Icon } from '@/components/Icon'
 import { SignInAs } from '@/components/workspace/brand/SignInAs'
 
@@ -23,16 +21,14 @@ const NAMES: Record<string, string> = { brand: 'Brand workspace', agency: 'MegaE
 export default async function PreviewIndex({ params }: P) {
   const { lang } = await params
   return (
-    <>
-      <Canvas tone="navy" className="cv--hero pa-hero">
-        <Breadcrumbs lang={lang} items={[{ name: 'Logged-in previews', path: '/preview' }]} />
-        <CvHead as="h1" eyebrow="Logged-in previews · sample data" title="Every screen|behind the login.">
-          Five dummy accounts, one per role. Sign in with one click and walk the whole flow. Nothing is saved outside this browser, and these pages are hidden from search engines.
-        </CvHead>
-        <div className="cv-cta"><ArrowCta lang={lang} to="/login" cta="preview_index_all_logins">See all demo logins</ArrowCta></div>
-      </Canvas>
-      <Canvas label="Workspaces">
-      <CvHead eyebrow="Workspaces" title="Five roles.|One click each." />
+    <div className="wrap">
+      <Breadcrumbs lang={lang} items={[{ name: 'Logged-in previews', path: '/preview' }]} />
+      <header className="phero">
+        <p className="eyebrow">Logged-in previews · sample data</p>
+        <h1 className="h1">Every screen<span className="it">behind the login.</span></h1>
+        <p className="lede">Five dummy accounts, one per role. Sign in with one click and walk the whole flow. Nothing is saved outside this browser, and these pages are hidden from search engines.</p>
+        <div className="phero__cta"><TLink lang={lang} to="/login" cta="preview_index_all_logins">See all demo logins</TLink></div>
+      </header>
       <div className="wa-idx">
         {ACCOUNTS.map((a) => (
           <section className="wa-idx__card" key={a.role} aria-labelledby={`pv-${a.role}`}>
@@ -53,7 +49,6 @@ export default async function PreviewIndex({ params }: P) {
           </section>
         ))}
       </div>
-      </Canvas>
-    </>
+    </div>
   )
 }

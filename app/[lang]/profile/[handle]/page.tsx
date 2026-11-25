@@ -18,8 +18,6 @@ import { Flag, Icon, PlatformIcon, Arrow } from '@/components/Icon'
 import { Avatar, Thumb, Verified, CreatorCard } from '@/components/CreatorCard'
 import { SaveButton, GatedButton } from '@/components/client'
 import { Money } from '@/components/Money'
-import { Canvas } from '@/components/canvas'
-import '@/styles/pg-app.css'
 import { RateCard, AudiencePanel } from '@/components/creators/ProfileClient'
 
 type P = { params: Promise<{ lang: string; handle: string }> }
@@ -70,13 +68,16 @@ export default async function Profile({ params }: P) {
   return (
     <>
       <JsonLd data={ld} />
-      <Canvas tone="navy" className="cv--hero pa-hero pa-prof">
+      <div className="wrap">
         <Breadcrumbs lang={lang} items={[
           { name: 'Creators', path: '/creators' },
           { name: m.name, path: `/creators/${m.slug}` },
           { name: cat.label, path: `/creators/${m.slug}/${c.category}` },
           { name: `@${c.handle}`, path: `/@${c.handle}` },
         ]} />
+
+        <div className="cr-prof">
+          <div className="cr-main">
             <header className="cr-head">
               <Avatar c={{ name: c.name, tone: (c.tone + 5) % 8 }} size={104} />
               <div className="cr-head__id">
@@ -97,11 +98,6 @@ export default async function Profile({ params }: P) {
                 </div>
               </div>
             </header>
-      </Canvas>
-
-      <Canvas label="Channels, content and rates" className="pa-profmain">
-        <div className="cr-prof">
-          <div className="cr-main">
 
             <section className="cr-plats" aria-label="Channel numbers">
               {c.platforms.map((p) => (
@@ -131,16 +127,7 @@ export default async function Profile({ params }: P) {
 
             <AudiencePanel lang={lang} handle={c.handle} audience={audience} />
 
-          </div>
-
-          <aside className="cr-side">
-            <RateCard lang={lang} handle={c.handle} name={c.name} currency={c.currency} packages={packages} />
-          </aside>
-        </div>
-      </Canvas>
-
-      <Canvas tone="navy" label="More ways to work with this creator">
-            <section className="cr-cross2 pa-cross">
+            <section className="cr-cross2">
               <div className="card card--pad">
                 <p className="eyebrow eyebrow--plain">Video Editing Studio</p>
                 <h2 className="h3">Need {first}’s video edited?</h2>
@@ -154,10 +141,15 @@ export default async function Profile({ params }: P) {
                 <TLink lang={lang} to={`/about-agency?market=${m.slug}`} cta="profile_cross_sell_agency">Explore your campaign options</TLink>
               </div>
             </section>
-      </Canvas>
+          </div>
+
+          <aside className="cr-side">
+            <RateCard lang={lang} handle={c.handle} name={c.name} currency={c.currency} packages={packages} />
+          </aside>
+        </div>
 
         {similar.length ? (
-          <Canvas label="Similar creators"><section className="cr-similar" aria-labelledby="h-similar">
+          <section className="sec--tight cr-similar" aria-labelledby="h-similar">
             <div className="cr-similar__head">
               <h2 className="h3" id="h-similar">More {cat.noun} creators in {m.name}</h2>
               <TLink lang={lang} to={`/creators/${m.slug}/${c.category}`} cta="profile_see_hub">See all {cat.noun} creators in {m.short}</TLink>
@@ -166,8 +158,9 @@ export default async function Profile({ params }: P) {
             <p className="cr-hublinks">
               Also browse <Link className="ulink" href={href(lang, `/creators/${m.slug}`)} prefetch={false}>all creators in {m.name}</Link>, read about <Link className="ulink" href={href(lang, `/markets/${m.slug}`)} prefetch={false}>influencer marketing in {m.name}</Link>, or <Link className="ulink" href={href(lang, '/creators')} prefetch={false}>search every market</Link>.
             </p>
-          </section></Canvas>
+          </section>
         ) : null}
+      </div>
 
       <StickyCta lang={lang} to={`/@${c.handle}#rates`} cta="order_package" label="Order a package" note={`from ${localMoney(c.rateLocal, c.currency)}`} />
     </>

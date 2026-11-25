@@ -3,15 +3,13 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import '@/styles/creators.css'
-import '@/styles/pg-app.css'
 import { LOCALES, href } from '@/data/site'
 import { MARKETS, marketBySlug } from '@/data/markets'
 import { CATEGORIES, categoryBySlug } from '@/data/categories'
 import { creatorsIn, MIN_INDEXABLE } from '@/data/creators'
 import { pageMeta, itemListLd } from '@/lib/seo'
 import { hubTitle, hubDescription, hubIntro, hubFaq } from '@/lib/hubCopy'
-import { Breadcrumbs, JsonLd, StickyCta, TLink } from '@/components/ui'
-import { Canvas, CvHead, CvCta } from '@/components/canvas'
+import { Breadcrumbs, JsonLd, StickyCta, Cta, TLink } from '@/components/ui'
 import { Flag, Icon } from '@/components/Icon'
 import { CreatorCard } from '@/components/CreatorCard'
 import CreatorExplorer from '@/components/CreatorExplorer'
@@ -41,21 +39,20 @@ export default async function CategoryHub({ params }: P) {
   const list = creatorsIn(m.id, cat.slug)
   const thin = list.length < MIN_INDEXABLE
   const intro = hubIntro(m, list, cat)
+  const related = CATEGORIES.filter((c) => c.slug !== cat.slug)
   return (
     <>
       <JsonLd data={itemListLd(list.map((c) => ({ name: `@${c.handle}`, url: `/@${c.handle}` })))} />
-      <Canvas tone="navy" className="cv--hero pa-hero">
+      <div className="wrap">
         <Breadcrumbs lang={lang} items={[{ name: 'Creators', path: '/creators' }, { name: m.name, path: `/creators/${m.slug}` }, { name: cat.label, path: `/creators/${m.slug}/${cat.slug}` }]} />
-        <div className="cv-head">
+        <header className="cr-top cr-top--hub">
           <div>
-            <p className="cv-k pa-k"><Flag market={m.id} />{cat.label} · {m.name}</p>
-            <h1>{cat.label} influencers in {m.name}<span className="it">with rates up front.</span></h1>
+            <p className="eyebrow"><Flag market={m.id} />{cat.label} · {m.name}</p>
+            <h1 className="h2">{cat.label} influencers in {m.name}<span className="it">with rates up front.</span></h1>
           </div>
-          <div className="cv-head__note pa-intro">{intro.map((p, i) => <p key={i}>{p}</p>)}</div>
-        </div>
-      </Canvas>
+          <div className="cr-intro">{intro.map((p, i) => <p key={i}>{p}</p>)}</div>
+        </header>
 
-      <Canvas label={`Top ${cat.noun} creators in ${m.name}`} className="pa-explore">
         <h2 className="sr">Top {cat.noun} creators in {m.name}</h2>
         {thin ? (
           <>
@@ -65,31 +62,34 @@ export default async function CategoryHub({ params }: P) {
         ) : (
           <CreatorExplorer lang={lang} creators={slim(list) as any} pageSize={20} mode="full" lock={['country', 'category']} initial={{ country: m.slug, category: cat.slug }} />
         )}
-      </Canvas>
 
-      <Canvas tone="ice" label={`Platforms in ${m.name}`}>
-        <CvHead eyebrow={`The ${m.short} market`} title="Where people watch.|And where they shop.">
-          <TLink lang={lang} to={`/markets/${m.slug}`} cta="hub_market_page">Influencer marketing in {m.name}</TLink>
-        </CvHead>
-        <MarketFacts m={m} lang={lang} />
-      </Canvas>
+        <section className="sec--tight" aria-labelledby="h-market">
+          <div className="cr-similar__head">
+            <h2 className="h3" id="h-market">Platforms and shopping apps in {m.name}</h2>
+            <TLink lang={lang} to={`/markets/${m.slug}`} cta="hub_market_page">Influencer marketing in {m.name}</TLink>
+          </div>
+          <MarketFacts m={m} lang={lang} />
+        </section>
 
-      <Canvas label="Browse">
-        <CvHead eyebrow="Browse" title={`More in ${m.name}.|Or ${cat.noun} nearby.`} />
-        <div className="pa-browse">
+        <section className="sec--tight" aria-labelledby="h-rel">
+          <h2 className="h3 cr-h" id="h-rel">Related categories in {m.name}</h2>
           <CategoryLinks m={m} lang={lang} current={cat.slug} />
-          <div><h3 className="cr-browse__k">{cat.label} creators in nearby markets</h3><CountryLinks lang={lang} category={cat.slug} only={m.near} /></div>
+          <h2 className="h3 cr-h">{cat.label} creators in nearby markets</h2>
+          <CountryLinks lang={lang} category={cat.slug} only={m.near} />
+        </section>
+
+        <section className="sec--tight">
+          <FaqCards lang={lang} items={hubFaq(m, list, cat)} title={`${cat.label} creators|in ${m.name}.`} />
+        </section>
+
+        <div className="slab cr-help">
+          <div>
+            <p className="eyebrow">Agency</p>
+            <h2 className="h2">Need more than a list?<span className="it">Our {m.short} manager runs it.</span></h2>
+          </div>
+          <Cta lang={lang} to={`/about-agency?market=${m.slug}#inquiry`} cta="hub_to_agency" size="lg">Explore your campaign options</Cta>
         </div>
-      </Canvas>
-
-      <Canvas tone="navy" label="Agency">
-        <CvHead eyebrow="Agency" title="Need more than a list?|Our local manager runs it.">{`Our ${m.short} manager finds more ${cat.noun} creators, briefs them in their language and reports on every post.`}</CvHead>
-        <CvCta lang={lang} to={`/about-agency?market=${m.slug}#inquiry`} cta="hub_to_agency" label="Explore your campaign options" note="No brief needed. A reply within one business day." />
-      </Canvas>
-
-      <Canvas label="Questions">
-        <FaqCards lang={lang} items={hubFaq(m, list, cat)} title={`${cat.label} creators|in ${m.name}.`} />
-      </Canvas>
+      </div>
       <StickyCta lang={lang} to={`/creators?country=${m.slug}&category=${cat.slug}`} cta="search_creators" label="Search creators" />
     </>
   )

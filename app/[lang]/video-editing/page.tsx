@@ -1,16 +1,12 @@
-// Video Editing Studio on the canvas shell: navy hero with before/after, a logo strip, the
-// portfolio, navy pricing, a split "how it works", a navy agency close, FAQ.
-// One primary CTA ("Order a video") that goes straight to checkout.
+// Video Editing Studio. Sells edited videos: one primary CTA ("Order a video") that goes straight to checkout.
 import '@/styles/studio.css'
 import '@/styles/video-editing.css'
-import '@/styles/pg-product.css'
 import { CTA, href, CLIENT_LOGOS } from '@/data/site'
 import { STUDIO, STUDIO_SUBSCRIPTIONS, isTBD } from '@/data/pricing'
 import { STUDIO_FAQ } from '@/data/faq'
 import { pageMeta, serviceLd, offerLd, abs } from '@/lib/seo'
-import { Breadcrumbs, JsonLd, RoadmapTag, StickyCta, TLink } from '@/components/ui'
-import { Canvas, CanvasSplit, CvHead, ArrowCta, CvCta } from '@/components/canvas'
-import { Icon, Arrow } from '@/components/Icon'
+import { Cta, TLink, SectionHead, Breadcrumbs, JsonLd, RoadmapTag, StickyCta } from '@/components/ui'
+import { Icon } from '@/components/Icon'
 import { Money } from '@/components/Money'
 import Portfolio from '@/components/studio/Portfolio'
 import BeforeAfter from '@/components/home/BeforeAfter'
@@ -30,11 +26,11 @@ const revisions = isTBD(STUDIO.freeRevisions) ? 'TBD' : String(STUDIO.freeRevisi
 
 // Each step shows the status the order page uses at that point.
 const STEPS = [
-  { status: 'Paid', title: 'Order online', text: 'Choose short or long videos and how many. Pay once by card, or use Plus or Max.' },
-  { status: 'In queue', title: 'Send your brief and files', text: 'Upload your footage right after paying and say what the video is for. A few lines is enough.' },
-  { status: 'Draft ready', title: 'Review the draft', text: 'An editor picks up the order and uploads a draft to your order page.' },
-  { status: 'In revision', title: 'Ask for changes', text: `Free revisions are included (${revisions}). More can be added from the order page.` },
-  { status: 'Delivered', title: 'Download the final', text: 'Drafts and finals stay in My orders for your whole team.' },
+  { icon: 'card', status: 'Paid', title: 'Order online', text: 'Choose short or long videos and how many. Pay once by card, or use Plus or Max.' },
+  { icon: 'upload', status: 'In queue', title: 'Send your brief and files', text: 'Upload your footage right after paying and say what the video is for. A few lines is enough.' },
+  { icon: 'film', status: 'Draft ready', title: 'Review the draft', text: 'An editor picks up the order and uploads a draft to your order page.' },
+  { icon: 'refresh', status: 'In revision', title: 'Ask for changes', text: `Free revisions are included (${revisions}). More can be added from the order page.` },
+  { icon: 'download', status: 'Delivered', title: 'Download the final', text: 'Drafts and finals stay in My orders for your whole team.' },
 ]
 
 const INCLUDED = ['A hook in the first seconds', 'Cuts and pacing', 'Captions in your language', 'Music and sound clean-up', 'Sized for TikTok, Reels, Shorts or YouTube']
@@ -48,44 +44,34 @@ export default async function Studio({ params }: P) {
         offers: STUDIO.products.map((p) => ({ ...offerLd(p.price, 'USD', abs(`${PATH}/checkout`)), name: p.name })),
       })} />
 
-      <Canvas tone="navy" className="cv--hero on-dark pg-hero" label="Video Editing Studio">
-        <Breadcrumbs lang={lang} items={[{ name: 'Video Editing Studio', path: PATH }]} />
-        <div className="pg-hero__top">
-          <CvHead as="h1" eyebrow="Video Editing Studio" title="Raw footage in.|Ready-to-post videos out." />
-          <div className="cv-side">
-            <h2>Human editors.<span className="it">Cut for every platform.</span></h2>
-            <p>Editors who cut for TikTok, Reels and YouTube every day. Order online, send your brief, review the draft. <RoadmapTag status="dev" /></p>
-            <div className="cv-side__btns">
-              <ArrowCta lang={lang} to={`${PATH}/checkout`} cta="studio_hero_order_video">{CTA.video}</ArrowCta>
-              <a className="btn btn--ghost" href="#portfolio" data-cta="studio_hero_see_samples">See sample videos</a>
+      <div className="wrap"><Breadcrumbs lang={lang} items={[{ name: 'Video Editing Studio', path: PATH }]} /></div>
+
+      <section className="ve-hero on-dark">
+        <div className="wrap ve-hero__grid">
+          <div className="ve-hero__copy">
+            <p className="eyebrow">Video Editing Studio <RoadmapTag status="dev" /></p>
+            <h1 className="h1">Raw footage in.<span className="it">Ready-to-post videos out.</span></h1>
+            <p className="lede">Human editors who cut for TikTok, Reels and YouTube every day. Order online, send your brief, review the draft.</p>
+            <div className="ve-hero__cta">
+              <Cta lang={lang} to={`${PATH}/checkout`} cta="studio_hero_order_video" size="lg">{CTA.video}</Cta>
+              <a className="tlink" href="#portfolio" data-cta="studio_hero_see_samples">See sample videos</a>
             </div>
-          </div>
-        </div>
-        <div className="pg-ve-visual">
-          <div className="cv-panel cv-panel--white pg-from">
-            <p className="cv-k">Prices from</p>
-            <ul>
-              {STUDIO.products.map((p) => <li key={p.id}><span>{p.name}<small>{p.spec}</small></span><b className="num"><Money usd={p.price} /></b></li>)}
-              <li><span>Revisions<small>included with every video</small></span><b className="num">{revisions}</b></li>
+            <ul className="ve-hero__from">
+              {STUDIO.products.map((p) => <li key={p.id}><span className="ve-hero__k">{p.name}</span><b><Money usd={p.price} from /></b></li>)}
+              <li><span className="ve-hero__k">Revisions</span><b>{revisions} free</b></li>
             </ul>
-            <a className="tlink" href="#pricing" data-cta="studio_hero_see_pricing">See all prices<Arrow size={15} /></a>
           </div>
           <BeforeAfter />
         </div>
-      </Canvas>
+      </section>
 
-      <Canvas tight label="Clients" className="pg-logos-c">
-        <p className="pg-logos">{CLIENT_LOGOS.map((l) => <b key={l} title={`${l} logo — TODO: real logo file`}>{l}</b>)}<span>Edited for brands across Asia and beyond</span></p>
-      </Canvas>
-
-      <Canvas id="portfolio" label="Portfolio" className="ve-pf">
-        <CvHead eyebrow="Portfolio" title="Edits by market.|Pick yours.">Korea, Japan and English-speaking audiences cut differently. Samples are placeholders until real videos are added. <RoadmapTag status="planned" /></CvHead>
+      <section className="wrap sec ve-pf" id="portfolio">
+        <SectionHead eyebrow="Portfolio" title="Edits by market.|Pick yours.">Korea, Japan and English-speaking audiences cut differently. Samples are placeholders until real videos are added. <RoadmapTag status="planned" /></SectionHead>
         <Portfolio orderHref={href(lang, `${PATH}/checkout`)} />
-        <CvCta lang={lang} to={`${PATH}/checkout`} cta="studio_portfolio_order" label={CTA.video} note={`Pay once by card. ${revisions} revisions included.`} dark />
-      </Canvas>
+      </section>
 
-      <Canvas tone="navy" id="pricing" className="on-dark" label="Pricing">
-        <CvHead eyebrow="Pricing" title="Pay per video,|or subscribe.">One-time card checkout, or a monthly plan if you order every month. <RoadmapTag status="dev" /></CvHead>
+      <section className="wrap sec" id="pricing">
+        <SectionHead eyebrow="Pricing" title="Pay per video,|or subscribe.">One-time card checkout, or a monthly plan if you order every month. <RoadmapTag status="dev" /></SectionHead>
         <div className="ve-price">
           {STUDIO.products.map((p, i) => (
             <article className={`ve-card ${i === 0 ? 've-card--accent' : ''}`} key={p.id}>
@@ -93,71 +79,75 @@ export default async function Studio({ params }: P) {
               <h3 className="h3">{p.name}</h3>
               <p className="ve-card__amt"><b className="num"><Money usd={p.price} /></b><span className="ve-card__per">per video</span></p>
               <p className="ve-card__note">{p.spec} · {p.delivery}</p>
-              <ArrowCta lang={lang} to={`${PATH}/checkout?type=${p.id}`} cta={`studio_price_order_${p.id}`} dark={i === 0} ghost={i !== 0} size="sm">{CTA.video}</ArrowCta>
+              <Cta lang={lang} to={`${PATH}/checkout?type=${p.id}`} cta={`studio_price_order_${p.id}`} block variant={i === 0 ? 'dark' : 'ghost'}>{CTA.video}</Cta>
             </article>
           ))}
           {STUDIO_SUBSCRIPTIONS.map((s) => {
             const rec = 'recommended' in s && s.recommended
             return (
-              <article key={s.id} className={`ve-card ${rec ? 've-card--rec' : ''}`}>
+              <article key={s.id} className={`ve-card ${rec ? 've-card--dark on-dark' : ''}`}>
                 <p className="ve-card__k">Monthly {rec ? <span className="tag tag--accent">Recommended</span> : null}</p>
                 <h3 className="h3">{s.name}</h3>
                 <p className="ve-card__amt"><b className="num"><Money usd={s.monthly} /></b><span className="ve-card__per">/month</span></p>
                 <p className="ve-card__note">{isTBD(s.videos) ? 'TBD' : s.videos} videos a month · {pct(s.saving)} off each</p>
-                <ArrowCta lang={lang} to={`${PATH}/checkout?plan=${s.id}`} cta={`studio_subscribe_${s.id}`} dark={!rec} size="sm">{`Choose ${s.name}`}</ArrowCta>
+                <Cta lang={lang} to={`${PATH}/checkout?plan=${s.id}`} cta={`studio_subscribe_${s.id}`} block variant={rec ? 'accent' : 'ghost'}>Choose {s.name}</Cta>
               </article>
             )
           })}
         </div>
-        <div className="pg-fine">
-          <div>
-            <p className="cv-k">Every video includes</p>
-            <ul>{INCLUDED.map((t) => <li key={t}><Icon name="check" size={15} />{t}</li>)}</ul>
+        <div className="ve-fine">
+          <div className="ve-fine__col">
+            <p className="ve-fine__k">Every video includes</p>
+            <ul className="ve-fine__ticks">{INCLUDED.map((t) => <li key={t}><Icon name="check" size={15} />{t}</li>)}</ul>
           </div>
-          <div>
-            <p className="cv-k">Order more, pay less</p>
-            <dl>
+          <div className="ve-fine__col">
+            <p className="ve-fine__k">Order more, pay less</p>
+            <dl className="ve-fine__rows">
               {STUDIO.bundles.map((b) => <div key={b.min}><dt>{b.min}+ videos in one order</dt><dd>{pct(b.percent)} off</dd></div>)}
+              <div><dt>Revisions included</dt><dd>{revisions}</dd></div>
               <div><dt>Each extra revision</dt><dd><Money usd={STUDIO.paidRevision} /></dd></div>
             </dl>
           </div>
-          <div>
-            <p className="cv-k">Paying</p>
-            <ul>
+          <div className="ve-fine__col">
+            <p className="ve-fine__k">Paying</p>
+            <ul className="ve-fine__ticks">
               <li><Icon name="lock" size={15} />Secure card checkout</li>
               <li><Icon name="clock" size={15} />{STUDIO.products[0].delivery}</li>
               <li><Icon name="shield" size={15} />{STUDIO.refundNote}</li>
             </ul>
           </div>
+          <p className="ve-fine__logos"><span>Trusted by teams at</span>{CLIENT_LOGOS.map((l) => <b key={l} title={`${l} logo — TODO: real logo file`}>{l}</b>)}</p>
         </div>
-      </Canvas>
+      </section>
 
-      <CanvasSplit id="how">
-        <Canvas tone="navy" className="on-dark" label="How it works">
-          <CvHead eyebrow="How it works" title="Five steps,|one order page." />
-          <p className="pg-split__p">You always know which video is where. The tag on each step is the status you’ll see on your order page. <RoadmapTag status="dev" /></p>
-          <TLink lang={lang} to="/preview/brand?tab=orders" cta="studio_see_my_orders">See what My orders looks like</TLink>
-        </Canvas>
-        <Canvas label="Steps">
-          <p className="cv-k">From order to final</p>
-          <ol className="pg-run">
-            {STEPS.map((s, i) => (
-              <li key={s.title}><span className="num">{String(i + 1).padStart(2, '0')}</span><div><b>{s.title}<em className="pg-status">{s.status}</em></b><p>{s.text}</p></div></li>
-            ))}
-          </ol>
-        </Canvas>
-      </CanvasSplit>
+      <section className="wrap sec" id="how">
+        <SectionHead eyebrow="How it works" title="Five steps,|all on one order page.">You always know which video is where. The tag on each step is the status you’ll see. <RoadmapTag status="dev" /></SectionHead>
+        <ol className="ve-steps">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className={i === STEPS.length - 1 ? 'is-last' : ''}>
+              <div className="ve-steps__top">
+                <span className="ve-steps__ico"><Icon name={s.icon} size={19} /></span>
+                <span className="ve-steps__status">{s.status}</span>
+              </div>
+              <h3><span className="num">{i + 1}</span>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="ve-after"><TLink lang={lang} to="/preview/brand?tab=orders" cta="studio_see_my_orders">See what My orders looks like</TLink></p>
+      </section>
 
-      <CvCta lang={lang} to={`${PATH}/checkout`} cta="studio_after_how_order" label={CTA.video} note="Your brief can be a few lines. We ask if anything is missing." dark center />
+      <section className="wrap sec">
+        <div className="ve-cross on-dark">
+          <span className="ve-cross__ico"><Icon name="users" size={22} /></span>
+          <p><b>Need the creators too?</b> We can cast, brief and manage the creators, then edit what they film.</p>
+          <Cta lang={lang} to="/about-agency" cta="studio_cross_agency" size="sm">{CTA.agency}</Cta>
+        </div>
+      </section>
 
-      <Canvas tone="navy" className="on-dark" label="Need the creators too?">
-        <CvHead eyebrow="Need the creators too?" title="We cast the creators,|then edit what they film.">Our managers find, brief and manage the creators in each market, and the Studio edits their footage.</CvHead>
-        <CvCta lang={lang} to="/about-agency" cta="studio_cross_agency" label={CTA.agency} note="No brief needed. A reply within one business day." />
-      </Canvas>
-
-      <Canvas id="faq" label="FAQ">
+      <section className="wrap sec" id="faq">
         <FaqCards lang={lang} items={STUDIO_FAQ} title="Before you|order." />
-      </Canvas>
+      </section>
 
       <StickyCta lang={lang} to={`${PATH}/checkout`} cta="order_video" label={CTA.video} />
     </>
