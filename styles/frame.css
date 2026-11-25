@@ -9,3 +9,9 @@ html::after {
 .dock { left: calc(var(--frame) + 12px); bottom: calc(var(--frame) + 12px); }
 @media (max-width: 760px) { :root { --frame: 6px; --frame-r: 16px; } }
 @media print { html::after { display: none; } }
+/* the frame covers the top of the sticky header, so the header starts below it and its row stays centred */
+.hdr { padding-top: var(--frame); }
+/* --hdr now includes the frame so sticky elements and anchor jumps clear the taller header; the row keeps its own height */
+:root { --hdr-row: 68px; --hdr: calc(var(--hdr-row) + var(--frame)); }
+@media (max-width: 760px) { :root { --hdr-row: 58px; } }
+.hdr__row { height: var(--hdr-row); }
