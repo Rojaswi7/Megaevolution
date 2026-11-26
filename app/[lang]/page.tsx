@@ -21,7 +21,7 @@ import { pageMeta, orgLd, websiteLd } from '@/lib/seo'
 import { Cta, TLink, SectionHead, Faq, JsonLd, RoadmapTag, StickyCta, Trust, Stat } from '@/components/ui'
 import { Icon, Arrow, Flag, PlatformIcon } from '@/components/Icon'
 import { Thumb, Avatar, Verified } from '@/components/CreatorCard'
-import CreatorExplorer, { HeroSearch, QuickChip } from '@/components/CreatorExplorer'
+import CreatorExplorer, { HeroSearch } from '@/components/CreatorExplorer'
 import MarketMap from '@/components/MarketMap'
 import { Money } from '@/components/Money'
 import { CaseCard } from '@/components/CaseCard'
@@ -53,20 +53,16 @@ const PROMPTS = [
 
 // Sample campaign media for the hero wall. Names are made up; the media is placeholder stock photography.
 const CAMPAIGN_WALL = [
-  { handle: 'Serum launch', place: 'Beauty · Vietnam', platform: 'TikTok', followers: '1.2M', kind: 'Reel' },
-  { handle: 'Glow kit unboxing', place: 'Beauty · Korea', platform: 'Instagram', followers: '640K', kind: 'Reel' },
-  { handle: 'Night routine', place: 'Beauty · Japan', platform: 'YouTube', followers: '880K', kind: 'Short' },
-  { handle: 'Street food week', place: 'F & B · Thailand', platform: 'TikTok', followers: '2.1M', kind: 'Reel' },
-  { handle: 'Pizza drop', place: 'F & B · Philippines', platform: 'TikTok', followers: '930K', kind: 'LIVE' },
-  { handle: 'Fall lookbook', place: 'Fashion · Korea', platform: 'Instagram', followers: '410K', kind: 'Post' },
-  { handle: 'Mall haul', place: 'Fashion · Indonesia', platform: 'TikTok', followers: '1.6M', kind: 'Reel' },
-  { handle: 'Earbuds review', place: 'Tech · US', platform: 'YouTube', followers: '720K', kind: 'Video' },
-  { handle: 'Phone camera test', place: 'Tech · Japan', platform: 'YouTube', followers: '1.1M', kind: 'Short' },
-  { handle: 'Sneaker drop', place: 'Fashion · Brazil', platform: 'Instagram', followers: '530K', kind: 'Reel' },
-  { handle: 'Desk setup', place: 'Lifestyle · Europe', platform: 'YouTube', followers: '300K', kind: 'Video' },
-  { handle: 'Summer edit', place: 'Fashion · Mexico', platform: 'Instagram', followers: '460K', kind: 'Post' },
-  { handle: 'Lip tint swatches', place: 'Beauty · China', platform: 'TikTok', followers: '2.4M', kind: 'Reel' },
-  { handle: 'Healthy lunch', place: 'F & B · Vietnam', platform: 'TikTok', followers: '780K', kind: 'Reel' },
+  { img: 'c13', handle: 'Make-up kit', place: 'Beauty · Vietnam', platform: 'TikTok', followers: '1.2M', kind: 'Reel' },
+  { img: 'c4', handle: 'Street food week', place: 'F & B · Thailand', platform: 'TikTok', followers: '2.1M', kind: 'Reel' },
+  { img: 'c7', handle: 'Mall haul', place: 'Fashion · Indonesia', platform: 'TikTok', followers: '1.6M', kind: 'Reel' },
+  { img: 'c8', handle: 'Earbuds review', place: 'Tech · US', platform: 'YouTube', followers: '720K', kind: 'Video' },
+  { img: 'c5', handle: 'Pizza drop', place: 'F & B · Philippines', platform: 'TikTok', followers: '930K', kind: 'LIVE' },
+  { img: 'c6', handle: 'Fall lookbook', place: 'Fashion · Korea', platform: 'Instagram', followers: '410K', kind: 'Post' },
+  { img: 'c9', handle: 'Phone camera test', place: 'Tech · Japan', platform: 'YouTube', followers: '1.1M', kind: 'Short' },
+  { img: 'c12', handle: 'Summer edit', place: 'Fashion · Mexico', platform: 'Instagram', followers: '460K', kind: 'Post' },
+  { img: 'c14', handle: 'Healthy lunch', place: 'F & B · Vietnam', platform: 'TikTok', followers: '780K', kind: 'Reel' },
+  { img: 'c11', handle: 'Desk setup', place: 'Lifestyle · Europe', platform: 'YouTube', followers: '300K', kind: 'Video' },
 ]
 
 export default async function Home({ params }: P) {
@@ -79,7 +75,7 @@ export default async function Home({ params }: P) {
   const slice = [...FEATURED, ...chipSets, ...[...CREATORS].sort((a, b) => b.followers - a.followers)].filter((c) => !seen.has(c.handle) && seen.add(c.handle)).slice(0, 48)
     .map(({ bio, captions, mcn, ...c }) => ({ ...c, bio: '', captions: [], mcn: null }))
   // hero wall: sample campaign posts and reels (stock photos, to be replaced with real campaign media)
-  const wall = CAMPAIGN_WALL.map((w, i) => ({ ...w, name: w.handle, caption: '', tone: i % 8, from: '', photo: `/sample/c${i + 1}.jpg` }))
+  const wall = CAMPAIGN_WALL.map((w, i) => ({ ...w, name: w.handle, caption: '', tone: i % 8, from: '', photo: `/sample/${w.img}.jpg` }))
 
   return (
     <>
@@ -93,9 +89,6 @@ export default async function Home({ params }: P) {
             <h1 className="h1">Find creators<span className="it">your customers watch.</span></h1>
             <p className="lede">Local TikTok, Instagram and YouTube creators, with rates up front.</p>
             <HeroSearch lang={lang} />
-            <div className="hero3__quick">
-              {CHIPS.map((c) => <QuickChip key={c.label} lang={lang} country={c.country} category={c.category}>{c.label}</QuickChip>)}
-            </div>
             <p className="hero3__alt">
               <span>Done for you: <TLink lang={lang} to="/about-agency" cta="hero_to_agency">Agency</TLink></span>
               <span>Just the edit: <TLink lang={lang} to="/video-editing" cta="hero_to_video">Video Editing</TLink></span>

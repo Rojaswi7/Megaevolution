@@ -1,34 +1,43 @@
-// Hero visual: rows of campaign posts and reels sliding slowly in opposite
-// directions. Every tile has the same shape and the same four facts (platform,
-// rate, handle, place), so the wall reads as a catalogue, not a collage.
-// Pure CSS motion; it stops for reduced-motion and pauses on hover.
+'use client'
+// Hero visual: a still collage of 10 campaign posts and reels in mixed sizes. Every 8 seconds
+// the tiles swap to other campaigns, one after another. No movement for reduced-motion users.
+import { useEffect, useState } from 'react'
 import { PlatformIcon } from '../Icon'
 
 export type ReelItem = { handle: string; name: string; place: string; caption: string; tone: number; platform: string; followers: string; from: string; video?: string; poster?: string; photo?: string; kind?: string }
 
-function Tile({ it }: { it: ReelItem }) {
+// grid shape for the 10 tiles (4 × 4 cells): one large, two tall, one wide, six small
+const SHAPES = ['big', 'sm', 'tall', 'sm', 'wide', 'sm', 'tall', 'sm', 'sm', 'sm']
+const EVERY = 8000
+
+function Tile({ it, shape, delay }: { it: ReelItem; shape: string; delay: number }) {
   return (
-    <div className={`rw__tile tone-${it.tone} ${it.photo ? "rw__tile--photo" : ""}`}>
-      {it.photo ? <img className="rw__img" src={it.photo} alt="" loading="lazy" decoding="async" /> : null}
-      {it.video ? <video src={it.video} poster={it.poster} muted loop playsInline preload="none" /> : null}
-      <span className="rw__top"><span className="rw__plat"><PlatformIcon name={it.platform} size={13} />{it.followers}</span>{it.kind ? <span className="rw__kind">{it.kind}</span> : <span className="rw__rate">{it.from}+</span>}</span>
-      <span className="rw__cap">{it.caption}</span>
-      <span className="rw__who">{it.kind ? null : <span className={`av tone-${(it.tone + 5) % 8}`}>{it.name[0]}</span>}<span><b>{it.kind ? it.handle : `@${it.handle}`}</b><small>{it.place}</small></span></span>
+    <div className={`rc__tile rc__tile--${shape} tone-${it.tone}`} style={{ animationDelay: `${delay}ms` }}>
+      {it.photo ? <img className="rc__img" src={it.photo} alt="" loading="lazy" decoding="async" /> : null}
+      <span className="rc__top">
+        <span className="rc__plat"><PlatformIcon name={it.platform} size={12} />{it.followers}</span>
+        {it.kind ? <span className="rc__kind">{it.kind}</span> : null}
+      </span>
+      <span className="rc__who"><b>{it.handle}</b><small>{it.place}</small></span>
     </div>
   )
 }
 
 export default function ReelWall({ items }: { items: ReelItem[] }) {
-  const n = Math.ceil(items.length / 3)
-  const cols = [items.slice(0, n), items.slice(n, n * 2), items.slice(n * 2)]
+  const [round, setRound] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => { if (!document.hidden) setRound((r) => r + 1) }, EVERY)
+    return () => clearInterval(t)
+  }, [])
+  const shift = (round * 7) % items.length
   return (
-    <div className="rw" aria-hidden="true">
-      {cols.map((col, i) => (
-        <div className={`rw__col rw__col--${i}`} key={i}>
-          {/* the list is rendered twice so the loop has no seam */}
-          <div className="rw__track">{[...col, ...col].map((it, k) => <Tile it={it} key={it.handle + k} />)}</div>
-        </div>
-      ))}
+    <div className="rc" aria-hidden="true">
+      {SHAPES.map((shape, i) => {
+        const it = items[(i + shift) % items.length]
+        // the key changes each round, so every tile replays its fade-in with its own delay
+        return <Tile key={`${round}-${i}`} it={it} shape={shape} delay={round ? i * 120 : 0} />
+      })}
     </div>
   )
 }

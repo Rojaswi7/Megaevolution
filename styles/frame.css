@@ -15,3 +15,7 @@ html::after {
 :root { --hdr-row: 68px; --hdr: calc(var(--hdr-row) + var(--frame)); }
 @media (max-width: 760px) { :root { --hdr-row: 58px; } }
 .hdr__row { height: var(--hdr-row); }
+/* the header scrolls away with the page; sticky things below it now only clear the frame */
+.hdr { position: relative; }
+:root { --hdr: var(--frame); }
+html { scroll-padding-top: calc(var(--frame) + 16px); }
