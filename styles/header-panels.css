@@ -5,7 +5,7 @@
 .hp .hdr__icon:hover, .hp .hdr__icon.is-open { background: rgba(255, 255, 255, 0.12); }
 .hp .hdr__icon i { top: 3px; right: 2px; }
 
-.hp__panel { position: absolute; right: 0; top: calc(100% + 12px); z-index: 30; width: 360px; display: grid; border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1.5px var(--navy), 0 5px 0 var(--accent), 0 24px 50px -20px rgba(14, 13, 57, 0.45); overflow: hidden; animation: hp-in 0.16s ease-out; }
+.hp__panel { position: absolute; right: 0; top: calc(100% + 12px); z-index: 30; width: 360px; display: grid; border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1.5px var(--navy), 0 24px 50px -20px rgba(14, 13, 57, 0.45); overflow: hidden; animation: hp-in 0.16s ease-out; }
 .hp__panel header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; }
 .hp__panel header b { font-size: 15px; font-weight: 600; }
 .hp__panel header span { font-size: 12px; color: var(--ink-3); }

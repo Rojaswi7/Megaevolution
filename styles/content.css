@@ -32,7 +32,7 @@
 @media (max-width: 940px) { .ct-duo { grid-template-columns: 1fr; } .ct-duo--flip > :first-child { order: 0; } }
 
 /* generic mock "window" */
-.ct-win { background: var(--surface); border-radius: var(--r-l); box-shadow: inset 0 0 0 1px var(--line), 0 3px 0 var(--ink); overflow: hidden; min-width: 0; }
+.ct-win { background: var(--surface); border-radius: var(--r-l); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; min-width: 0; }
 .ct-win__bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink-3); }
 .ct-win__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
 .ct-win__bar span { margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

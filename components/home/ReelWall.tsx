@@ -4,11 +4,12 @@
 // Pure CSS motion; it stops for reduced-motion and pauses on hover.
 import { PlatformIcon } from '../Icon'
 
-export type ReelItem = { handle: string; name: string; place: string; caption: string; tone: number; platform: string; followers: string; from: string; video?: string; poster?: string }
+export type ReelItem = { handle: string; name: string; place: string; caption: string; tone: number; platform: string; followers: string; from: string; video?: string; poster?: string; photo?: string }
 
 function Tile({ it }: { it: ReelItem }) {
   return (
-    <div className={`rw__tile tone-${it.tone}`}>
+    <div className={`rw__tile tone-${it.tone} ${it.photo ? "rw__tile--photo" : ""}`}>
+      {it.photo ? <img className="rw__img" src={it.photo} alt="" loading="lazy" decoding="async" /> : null}
       {it.video ? <video src={it.video} poster={it.poster} muted loop playsInline preload="none" /> : null}
       <span className="rw__top"><span className="rw__plat"><PlatformIcon name={it.platform} size={13} />{it.followers}</span><span className="rw__rate">{it.from}+</span></span>
       <span className="rw__cap">{it.caption}</span>

@@ -62,6 +62,7 @@ export default async function Home({ params }: P) {
   const wall = [...FEATURED, ...slice.slice(12, 18)].slice(0, 15).map((c, i) => ({
     handle: c.handle, name: c.name, place: `${categoryBySlug[c.category].label} · ${c.city}`, caption: c.caption, tone: [6, 5, 1, 2, 0, 3, 4, 7, 1, 5, 2, 6, 0, 4, 3][i],
     platform: c.platforms[0].platform, followers: compact(c.followers), from: localMoney(c.rateLocal, c.currency),
+    photo: `/sample/p${(i % 12) + 1}.jpg`,
   }))
 
   return (
@@ -201,26 +202,6 @@ export default async function Home({ params }: P) {
           <ul className="ai__prompts" aria-label="Example prompts">
             {PROMPTS.map((p, i) => <li key={i} className={`ai__p ai__p--${i}`}><Icon name="sparkle" size={15} />{p}</li>)}
           </ul>
-        </div>
-      </section>
-
-      {/* 10 — creators and MCNs */}
-      <section className="wrap sec" id="join">
-        <div className="grid-2 join">
-          <Link className="card card--pad join__card" href={href(lang, '/for-creators')} data-cta="home_create_profile" prefetch={false}>
-            <div className="join__av">{FEATURED.slice(4, 7).map((c) => <Avatar key={c.handle} c={c} size={40} />)}</div>
-            <p className="eyebrow eyebrow--plain">For creators</p>
-            <h3 className="h3">Create your profile</h3>
-            <p className="muted">Set your rates once. Brands order directly.</p>
-            <span className="tlink">Create your profile<Arrow size={15} /></span>
-          </Link>
-          <Link className="card card--pad join__card" href={href(lang, '/mcn')} data-cta="home_bring_mcn" prefetch={false}>
-            <div className="join__av"><span className="join__logo">LT</span><span className="join__logo join__logo--2">SW</span></div>
-            <p className="eyebrow eyebrow--plain">For MCNs</p>
-            <h3 className="h3">Bring your MCN</h3>
-            <p className="muted">A roster page, talent dashboard and contracts in one place.</p>
-            <span className="tlink">Apply as an MCN<Arrow size={15} /></span>
-          </Link>
         </div>
       </section>
 

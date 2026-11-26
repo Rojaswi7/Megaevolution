@@ -37,7 +37,7 @@
 @media (max-width: 1000px) { .cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .cs-grid { grid-template-columns: 1fr; } }
 .cs-tile { position: relative; display: flex; flex-direction: column; gap: 16px; padding: clamp(20px, 2.2vw, 28px); border-radius: 26px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--navy); transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.cs-tile:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1.5px var(--navy), 0 6px 0 var(--navy); }
+.cs-tile:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1.5px var(--navy); }
 .cs-tile__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .cs-tile__big { display: grid; gap: 2px; }
 .cs-tile__big b { font-family: var(--serif); font-size: clamp(3.4rem, 5.4vw, 5.2rem); line-height: 0.95; letter-spacing: -0.02em; }
@@ -66,7 +66,7 @@
 .cs-tile--accent .cs-tile__quote { background: rgba(255, 255, 255, 0.55); }
 
 .cs-tile--dark { background: var(--navy); color: #fff; box-shadow: none; }
-.cs-tile--dark:hover { box-shadow: 0 6px 0 var(--accent); }
+.cs-tile--dark:hover { box-shadow: none; }
 .cs-tile--dark .cs-meta span { background: var(--inner); color: #fff; }
 .cs-tile--dark .cs-meta .cs-meta__no { background: var(--accent); color: var(--accent-ink); }
 .cs-tile--dark .cs-tile__big b, .cs-tile--dark .cs-tile__stats b { color: var(--accent-on-dark); }
@@ -77,7 +77,7 @@
 .cs-tile--dark .cs-tile__foot { border-color: var(--on-dark-line); }
 
 /* next case CTA */
-.cs-next { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px 36px; padding: clamp(22px, 2.8vw, 40px); border-radius: 30px; background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--navy), 0 6px 0 var(--navy); overflow: hidden; }
+.cs-next { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px 36px; padding: clamp(22px, 2.8vw, 40px); border-radius: 30px; background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--navy); overflow: hidden; }
 .cs-next__no { font-family: var(--serif); font-style: italic; font-size: clamp(4.5rem, 9vw, 8.5rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1.5px var(--navy); }
 .cs-next p:not(.cs-next__no) { max-width: 56ch; margin-top: 8px; }
 .cs-next__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
