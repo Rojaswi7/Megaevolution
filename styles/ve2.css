@@ -4,6 +4,7 @@
 .sw { position: relative; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: var(--navy); isolation: isolate; user-select: none; }
 .sw--lg { border-radius: 26px; box-shadow: 0 24px 60px rgba(14, 13, 57, 0.18); }
 .sw__raw, .sw__edit { position: absolute; inset: 0; }
+.sw__raw { z-index: 0; }
 .sw img { width: 100%; height: 100%; object-fit: cover; }
 /* raw: flat, ungraded, wider framing */
 .sw__raw img { filter: saturate(0.45) contrast(0.88) brightness(1.06); transform: scale(1.02); }
@@ -44,7 +45,7 @@
 @media (prefers-reduced-motion: reduce) { .sw__edit img, .sw__cap b, .sw__bar i, .sw__rec i { animation: none; } }
 
 /* ---------- hero ---------- */
-.ve2-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: center; padding: 8px 0 8px; }
+.ve2-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 32px 40px; align-items: center; padding: 0; }
 .ve2-hero__copy { display: grid; gap: 14px; justify-items: start; }
 .ve2-hero__h { font-size: clamp(30px, 4vw, 50px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; }
 .ve2-hero__h .it { display: block; }
@@ -57,19 +58,21 @@
 .ve2-facts span { font-size: 11.5px; color: var(--ink-3); }
 .ve2-facts b, .ve2-facts b * { font-size: 15px; font-weight: 600; }
 .ve2-hero__demo { display: grid; gap: 10px; justify-items: center; }
-.ve2-hero__pair { display: grid; grid-template-columns: 1fr 0.82fr; align-items: end; gap: 14px; width: 100%; max-width: 520px; }
-.ve2-hero__pair .sw:last-child { margin-bottom: 36px; }
+.ve2-hero__pair { display: grid; grid-template-columns: 1fr 0.82fr; align-items: end; gap: 14px; width: 100%; max-width: 540px; }
+.ve2-hero__pair .sw:last-child { margin-bottom: 28px; }
 .ve2-hint { font-size: 12px; color: var(--ink-3); }
+.ve2-hero__demo { gap: 6px; }
 
 /* ---------- section heads ---------- */
 .ve2-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 16px; }
 .ve2-h { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; }
 .ve2-h .it { display: inline; }
 .ve2-head small { font-size: 12.5px; color: var(--ink-3); }
-.ve2-sec { padding-top: 64px; }
+.ve2-sec { padding-top: 56px; }
 
 /* ---------- samples ---------- */
 .ve2-samples { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.ve2-samples figure { min-width: 0; }
 .ve2-samples figure { display: grid; gap: 8px; }
 .ve2-samples figcaption { display: grid; gap: 1px; padding-inline: 2px; }
 .ve2-samples figcaption b { font-size: 13.5px; font-weight: 600; }
@@ -119,3 +122,20 @@
   .ve2-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .ve2-facts li { padding: 0; margin: 0; border: 0; }
 }
+
+/* full wipe: hide the knob while it sweeps on its own; it shows on hover */
+.sw--auto .sw__handle i { opacity: 0; transition: opacity 0.2s; }
+.sw--auto:hover .sw__handle i { opacity: 1; }
+.sw--auto .sw__edit, .sw--auto .sw__handle { transition-duration: 1.3s; }
+
+/* simple market cards: raw photo, wipes to the edit on hover or tap */
+.sw--simple { display: block; width: 100%; padding: 0; border: 0; aspect-ratio: 4 / 5; border-radius: 18px; cursor: pointer; text-align: left; }
+.sw--simple .sw__edit { clip-path: inset(0 0 0 100%); transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+.sw--simple .sw__edit::after { display: none; }
+.sw--simple:hover .sw__edit, .sw--simple.is-on .sw__edit, .sw--simple:focus-visible .sw__edit { clip-path: inset(0); }
+.sw--simple .sw__edit img { animation: none; transform: scale(1.04); }
+.sw__state { position: absolute; z-index: 2; left: 10px; top: 10px; display: grid; height: 22px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.92); }
+.sw__state i { display: grid; place-items: center; height: 22px; padding: 0 9px; font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy); transition: transform 0.6s ease; }
+.sw__state i + i { background: var(--accent); color: var(--accent-ink); }
+.sw--simple:hover .sw__state i, .sw--simple.is-on .sw__state i, .sw--simple:focus-visible .sw__state i { transform: translateY(-100%); }
+.sw--simple .sw__plat { bottom: 10px; right: 10px; }

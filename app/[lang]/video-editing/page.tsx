@@ -75,7 +75,7 @@ export default async function Studio({ params }: P) {
             </ul>
           </div>
           <div className="ve2-hero__demo">
-            <div className="ve2-hero__pair"><SwipeCompare s={HERO} auto size="lg" /><SwipeCompare s={HERO_2} auto /></div>
+            <div className="ve2-hero__pair"><SwipeCompare s={HERO} auto size="lg" /><SwipeCompare s={HERO_2} auto delay={1700} /></div>
             <p className="ve2-hint">Drag to compare raw and edited</p>
           </div>
         </section>
@@ -83,13 +83,13 @@ export default async function Studio({ params }: P) {
 
       <section className="wrap ve2-sec" id="samples" aria-labelledby="h-samples">
         <div className="ve2-head">
-          <h2 className="ve2-h" id="h-samples">Before and after, <span className="it">by market.</span></h2>
-          <small>Sample stills for now. Drag each one. <RoadmapTag status="planned" /></small>
+          <h2 className="ve2-h" id="h-samples">Edits <span className="it">by market.</span></h2>
+          <small>Hover or tap to see the edit. Sample stills for now.</small>
         </div>
         <div className="ve2-samples">
           {SAMPLES.map((s) => (
             <figure key={s.place}>
-              <SwipeCompare s={{ ...s, label: s.place }} />
+              <SwipeCompare s={{ ...s, label: s.place }} simple />
               <figcaption><b>{s.place}</b><small>{s.style}</small></figcaption>
             </figure>
           ))}
