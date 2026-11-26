@@ -9,7 +9,7 @@ import { Breadcrumbs, JsonLd, RoadmapTag, StickyCta, Cta, SectionHead } from '@/
 import FaqCards from '@/components/home/FaqCards'
 import CreatorExplorer from '@/components/CreatorExplorer'
 import { samplePhoto } from '@/components/CreatorCard'
-import { slim, CountryLinks } from '@/components/creators/HubParts'
+import { slim } from '@/components/creators/HubParts'
 import { HOME_FAQ } from '@/data/faq'
 
 type P = { params: Promise<{ lang: string }> }
@@ -46,15 +46,10 @@ export default async function Creators({ params }: P) {
         <CreatorExplorer lang={lang} creators={slim(sorted) as any} pageSize={24} mode="full" />
 
         <section className="sec--tight" aria-label="Browse creators">
-          <SectionHead eyebrow="Browse" title="By country|or category.">Each has its own page with local rates.</SectionHead>
-          <div className="cr-browse">
+          <SectionHead eyebrow="Browse" title="Popular|categories.">Each has its own page with local rates.</SectionHead>
+          <div>
             <div>
-              <h3 className="cr-browse__k">Countries</h3>
-              <CountryLinks lang={lang} />
-            </div>
-            <div>
-              <h3 className="cr-browse__k">Popular categories</h3>
-              <ul className="cr-links">
+              <ul className="cs2-cats">
                 {CATEGORIES.flatMap((c) => MARKETS.filter((m) => m.strong[0] === c.slug || m.strong[1] === c.slug).slice(0, 3).map((m) => (
                   <li key={c.slug + m.id}><a href={lang === 'en' ? `/creators/${m.slug}/${c.slug}` : `/${lang}/creators/${m.slug}/${c.slug}`} data-cta="search_category_hub"><span>{c.label} creators in {m.short}</span></a></li>
                 )))}

@@ -353,3 +353,8 @@ main .sec .h2 .it::before, main .shead__title .it::before { content: ' '; }
 @media (max-width: 640px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .fq__side .h2 .it { display: inline; }
 .fq__side .h2 .it::before { content: " "; }
+
+/* popular categories as light pills */
+.cs2-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.cs2-cats a { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; font-weight: 500; color: var(--ink); transition: box-shadow 0.15s, background 0.15s; }
+.cs2-cats a:hover { box-shadow: inset 0 0 0 1.5px var(--navy); background: var(--accent); }
