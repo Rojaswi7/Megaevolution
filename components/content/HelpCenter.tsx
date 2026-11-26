@@ -84,13 +84,13 @@ export default function HelpCenter({ lang, articles, topics }: { lang: string; a
               <>
                 <p className="hc-answer__k"><Icon name="message" size={14} />No match yet</p>
                 <h2 className="h3">Ask a person instead</h2>
-                <p className="hc-answer__s">We answer within one business day, in your language.</p>
+                <p className="hc-answer__s">Reply within one business day.</p>
                 <div className="hc-answer__f"><a className="btn btn--sm" href={`mailto:${CONTACT_EMAIL}`} data-cta="help_no_match_email">Email {CONTACT_EMAIL}</a></div>
               </>
             ) : (
               <>
                 <p className="hc-answer__k"><Icon name="sparkle" size={14} />Instant answers</p>
-                <h2 className="h3">Start typing and the best answer shows up here.</h2>
+                <h2 className="h3">Start typing for an answer.</h2>
                 <ul className="hc-answer__try">
                   {articles.filter(forWho).slice(0, 3).map((a) => <li key={a.slug}><Link href={href(lang, `/help/${a.slug}`)} prefetch={false} data-cta="help_suggested">{a.title}<Arrow size={14} /></Link></li>)}
                 </ul>
@@ -147,7 +147,7 @@ export default function HelpCenter({ lang, articles, topics }: { lang: string; a
         ) : (
           <div className="hc-empty">
             <b>Nothing matches that yet.</b>
-            <span>Try another word, or write to us and a person will answer.</span>
+            <span>Try another word, or write to us.</span>
             <button className="btn btn--ghost btn--sm" onClick={() => { setQ(''); setTopic(''); setWho('') }}>Clear search</button>
           </div>
         )}
@@ -172,7 +172,7 @@ export default function HelpCenter({ lang, articles, topics }: { lang: string; a
           </div>
           <div className="hc-ch">
             <span className="hc-ch__ico"><Icon name="users" size={20} /></span>
-            <b>Campaign question</b><span>A manager replies with options. No brief needed.</span>
+            <b>Campaign question</b><span>A manager replies. No brief needed.</span>
             <Link className="tlink" href={href(lang, '/about-agency#inquiry')} data-cta="help_to_agency" prefetch={false}>Explore your campaign options<Arrow size={14} /></Link>
           </div>
         </div>

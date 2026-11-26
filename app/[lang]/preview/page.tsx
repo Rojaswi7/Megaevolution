@@ -26,7 +26,7 @@ export default async function PreviewIndex({ params }: P) {
       <header className="phero">
         <p className="eyebrow">Logged-in previews · sample data</p>
         <h1 className="h1">Every screen<span className="it">behind the login.</span></h1>
-        <p className="lede">Five dummy accounts, one per role. Sign in with one click and walk the whole flow. Nothing is saved outside this browser, and these pages are hidden from search engines.</p>
+        <p className="lede">Five dummy accounts, one per role. Nothing leaves this browser; hidden from search.</p>
         <div className="phero__cta"><TLink lang={lang} to="/login" cta="preview_index_all_logins">See all demo logins</TLink></div>
       </header>
       <div className="wa-idx">

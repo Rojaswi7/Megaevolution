@@ -27,11 +27,11 @@ export async function generateMetadata({ params }: P) {
 }
 
 const WHY = [
-  { t: 'One person to talk to', d: 'Your account manager speaks your language and owns the whole campaign. You never chase five people in five inboxes.' },
-  { t: 'Someone local in every market', d: 'A manager who lives there picks the creators, rewrites the brief so it sounds native, and handles contracts and posting.' },
-  { t: 'Rates you can check', d: 'Creator fees and our management fee are shown separately. You approve the budget before anything is booked.' },
+  { t: 'One person to talk to', d: 'One manager, in your language, owns the whole campaign.' },
+  { t: 'Someone local in every market', d: 'They pick creators, localise the brief and handle posting.' },
+  { t: 'Rates you can check', d: 'Creator and management fees shown apart. You approve first.' },
   { t: 'Data from the platforms', d: PROOF.approvals.join(', ') + '. Channel numbers come from official access, not screenshots.' },
-  { t: 'One report for every country', d: 'Views, engagement and sales in one place, with each platform shown next to the totals.' },
+  { t: 'One report for every country', d: 'Views, engagement and sales, per platform, in one place.' },
 ]
 
 const HOW = [
@@ -61,13 +61,13 @@ export default async function AboutAgency({ params }: P) {
         <div className="slab ag-hero">
           <div>
             <p className="eyebrow">Agency · full-service campaigns</p>
-            <h1 className="h1">One dedicated account manager.<span className="it">A local manager in every market.</span></h1>
-            <p className="lede">Tell us the product and where you want to sell it. We find the creators, handle the contracts and get the posts live, in each country’s own language.</p>
+            <h1 className="h1">One manager.<span className="it">Every market.</span></h1>
+            <p className="lede">Tell us the product and market. We find creators and get posts live.</p>
             <div className="ag-hero__cta">
               {primary('hero', 'lg')}
               <TLink lang={lang} to="/case-studies" cta="agency_hero_cases">See results</TLink>
             </div>
-            <p className="ag-hero__note">No brief needed. Reply within one business day.</p>
+            <p className="ag-hero__note">No brief needed. Reply in one business day.</p>
           </div>
           <div className="ag-desk" aria-label="How your team is set up">
             <div className="ag-desk__row ag-desk__row--you">
@@ -108,7 +108,7 @@ export default async function AboutAgency({ params }: P) {
 
       {/* case studies, moved up */}
       <section className="wrap sec" id="results">
-        <SectionHead eyebrow="Results" title="Campaigns we ran,|and what they did.">Three recent ones. The numbers are the clients’ own.</SectionHead>
+        <SectionHead eyebrow="Results" title="Campaigns we ran,|and results.">The numbers are the clients’ own.</SectionHead>
         <div className="ag-proof">
           <Stat value={PROOF.creators} label="creators worked with" />
           <Stat value={PROOF.views} label="views" />
@@ -120,7 +120,7 @@ export default async function AboutAgency({ params }: P) {
 
       {/* why */}
       <section className="wrap sec" id="why">
-        <SectionHead eyebrow="Why MegaEvolution" title="What you get|that a spreadsheet can’t." />
+        <SectionHead eyebrow="Why MegaEvolution" title="What you get|from us." />
         <div className="ag-why">
           {WHY.map((w, i) => (
             <article className="ag-why__c" key={w.t}>
@@ -141,7 +141,7 @@ export default async function AboutAgency({ params }: P) {
 
       {/* markets */}
       <section className="wrap sec" id="markets">
-        <SectionHead eyebrow="Markets" title="Where we can run|your campaign.">Pick a country to see what people watch and where they shop. For the Middle East and the rest of Latin America, ask us.</SectionHead>
+        <SectionHead eyebrow="Markets" title="Where we run|campaigns.">Middle East or more of Latin America? Ask us.</SectionHead>
         <MarketMap lang={lang} initial="kr" />
         <div className="ag-after">{primary('after_markets')}<TLink lang={lang} to="/markets" cta="agency_all_markets">All market pages</TLink></div>
       </section>
@@ -155,17 +155,17 @@ export default async function AboutAgency({ params }: P) {
             <div>
               <h3>What you get</h3>
               <ul className="ticks">
-                <li><Icon name="check" size={16} />Two or three campaign options for your market</li>
-                <li><Icon name="check" size={16} />Example creators with their real rates</li>
+                <li><Icon name="check" size={16} />Two or three campaign options</li>
+                <li><Icon name="check" size={16} />Example creators with real rates</li>
                 <li><Icon name="check" size={16} />A rough cost and a timeline</li>
               </ul>
             </div>
             <div>
               <h3>What happens next</h3>
               <ol className="ag-inq__next">
-                <li>A campaign manager reads your note and replies within one business day.</li>
-                <li>You get the options by email. A call is optional.</li>
-                <li>Nothing is booked or charged until you approve a budget.</li>
+                <li>A manager replies within one business day.</li>
+                <li>Options arrive by email. A call is optional.</li>
+                <li>Nothing is booked until you approve.</li>
               </ol>
             </div>
           </div>

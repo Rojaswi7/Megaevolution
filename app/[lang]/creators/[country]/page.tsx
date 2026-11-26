@@ -40,7 +40,7 @@ export default async function CountryHub({ params }: P) {
         <header className="cr-top cr-top--hub">
           <div>
             <p className="eyebrow"><Flag market={m.id} />Creators in {m.name}</p>
-            <h1 className="h2">{m.adjective} influencers<span className="it">you can book with rates up front.</span></h1>
+            <h1 className="h2">{m.adjective} creators<span className="it">with rates up front.</span></h1>
           </div>
           <div className="cr-intro">{intro.map((p, i) => <p key={i}>{p}</p>)}</div>
         </header>
@@ -73,7 +73,7 @@ export default async function CountryHub({ params }: P) {
         <div className="slab cr-help">
           <div>
             <p className="eyebrow">Agency</p>
-            <h2 className="h2">Rather hand it over?<span className="it">Our {m.short} manager runs it.</span></h2>
+            <h2 className="h2">Hand it over?<span className="it">We run it.</span></h2>
           </div>
           <Cta lang={lang} to={`/about-agency?market=${m.slug}#inquiry`} cta="hub_to_agency" size="lg">Explore your campaign options</Cta>
         </div>

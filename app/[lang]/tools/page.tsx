@@ -70,10 +70,10 @@ export default async function ToolsHub({ params }: P) {
           <div className="th-hero__copy">
             <div>
               <p className="eyebrow">Tools <RoadmapTag status="dev" /></p>
-              <h1 className="h1">The tools our managers use,<span className="it">open to you.</span></h1>
+              <h1 className="h1">Our managers’ tools,<span className="it">open to you.</span></h1>
             </div>
             <div className="th-hero__side">
-              <p className="lede">Five tools, one for each job in a campaign. Use one for a single run, or put the set on a plan.</p>
+              <p className="lede">Five tools, one per campaign job. Pay per run or by plan.</p>
               <div className="th-hero__cta">
                 <Cta lang={lang} to="/tools#plans" cta="tools_hero_choose_plan" size="lg">{CTA.plan}</Cta>
                 <TLink lang={lang} to="/signup?plan=free" cta="tools_hero_start_free">{CTA.startFree}</TLink>
@@ -85,22 +85,22 @@ export default async function ToolsHub({ params }: P) {
       </section>
 
       <section className="wrap sec" aria-label="All tools">
-        <SectionHead eyebrow="All tools, in campaign order" title="One job each.|Priced on their own.">Every tool has a monthly price and a pay-per-use price, so you only pay for what you run.</SectionHead>
+        <SectionHead eyebrow="All tools, in campaign order" title="One job each.|Priced on their own.">Monthly or pay per use.</SectionHead>
         <div className="th-grid">
           {FLOW.map(([k, s], i) => <ToolCard key={s} t={toolBySlug[s]} lang={lang} step={`${String(i + 1).padStart(2, '0')} · ${k}`} lead={i === 0} />)}
         </div>
         <div className="th-agency on-dark">
           <span className="th-agency__ico"><Icon name="users" size={22} /></span>
-          <p><b>Short on time?</b> Our managers run the same tools for you, from the first list to the final report.</p>
+          <p><b>Short on time?</b> Our managers run them for you.</p>
           <Cta lang={lang} to="/about-agency" cta="tools_cross_agency" size="sm">{CTA.agency}</Cta>
         </div>
       </section>
 
       <section className="wrap sec" id="plans">
-        <SectionHead eyebrow="Plans" title="Monthly, yearly|or pay per use.">Start free. Move up when you run campaigns every month. <RoadmapTag status="planned" /></SectionHead>
+        <SectionHead eyebrow="Plans" title="Monthly, yearly|or per use.">Start free, upgrade later. <RoadmapTag status="planned" /></SectionHead>
         <PlanTable lang={lang} source="tools" />
         <div className="row tl-after">
-          <TLink lang={lang} to="/pricing" cta="tools_to_pricing">Compare everything on the pricing page</TLink>
+          <TLink lang={lang} to="/pricing" cta="tools_to_pricing">Compare on the pricing page</TLink>
         </div>
       </section>
 

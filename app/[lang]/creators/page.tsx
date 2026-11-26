@@ -35,13 +35,13 @@ export default async function Creators({ params }: P) {
             <p className="eyebrow">Creator search <RoadmapTag status="dev" /></p>
             <h1 className="h2">Find creators<span className="it">with rates up front.</span></h1>
           </div>
-          <p className="cr-top__note">{CREATORS.length} sample creators in {MARKETS.length} markets on TikTok, Instagram and YouTube. Filter, open a profile, save to a list or order a package. TikTok Shop sales per creator are coming soon.</p>
+          <p className="cr-top__note">{CREATORS.length} sample creators in {MARKETS.length} markets. Filter, save or order.</p>
         </header>
 
         <CreatorExplorer lang={lang} creators={slim(sorted) as any} pageSize={24} mode="full" />
 
         <section className="sec--tight" aria-label="Browse creators">
-          <SectionHead eyebrow="Browse" title="By country|or by category.">Every market and category has its own page with local creators and rates.</SectionHead>
+          <SectionHead eyebrow="Browse" title="By country|or category.">Each has its own page with local rates.</SectionHead>
           <div className="cr-browse">
             <div>
               <h3 className="cr-browse__k">Countries</h3>
@@ -61,9 +61,9 @@ export default async function Creators({ params }: P) {
         <section className="sec--tight">
           <div className="slab cr-help">
             <div>
-              <p className="eyebrow">Short on time?</p>
-              <h2 className="h2">Send us the product.<span className="it">We’ll send back a shortlist.</span></h2>
-              <p className="lede">A local manager casts, contracts and briefs the creators. {PROOF.creators} creators worked with so far.</p>
+              <p className="eyebrow">Agency</p>
+              <h2 className="h2">Short on time?<span className="it">We’ll shortlist.</span></h2>
+              <p className="lede">A local manager casts and briefs them. {PROOF.creators} creators so far.</p>
             </div>
             <Cta lang={lang} to="/about-agency#inquiry" cta="search_to_agency" size="lg">Explore your campaign options</Cta>
           </div>
@@ -73,7 +73,7 @@ export default async function Creators({ params }: P) {
           <FaqCards lang={lang} items={HOME_FAQ.slice(0, 4)} title="Finding|creators." />
         </section>
       </div>
-      <StickyCta lang={lang} to="/about-agency#inquiry" cta="request_campaign" label="Request a campaign" note="Want a shortlist made for you?" />
+      <StickyCta lang={lang} to="/about-agency#inquiry" cta="request_campaign" label="Request a campaign" note="Want a shortlist?" />
     </>
   )
 }

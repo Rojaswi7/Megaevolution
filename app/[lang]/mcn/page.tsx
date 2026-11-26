@@ -18,11 +18,11 @@ export async function generateMetadata({ params }: P) {
 }
 
 const FEATURES: { n: string; t: string; d: string; status: 'live' | 'dev' | 'planned'; cls?: string }[] = [
-  { n: '1', t: 'Homepage builder', d: 'Blocks and templates for a public page: roster, services, contact form. Publish at megaevolution.io/mcn/your-name; your own domain comes later.', status: 'planned', cls: 'ct-feat--dark ct-feat--wide' },
-  { n: '2', t: 'Talent manager dashboard', d: 'Every signed creator in one table: open orders, earnings, last post and who on your team looks after them.', status: 'planned' },
-  { n: '3', t: 'Contracts and counter-offers', d: 'Send a contract with your share. The creator can accept, or counter with a lower share, and you answer in the same thread.', status: 'planned' },
-  { n: '4', t: 'Signed-creator portal', d: 'Your creators see their own orders, payouts and contract terms without seeing anyone else’s.', status: 'planned' },
-  { n: '5', t: 'Shared inbox', d: 'Brand requests for any creator on your roster land in one inbox your whole team can answer.', status: 'dev', cls: 'ct-feat--accent' },
+  { n: '1', t: 'Homepage builder', d: 'A public page from blocks: roster, services, contact. Your own domain comes later.', status: 'planned', cls: 'ct-feat--dark ct-feat--wide' },
+  { n: '2', t: 'Talent manager dashboard', d: 'Every creator in one table: orders, earnings, last post, owner.', status: 'planned' },
+  { n: '3', t: 'Contracts and counter-offers', d: 'Send your share. Creators accept or counter in the same thread.', status: 'planned' },
+  { n: '4', t: 'Signed-creator portal', d: 'Creators see only their own orders, payouts and terms.', status: 'planned' },
+  { n: '5', t: 'Shared inbox', d: 'Brand requests for your roster land in one team inbox.', status: 'dev', cls: 'ct-feat--accent' },
 ]
 const TONES = [1, 3, 2, 4]
 
@@ -37,8 +37,8 @@ export default async function McnPage({ params }: P) {
         <div className="slab ct-hero">
           <div>
             <p className="eyebrow">For MCNs <RoadmapTag status="planned" /></p>
-            <h1 className="h1">Your roster, your page,<span className="it">your contracts.</span></h1>
-            <p className="lede">Bring your MCN to MegaEvolution. Build a public page for your creators, manage them from one dashboard and settle your share with each creator in writing.</p>
+            <h1 className="h1">Your roster.<span className="it">Your page.</span></h1>
+            <p className="lede">A public page, one dashboard and written contracts for your creators.</p>
             <div className="ct-hero__cta">
               <Cta lang={lang} to="/signup?as=mcn" cta="mcn_apply_hero" size="lg">Apply as an MCN</Cta>
               <TLink lang={lang} to={`/mcn/${sample.slug}`} cta="mcn_see_sample">See a sample MCN page</TLink>
@@ -62,7 +62,7 @@ export default async function McnPage({ params }: P) {
       </div>
 
       <section className="wrap sec">
-        <SectionHead eyebrow="What MCNs get" title="Five things,|one login.">Each one replaces a spreadsheet, a shared mailbox or a PDF sent back and forth.</SectionHead>
+        <SectionHead eyebrow="What MCNs get" title="Five things,|one login.">No more spreadsheets or shared mailboxes.</SectionHead>
         <div className="ct-feats">
           {FEATURES.map((f) => (
             <article key={f.t} className={`ct-feat ${f.cls || ''}`}>
@@ -82,7 +82,7 @@ export default async function McnPage({ params }: P) {
           <div className="ct-duo__copy">
             <p className="eyebrow">Homepage builder <RoadmapTag status="planned" /></p>
             <h2 className="h2">Pick a template.<span className="it">Drag in your roster.</span></h2>
-            <p>Start from a template, add the blocks you need and publish. The roster block pulls live numbers from each creator’s profile, so the page never goes out of date.</p>
+            <p>Add blocks and publish. Roster numbers update themselves.</p>
             <div className="ct-tpls">{['Roster first', 'Editorial', 'One page', 'Case-study led'].map((t, i) => <span key={t} className={`chip ${i === 0 ? 'is-on' : ''}`}>{t}</span>)}</div>
             <TLink lang={lang} to={`/mcn/${sample.slug}`} cta="mcn_sample_from_builder">Open the sample result: {sample.name}</TLink>
           </div>
@@ -95,7 +95,7 @@ export default async function McnPage({ params }: P) {
                 <div className="ct-offer__row"><span>Creator counters with a lower share<small>“I bring my own brand deals for beauty.”</small></span><b>20% share</b></div>
                 <div className="ct-offer__row ct-offer__row--now"><span>MCN replies<small>Accept, or meet in the middle</small></span><b>25% share</b></div>
               </div>
-              <p className="small muted">Sample numbers. Both sides sign the final terms in the same thread.</p>
+              <p className="small muted">Sample numbers. Both sides sign in the thread.</p>
             </div>
           </div>
         </div>
@@ -108,7 +108,7 @@ export default async function McnPage({ params }: P) {
       <section className="wrap">
         <div className="slab final">
           <h2 className="h1">Bring your<span className="it">MCN.</span></h2>
-          <p className="lede">Apply with your MCN’s name and roster size. We set up your workspace and send invite links for your creators.</p>
+          <p className="lede">Apply with your name and roster size. We set up the rest.</p>
           <div className="row">
             <Cta lang={lang} to="/signup?as=mcn" cta="mcn_apply_final" size="lg">Apply as an MCN</Cta>
             <Cta lang={lang} to="/login" cta="mcn_preview_workspace" size="lg" variant="ghost">Try the MCN demo login</Cta>

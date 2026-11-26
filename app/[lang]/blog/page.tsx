@@ -22,13 +22,13 @@ export default async function BlogPage({ params }: P) {
       <div className="wrap">
         <Breadcrumbs lang={lang} items={[{ name: 'Blog', path: '/blog' }]} />
         <div className="phero">
-          <SectionHead as="h1" eyebrow="Blog" title="What’s moving,|market by market.">Shopping seasons, platform shifts and rules that change how creator campaigns run.</SectionHead>
+          <SectionHead as="h1" eyebrow="Blog" title="What’s moving,|by market.">Seasons, platform shifts and rules that change campaigns.</SectionHead>
           <BlogList lang={lang} posts={posts} topics={BLOG_TOPICS} />
         </div>
         <div className="slab ct-news" style={{ marginTop: 0 }}>
           <div>
             <h2 className="h2">The market report,<span className="it">once a month.</span></h2>
-            <p>What’s selling, which platforms are moving and what creators charge, by market.</p>
+            <p>What sells, what moves and what creators charge.</p>
           </div>
           <NewsletterForm source="blog" />
         </div>

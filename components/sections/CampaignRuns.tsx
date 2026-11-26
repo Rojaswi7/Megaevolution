@@ -17,10 +17,10 @@ import { useApp } from '../AppState'
 import { track } from '@/lib/track'
 
 const STEPS = [
-  { t: 'Brief', d: 'Tell us the product, the markets and the budget.', you: 'Product, markets, budget', we: 'Read it with our team in each market' },
-  { t: 'Shortlist', d: 'Our team in each market suggests creators who fit, with their rates.', you: 'Pick the creators you like', we: 'Suggest creators, with rates' },
-  { t: 'Launch', d: 'You approve the content. We handle contracts, timing and posting.', you: 'Approve the content', we: 'Contracts, timing and posting' },
-  { t: 'Learn', d: 'One report across every market, so you can see what actually sold.', you: 'See what sold', we: 'One report for every market' },
+  { t: 'Brief', d: 'Product, markets and budget.', you: 'Product, markets, budget', we: 'Read it with our team in each market' },
+  { t: 'Shortlist', d: 'Local teams suggest creators, with rates.', you: 'Pick the creators you like', we: 'Suggest creators, with rates' },
+  { t: 'Launch', d: 'You approve. We handle contracts and posting.', you: 'Approve the content', we: 'Contracts, timing and posting' },
+  { t: 'Learn', d: 'One report for every market.', you: 'See what sold', we: 'One report for every market' },
 ]
 const STEP_MS = 6000
 const PHONE_MARKETS: [string, string][] = [['vn', 'Vietnam'], ['id', 'Indonesia'], ['kr', 'Korea'], ['ph', 'Philippines']]
@@ -279,7 +279,7 @@ export default function CampaignRuns({ lang }: { lang: string }) {
           </ol>
           <div className="cr2-cta">
             <Link className="btn" href={href(lang, '/about-agency#inquiry')} data-cta="campaign_demo_explore_options" prefetch={false}>Explore your campaign options<Arrow /></Link>
-            <span>{touched ? 'You’re driving. It carries on by itself in a moment.' : 'Playing on its own. Tap the phone to take over.'}</span>
+            <span>{touched ? 'You’re driving. It resumes shortly.' : 'Tap the phone to take over.'}</span>
           </div>
         </div>
 

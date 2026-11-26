@@ -26,11 +26,11 @@ const revisions = isTBD(STUDIO.freeRevisions) ? 'TBD' : String(STUDIO.freeRevisi
 
 // Each step shows the status the order page uses at that point.
 const STEPS = [
-  { icon: 'card', status: 'Paid', title: 'Order online', text: 'Choose short or long videos and how many. Pay once by card, or use Plus or Max.' },
-  { icon: 'upload', status: 'In queue', title: 'Send your brief and files', text: 'Upload your footage right after paying and say what the video is for. A few lines is enough.' },
-  { icon: 'film', status: 'Draft ready', title: 'Review the draft', text: 'An editor picks up the order and uploads a draft to your order page.' },
-  { icon: 'refresh', status: 'In revision', title: 'Ask for changes', text: `Free revisions are included (${revisions}). More can be added from the order page.` },
-  { icon: 'download', status: 'Delivered', title: 'Download the final', text: 'Drafts and finals stay in My orders for your whole team.' },
+  { icon: 'card', status: 'Paid', title: 'Order online', text: 'Pick short or long videos. Pay by card or plan.' },
+  { icon: 'upload', status: 'In queue', title: 'Send your brief and files', text: 'Upload footage and a few lines on the goal.' },
+  { icon: 'film', status: 'Draft ready', title: 'Review the draft', text: 'An editor uploads a draft to your order page.' },
+  { icon: 'refresh', status: 'In revision', title: 'Ask for changes', text: `${revisions} free revisions. Add more from the order page.` },
+  { icon: 'download', status: 'Delivered', title: 'Download the final', text: 'Finals stay in My orders for your team.' },
 ]
 
 const INCLUDED = ['A hook in the first seconds', 'Cuts and pacing', 'Captions in your language', 'Music and sound clean-up', 'Sized for TikTok, Reels, Shorts or YouTube']
@@ -50,8 +50,8 @@ export default async function Studio({ params }: P) {
         <div className="wrap ve-hero__grid">
           <div className="ve-hero__copy">
             <p className="eyebrow">Video Editing Studio <RoadmapTag status="dev" /></p>
-            <h1 className="h1">Raw footage in.<span className="it">Ready-to-post videos out.</span></h1>
-            <p className="lede">Human editors who cut for TikTok, Reels and YouTube every day. Order online, send your brief, review the draft.</p>
+            <h1 className="h1">Raw footage in.<span className="it">Posts out.</span></h1>
+            <p className="lede">Human editors for TikTok, Reels and YouTube. Order, brief, review.</p>
             <div className="ve-hero__cta">
               <Cta lang={lang} to={`${PATH}/checkout`} cta="studio_hero_order_video" size="lg">{CTA.video}</Cta>
               <a className="tlink" href="#portfolio" data-cta="studio_hero_see_samples">See sample videos</a>
@@ -66,12 +66,12 @@ export default async function Studio({ params }: P) {
       </section>
 
       <section className="wrap sec ve-pf" id="portfolio">
-        <SectionHead eyebrow="Portfolio" title="Edits by market.|Pick yours.">Korea, Japan and English-speaking audiences cut differently. Samples are placeholders until real videos are added. <RoadmapTag status="planned" /></SectionHead>
+        <SectionHead eyebrow="Portfolio" title="Edits by market.|Pick yours.">Each market cuts differently. Samples are placeholders. <RoadmapTag status="planned" /></SectionHead>
         <Portfolio orderHref={href(lang, `${PATH}/checkout`)} />
       </section>
 
       <section className="wrap sec" id="pricing">
-        <SectionHead eyebrow="Pricing" title="Pay per video,|or subscribe.">One-time card checkout, or a monthly plan if you order every month. <RoadmapTag status="dev" /></SectionHead>
+        <SectionHead eyebrow="Pricing" title="Pay per video,|or subscribe.">Pay once, or monthly if you order often. <RoadmapTag status="dev" /></SectionHead>
         <div className="ve-price">
           {STUDIO.products.map((p, i) => (
             <article className={`ve-card ${i === 0 ? 've-card--accent' : ''}`} key={p.id}>
@@ -121,7 +121,7 @@ export default async function Studio({ params }: P) {
       </section>
 
       <section className="wrap sec" id="how">
-        <SectionHead eyebrow="How it works" title="Five steps,|all on one order page.">You always know which video is where. The tag on each step is the status you’ll see. <RoadmapTag status="dev" /></SectionHead>
+        <SectionHead eyebrow="How it works" title="Five steps,|one order page.">Each tag is the status you’ll see. <RoadmapTag status="dev" /></SectionHead>
         <ol className="ve-steps">
           {STEPS.map((s, i) => (
             <li key={s.title} className={i === STEPS.length - 1 ? 'is-last' : ''}>
@@ -140,7 +140,7 @@ export default async function Studio({ params }: P) {
       <section className="wrap sec">
         <div className="ve-cross on-dark">
           <span className="ve-cross__ico"><Icon name="users" size={22} /></span>
-          <p><b>Need the creators too?</b> We can cast, brief and manage the creators, then edit what they film.</p>
+          <p><b>Need creators too?</b> We cast them, then edit what they film.</p>
           <Cta lang={lang} to="/about-agency" cta="studio_cross_agency" size="sm">{CTA.agency}</Cta>
         </div>
       </section>

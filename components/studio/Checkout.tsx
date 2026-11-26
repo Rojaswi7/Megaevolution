@@ -129,8 +129,8 @@ export default function Checkout({ lang }: { lang: string }) {
 
           {step === 'account' && (
             <section className="st-box" aria-labelledby="co-acct">
-              <h2 id="co-acct">Log in to keep your order in one place</h2>
-              <p>Your drafts, revisions and receipts live on your order page. Use the dummy brand account, or continue with an email.</p>
+              <h2 id="co-acct">Log in to track your order</h2>
+              <p>Drafts and receipts live on your order page.</p>
               <button className="st-acct" onClick={() => { setRole('brand'); track('gate_converted', { gate: 'checkout_login', to: 'dummy_brand' }); go('payment') }} data-cta="checkout_continue_as_brand">
                 <span className={`av tone-${brand.tone}`}>{brand.initial}</span>
                 <div><b>Continue as {brand.name} (brand, dummy)</b><small>{brand.email} · {brand.org}</small></div>
@@ -139,7 +139,7 @@ export default function Checkout({ lang }: { lang: string }) {
               <p className="st-or">or</p>
               <form className="stack" onSubmit={(e) => { e.preventDefault(); track('form_submitted', { form: 'checkout_guest_email' }); go('payment') }}>
                 <label className="field"><span>Work email</span><input className="input" type="email" required value={guest} onChange={(e) => setGuest(e.target.value)} placeholder="you@company.com" autoComplete="email" /></label>
-                <p className="small muted">We email a login code, so there is no password to remember. (Mock: any address works.)</p>
+                <p className="small muted">We email a login code. (Mock: any address works.)</p>
                 <div className="row">
                   <button className="btn" data-cta="checkout_continue_guest">Continue with email<Arrow /></button>
                   <button type="button" className="tlink" onClick={() => go('cart')}>Back to order</button>
@@ -160,7 +160,7 @@ export default function Checkout({ lang }: { lang: string }) {
                   <label className="field"><span>Security code</span><input className="input" required defaultValue="123" autoComplete="off" /></label>
                 </div>
                 <label className="field"><span>Company name for the invoice <small>(optional)</small></span><input className="input" defaultValue={account ? account.org.replace(/ \(.*\)/, '') : ''} autoComplete="off" /></label>
-                <p className="st-fake"><Icon name="lock" size={14} />These are test values. This mockup never sends or stores card details.</p>
+                <p className="st-fake"><Icon name="lock" size={14} />Test values. This mockup never stores card details.</p>
                 <div className="st-pay">
                   <div className="stack">
                     <button className="btn btn--lg" data-cta="checkout_pay">Pay <Money usd={total} /><Arrow /></button>
@@ -194,8 +194,8 @@ export default function Checkout({ lang }: { lang: string }) {
               </section>
               {plan === 'once' && (
                 <section className="st-box" aria-labelledby="co-up">
-                  <h2 id="co-up">Save on every order with Plus or Max</h2>
-                  <p>Ordering again next month? A plan lowers the price of every video. Change or cancel any time in the billing portal.</p>
+                  <h2 id="co-up">Save with Plus or Max</h2>
+                  <p>A plan lowers every video’s price. Cancel any time.</p>
                   <div className="st-upsell">
                     {STUDIO_SUBSCRIPTIONS.map((s) => (
                       <button key={s.id} className="st-opt" onClick={() => pickPlan(s.id as 'plus' | 'max')} data-cta={`checkout_upsell_${s.id}`}>
@@ -214,7 +214,7 @@ export default function Checkout({ lang }: { lang: string }) {
           {step === 'brief' && (
             <section className="st-box" aria-labelledby="co-brief">
               <h2 id="co-brief">Send your brief and files</h2>
-              <p>Short is fine. Editors read this before they open your footage.</p>
+              <p>Short is fine. Editors read it first.</p>
               <form className="stack" onSubmit={(e) => { e.preventDefault(); track('brief_submitted', { order: orderId, files: files.length }); track('form_submitted', { form: 'studio_brief' }); go('finish') }}>
                 <label className="field"><span>What is the video for?</span><input className="input" required defaultValue="Serum launch, TikTok and Reels" /></label>
                 <label className="field"><span>Anything the editor should know? <small>(tone, must-have shots, examples you like)</small></span><textarea className="textarea" defaultValue="Hook in the first second. Show the texture shot before the price. Captions in English." /></label>
@@ -252,8 +252,8 @@ export default function Checkout({ lang }: { lang: string }) {
               <section className="st-box">
                 <h2>What happens next</h2>
                 <ol className="st-next">
-                  <li><b>1</b><span>An editor picks up your order and the status changes to “Editing”.</span></li>
-                  <li><b>2</b><span>You get an email when a draft is ready. Download it from My orders.</span></li>
+                  <li><b>1</b><span>An editor picks it up (“Editing”).</span></li>
+                  <li><b>2</b><span>We email you when a draft is ready.</span></li>
                   <li><b>3</b><span>Ask for revisions on the same page. Free revisions included: {isTBD(STUDIO.freeRevisions) ? 'TBD' : STUDIO.freeRevisions}.</span></li>
                   <li><b>4</b><span>Approve, then download the final video.</span></li>
                 </ol>

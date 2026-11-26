@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: P) {
 }
 
 const CAN = [
-  ['search', 'Search creators', 'Same filters as the site: country, category, platform, followers, engagement.'],
+  ['search', 'Search creators', 'Same filters as the site.'],
   ['user', 'Open a creator', 'Overview, channels, audience and rates.'],
   ['bookmark', 'Build lists', 'Create, rename and add to saved lists.'],
   ['inbox', 'Follow orders', 'Status, drafts, deadlines and messages.'],
@@ -28,10 +28,10 @@ const CAN = [
 ]
 const ASKS = ['Accepting an order', 'Publishing an MCN homepage', 'Sending a message, if you turn this on', 'Anything that spends money']
 const FAQ = [
-  { q: 'Is the connector free?', a: 'Yes. Connecting your AI is free. It works with the same account and plan you already use on MegaEvolution.' },
-  { q: 'Can the AI spend money or accept orders by itself?', a: 'No. Accepting an order and publishing a homepage always wait for your approval on MegaEvolution. You can also require approval before any message is sent.' },
-  { q: 'Which AI apps work?', a: 'Claude, ChatGPT, Cursor and Gemini, and any other app that supports MCP connectors.' },
-  { q: 'What can the AI see?', a: 'Exactly what your account can see, in every organization you belong to — nothing more.' },
+  { q: 'Is the connector free?', a: 'Yes. It uses your existing account and plan.' },
+  { q: 'Can the AI spend money or accept orders by itself?', a: 'No. Orders and homepage publishing always wait for your approval.' },
+  { q: 'Which AI apps work?', a: 'Claude, ChatGPT, Cursor, Gemini and any MCP app.' },
+  { q: 'What can the AI see?', a: 'Only what your account can see.' },
   { q: 'What is the connector URL?', a: 'https://api.megaevolution.io/mcp — paste it where your AI app asks for a custom connector or MCP server.' },
 ]
 
@@ -45,8 +45,8 @@ export default async function ConnectAi({ params }: P) {
         <div className="wrap cai-hero__grid">
           <div className="cai-hero__copy">
             <p className="eyebrow">Connect your AI <span className="tag tag--accent">New</span> <RoadmapTag status="live" /></p>
-            <h1 className="h1">Run MegaEvolution<span className="it">from the chat you already use.</span></h1>
-            <p className="lede">Add one connector to Claude, ChatGPT, Cursor or Gemini. Then ask in plain words: find creators, check orders, draft replies.</p>
+            <h1 className="h1">MegaEvolution<span className="it">in your AI chat.</span></h1>
+            <p className="lede">Add one connector, then ask: find creators, check orders, draft replies.</p>
             <div className="cai-url">
               <span className="cai-url__k">Connector URL</span>
               <CopyUrl source="hero" />
@@ -60,21 +60,21 @@ export default async function ConnectAi({ params }: P) {
       </section>
 
       <section className="wrap sec" id="connect">
-        <SectionHead eyebrow="Set it up" title="Four steps.|About two minutes.">Pick your AI app. The connector URL is the same everywhere.</SectionHead>
+        <SectionHead eyebrow="Set it up" title="Four steps.|Two minutes.">Same connector URL in every app.</SectionHead>
         <SetupSteps />
       </section>
 
       <section className="wrap sec cai-trust" aria-label="What the connector can do">
         <div className="cai-can">
           <p className="eyebrow">What it can do</p>
-          <h2 className="h3">Everything your account can, by asking.</h2>
+          <h2 className="h3">Your account, by asking.</h2>
           <ul>{CAN.map(([i, t, d]) => <li key={t}><span><Icon name={i} size={18} /></span><b>{t}</b><small>{d}</small></li>)}</ul>
         </div>
         <div className="cai-asks on-dark">
           <span className="cai-asks__ico"><Icon name="shield" size={24} /></span>
           <h2 className="h3">Always asks you first</h2>
           <ul>{ASKS.map((a) => <li key={a}><Icon name="lock" size={15} />{a}</li>)}</ul>
-          <p>The connector acts as you. It sees only what your account sees, and important actions wait for your approval on MegaEvolution.</p>
+          <p>It acts as you. Important actions wait for your approval.</p>
         </div>
       </section>
 
@@ -82,12 +82,12 @@ export default async function ConnectAi({ params }: P) {
         <div className="cai-app">
           <div className="cai-app__copy">
             <p className="eyebrow">Coming next <RoadmapTag status="planned" /></p>
-            <h2 className="h2">An AI manager for every creator,<span className="it">and a brand dashboard you run by chat.</span></h2>
+            <h2 className="h2">AI managers for creators,<span className="it">chat dashboards for brands.</span></h2>
             <div className="cai-app__form"><WaitlistForm source="ai_native_app" /></div>
           </div>
           <div className="cai-app__two">
-            <div><Icon name="user" size={20} /><b>For creators</b><small>Answers brand requests, keeps your rates current and chases approvals.</small></div>
-            <div><Icon name="building" size={20} /><b>For brands</b><small>Ask for a campaign, get a shortlist, approve drafts and read the report in one chat.</small></div>
+            <div><Icon name="user" size={20} /><b>For creators</b><small>Answers requests and keeps rates current.</small></div>
+            <div><Icon name="building" size={20} /><b>For brands</b><small>Request, approve and report, in one chat.</small></div>
           </div>
         </div>
       </section>

@@ -17,11 +17,11 @@ type P = { params: Promise<{ lang: string; tool: string }> }
 const ICON: Record<string, string> = { 'ai-listup': 'list', 'performance-report': 'chart', 'ai-video-edit': 'film', 'commerce-data': 'bag', 'script-studio': 'pen' }
 // Headline split for the two-line title: bold line | italic line.
 const HEAD: Record<string, string> = {
-  'ai-listup': 'Paste a brief.|Get a checked creator list.',
-  'performance-report': 'One campaign report|your client can read.',
-  'ai-video-edit': 'From script or raw clip|to a sample video.',
+  'ai-listup': 'Paste a brief.|Get checked creators.',
+  'performance-report': 'One report|your client reads.',
+  'ai-video-edit': 'Script or clip in.|Sample video out.',
   'commerce-data': 'See which creators|really sell.',
-  'script-studio': 'Scripts that pass|the brand’s guidelines.',
+  'script-studio': 'Scripts that pass|brand guidelines.',
 }
 
 export const dynamicParams = false
@@ -84,7 +84,7 @@ export default async function ToolPage({ params }: P) {
       <section className="wrap sec--tight" id="demo" aria-labelledby="h-demo">
         <div className="tl-demohead">
           <h2 className="h3" id="h-demo">{t.comingSoon ? 'A first look' : 'Try it here'} <span className="it it--inline">with sample data</span></h2>
-          <p className="small muted">A working mock of the real screen. Nothing you type is sent.</p>
+          <p className="small muted">A working mock. Nothing you type is sent.</p>
         </div>
         <ToolDemo slug={t.slug} lang={lang} />
         <div className="row tl-after">
@@ -118,7 +118,7 @@ export default async function ToolPage({ params }: P) {
         <div className="slab tl-strip">
           <div>
             <p className="eyebrow">Pricing</p>
-            <h2 className="h2">Use it once,<span className="it">or put it on a plan.</span></h2>
+            <h2 className="h2">Use it once,<span className="it">or on a plan.</span></h2>
             <ul className="tl-strip__rows">
               <li><span>Pay per use</span><b><Money usd={ppu.price} /> {ppu.unit}</b></li>
               {paid.map((p) => <li key={p.id}><span>{p.name} plan</span><b><Money usd={p.monthly} per="/month" /></b></li>)}
@@ -138,7 +138,7 @@ export default async function ToolPage({ params }: P) {
         <div className="band tl-cross">
           <div>
             <p className="eyebrow">Want us to do it for you?</p>
-            <h2 className="h3">A campaign manager runs {t.name} and the rest of the campaign for you.</h2>
+            <h2 className="h3">A campaign manager runs {t.name} for you.</h2>
           </div>
           <Cta lang={lang} to="/about-agency" cta={`tool_cross_agency_${t.slug}`} variant="dark">{CTA.agency}</Cta>
         </div>

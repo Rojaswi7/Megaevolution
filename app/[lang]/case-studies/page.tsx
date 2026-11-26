@@ -26,7 +26,7 @@ const TONES = ['accent', 'light', 'dark'] as const
 export default async function CaseStudies({ params }: P) {
   const { lang } = await params
   const [feat, ...rest] = CASES
-  const [head, tail] = feat.title.includes(': ') ? feat.title.split(': ') : [feat.title, '']
+  const [head, tail] = (feat.headline ?? feat.title).includes(': ') ? (feat.headline ?? feat.title).split(': ') : [feat.headline ?? feat.title, '']
   const featMarkets = feat.markets.map((s) => marketBySlug[s]).filter(Boolean)
   return (
     <>
@@ -35,12 +35,12 @@ export default async function CaseStudies({ params }: P) {
 
       <section className="wrap cs-sec">
         <SectionHead as="h1" eyebrow="Case studies" title="What happened|when brands tried it.">
-          What the client wanted, what they got, and what they said about it. Where a client asked us not to share something, we left it out.
+          What each client wanted, and what they got.
         </SectionHead>
         <ul className="cs-proof" aria-label="Across all campaigns">
           <li><b className="num">{PROOF.creators}</b>creators worked with</li>
           <li><b className="num">{PROOF.views}</b>views</li>
-          <li><b className="num">{PROOF.engagement}</b>average engagement on paid posts, from {PROOF.reports} reports</li>
+          <li><b className="num">{PROOF.engagement}</b>avg. engagement on paid posts</li>
         </ul>
 
         <article className="cs-feat on-dark">
@@ -70,7 +70,7 @@ export default async function CaseStudies({ params }: P) {
           <p className="cs-next__no" aria-hidden="true">05</p>
           <div>
             <h2 className="h2">Your brand<span className="it">could be case 05.</span></h2>
-            <p>Tell us the product and the markets. A campaign manager comes back with creators, prices and a plan within one business day.</p>
+            <p>Tell us the product and markets. We reply within one business day.</p>
           </div>
           <div className="cs-next__cta">
             <Cta lang={lang} to="/about-agency#inquiry" cta="cases_explore_options" variant="dark" size="lg">{CTA.agency}</Cta>

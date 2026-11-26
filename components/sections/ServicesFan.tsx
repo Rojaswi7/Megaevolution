@@ -9,11 +9,11 @@ import { SectionHead, Cta } from '../ui'
 import { track } from '@/lib/track'
 
 const ITEMS = [
-  { t: 'Creator discovery', d: 'Shortlists by market, category and real rate.', icon: 'search', tone: 6 },
-  { t: 'Localised briefs', d: 'Your message, rewritten by someone who lives there.', icon: 'pen', tone: 0 },
-  { t: 'Campaign management', d: 'Booking, contracts, approvals and timelines.', icon: 'users', tone: 1 },
-  { t: 'Content & usage rights', d: 'Native videos you can reuse in ads, rights agreed up front.', icon: 'film', tone: 4 },
-  { t: 'Reporting', d: 'One view of every market, so you can see what actually sold.', icon: 'chart', tone: 5 },
+  { t: 'Creator discovery', d: 'Shortlists by market, category and rate.', icon: 'search', tone: 6 },
+  { t: 'Localised briefs', d: 'Rewritten by someone who lives there.', icon: 'pen', tone: 0 },
+  { t: 'Campaign management', d: 'Booking, contracts and approvals.', icon: 'users', tone: 1 },
+  { t: 'Content & usage rights', d: 'Videos you can reuse in ads.', icon: 'film', tone: 4 },
+  { t: 'Reporting', d: 'One view of every market.', icon: 'chart', tone: 5 },
 ]
 // size by distance from the active tile: [flex-grow, height %]
 const SIZES = [[2.9, 100], [2.05, 74], [1.4, 55], [1.05, 42], [0.85, 34]]

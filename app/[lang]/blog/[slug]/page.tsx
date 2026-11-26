@@ -49,14 +49,14 @@ export default async function BlogPost({ params }: P) {
             {market ? (
               <>
                 <h2 className="h3">Planning a campaign in {market.short}?</h2>
-                <p>See {market.adjective} creators with their rates, or ask our {market.short} manager.</p>
+                <p>See {market.adjective} creators and rates, or ask our manager.</p>
                 <Cta lang={lang} to={`/creators/${market.slug}`} cta="blog_post_search_country">Search creators in {market.short}</Cta>
                 <Link className="tlink" style={{ color: '#fff' }} href={href(lang, '/about-agency#inquiry')} data-cta="blog_post_talk_manager" prefetch={false}>Talk to our {market.short} manager</Link>
               </>
             ) : (
               <>
                 <h2 className="h3">Want this run for you?</h2>
-                <p>One account manager, and a local manager in every market. No brief needed.</p>
+                <p>One manager, local help in every market.</p>
                 <Cta lang={lang} to="/about-agency" cta="blog_post_agency">Explore your campaign options</Cta>
               </>
             )}
@@ -70,7 +70,7 @@ export default async function BlogPost({ params }: P) {
       <div className="slab ct-news">
         <div>
           <h2 className="h2">The market report,<span className="it">once a month.</span></h2>
-          <p>What’s selling, which platforms are moving and what creators charge, by market.</p>
+          <p>What sells, what moves and what creators charge.</p>
         </div>
         <NewsletterForm source="blog" />
       </div>

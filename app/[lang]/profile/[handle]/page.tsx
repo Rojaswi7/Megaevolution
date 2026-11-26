@@ -93,7 +93,7 @@ export default async function Profile({ params }: P) {
                 <div className="row cr-head__act">
                   <a className="btn" href="#rates" data-cta="profile_order_package_top">Order a package<Arrow /></a>
                   <SaveButton handle={c.handle} label />
-                  <GatedButton lang={lang} reason="export_pdf_profile" title="Export this profile as a PDF" text="Create a free account to export rate cards and audience analytics as a PDF, in your language.">Export as PDF</GatedButton>
+                  <GatedButton lang={lang} reason="export_pdf_profile" title="Export this profile as a PDF" text="Free account needed to export rates and audience as a PDF.">Export as PDF</GatedButton>
                   <RoadmapTag status="dev" />
                 </div>
               </div>
@@ -113,7 +113,7 @@ export default async function Profile({ params }: P) {
               ))}
               <div className="cr-plat cr-plat--soon" title="Coming soon: TikTok Shop sales per creator">
                 <p className="cr-plat__n"><Icon name="bag" size={18} />TikTok Shop sales <RoadmapTag status="planned" /></p>
-                <p className="small muted">Coming soon: sales per creator and product. <Link className="ulink" href={href(lang, '/tools/commerce-data')} data-cta="profile_commerce_waitlist" prefetch={false}>Join the waitlist</Link></p>
+                <p className="small muted">Sales per creator, coming soon. <Link className="ulink" href={href(lang, '/tools/commerce-data')} data-cta="profile_commerce_waitlist" prefetch={false}>Join the waitlist</Link></p>
               </div>
             </section>
 
@@ -122,7 +122,7 @@ export default async function Profile({ params }: P) {
               <div className="cr-tiles">
                 {tiles.map((t, i) => <Thumb key={i} c={c} caption={t.caption} tone={t.tone} views={t.views} platform={t.platform} ratio="9 / 14" />)}
               </div>
-              <p className="small muted cr-note">Sample tiles. Real profiles show the creator’s latest posts with a poster image, loaded as you scroll.</p>
+              <p className="small muted cr-note">Sample tiles. Real profiles show latest posts.</p>
             </section>
 
             <AudiencePanel lang={lang} handle={c.handle} audience={audience} />
@@ -131,13 +131,13 @@ export default async function Profile({ params }: P) {
               <div className="card card--pad">
                 <p className="eyebrow eyebrow--plain">Video Editing Studio</p>
                 <h2 className="h3">Need {first}’s video edited?</h2>
-                <p className="muted">Add editing <Money usd={STUDIO.addOnFrom} from />. Our editors cut ad-ready versions from the raw footage.</p>
+                <p className="muted">Ad-ready edits <Money usd={STUDIO.addOnFrom} from />.</p>
                 <TLink lang={lang} to="/video-editing" cta="profile_cross_sell_editing">Order a video</TLink>
               </div>
               <div className="card card--pad cr-cross2__dark">
                 <p className="eyebrow eyebrow--plain">Agency</p>
-                <h2 className="h3">Run a multi-country campaign with a manager</h2>
-                <p>One account manager, a local manager in {m.name} and every other market.</p>
+                <h2 className="h3">Running more than one country?</h2>
+                <p>One manager, plus a local one in {m.name}.</p>
                 <TLink lang={lang} to={`/about-agency?market=${m.slug}`} cta="profile_cross_sell_agency">Explore your campaign options</TLink>
               </div>
             </section>
