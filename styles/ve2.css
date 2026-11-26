@@ -45,7 +45,7 @@
 @media (prefers-reduced-motion: reduce) { .sw__edit img, .sw__cap b, .sw__bar i, .sw__rec i { animation: none; } }
 
 /* ---------- hero ---------- */
-.ve2-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 32px 40px; align-items: center; padding: 0; }
+.ve2-hero { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 32px 48px; align-items: center; padding: 0; }
 .ve2-hero__copy { display: grid; gap: 14px; justify-items: start; }
 .ve2-hero__h { font-size: clamp(30px, 4vw, 50px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; }
 .ve2-hero__h .it { display: block; }
@@ -58,8 +58,11 @@
 .ve2-facts span { font-size: 11.5px; color: var(--ink-3); }
 .ve2-facts b, .ve2-facts b * { font-size: 15px; font-weight: 600; }
 .ve2-hero__demo { display: grid; gap: 10px; justify-items: center; }
-.ve2-hero__pair { display: grid; grid-template-columns: 1fr 0.82fr; align-items: end; gap: 14px; width: 100%; max-width: 540px; }
-.ve2-hero__pair .sw:last-child { margin-bottom: 28px; }
+.ve2-hero__pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; width: 100%; }
+.ve2-hero__pair .sw:nth-child(2) { margin-top: 36px; }
+.ve2-hero__pair .sw { border-radius: 20px; }
+.ve2-hero__pair .sw__hook { font-size: 15px; }
+.ve2-hero__pair .sw__cap b { font-size: 12px; }
 .ve2-hint { font-size: 12px; color: var(--ink-3); }
 .ve2-hero__demo { gap: 6px; }
 
@@ -111,7 +114,10 @@
 @media (max-width: 1100px) { .ve2-samples { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ve2-price { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
   .ve2-hero { grid-template-columns: 1fr; gap: 28px; padding-bottom: 32px; }
-  .ve2-hero__pair { max-width: 420px; }
+  .ve2-hero__pair { gap: 8px; }
+  .ve2-hero__pair .sw:nth-child(2) { margin-top: 20px; }
+  .ve2-hero__pair .sw__hook { font-size: 11px; }
+  .ve2-hero__pair .sw__cap, .ve2-hero__pair .sw__rec, .ve2-hero__pair .sw__tag { display: none; }
   .ve2-steps { grid-template-columns: 1fr; }
   .ve2-steps li, .ve2-steps li + li { padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--line); }
   .ve2-sec { padding-top: 48px; }
