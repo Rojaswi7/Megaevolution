@@ -210,3 +210,22 @@ html:not(#z) .studio2__clips .sw:nth-child(2) { margin-top: 36px; }
   html:not(#z) .hero3__copy .hs { margin-top: 28px; }
   html:not(#z) .hero3__copy .lede { margin-top: 14px; }
 }
+
+/* ---------- workspaces and sign-in: the same controls ---------- */
+/* card titles inside workspaces */
+html:not(#z) .ws__main h3:not([class$='-k']):not(:is(.mc2-stage, .wb-prev, .mc2-portal) *) { font-size: var(--fs-card); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+/* segmented toggles: one height, pill shape, navy when on */
+html:not(#z) :is(.wb2-seg, .bw-seg, .pf-seg, .ag-viewseg, .ag-stagepick, .bo-filter) button {
+  height: 34px; min-height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+}
+html:not(#z) :is(.wb2-seg, .bw-seg, .pf-seg, .ag-viewseg, .ag-stagepick, .bo-filter) button:is([aria-pressed='true'], .is-on, [aria-selected='true']) { background: var(--navy); color: #fff; }
+/* choice chips */
+html:not(#z) :is(.pf-chips, .cr2-chips) button { height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+/* form fields: 44px, 12px corners; compact inline selects 34px */
+html:not(#z) :is(.input, .select, .textarea, .pf-fields input, .pf-fields select, .cr2-fields input, .cr2-fields select, .pf-lock input, .pf-pre input, .pf-del input) { border-radius: 12px; font-size: 14.5px; }
+html:not(#z) :is(.input, .select, .pf-fields input, .pf-fields select, .cr2-fields input, .cr2-fields select, .pf-lock input, .pf-pre input, .pf-del input) { height: 44px; min-height: 44px; }
+html:not(#z) :is(.wa-sel, .cr2-lang select) { height: 34px; border-radius: 999px; padding-inline: 12px 28px; font-size: 13px; }
+/* text that was invisible */
+html:not(#z) .bo-plan__act .btn--ghost { color: inherit; }
+html:not(#z) .ag-lu__n { color: var(--ink-3); }
+html:not(#z) .bo-plan .money__per { color: var(--on-dark-2); }
