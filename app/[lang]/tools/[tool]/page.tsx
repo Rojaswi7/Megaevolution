@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import '@/styles/tools.css'
+import '@/styles/tools-hub2.css'
 import { href, CTA, LOCALES } from '@/data/site'
 import { TOOLS, toolBySlug } from '@/data/tools'
 import { TOOL_FROM, PAY_PER_USE, TOOL_PLANS } from '@/data/pricing'
@@ -58,7 +59,7 @@ export default async function ToolPage({ params }: P) {
 
       <div className="wrap">
         <Breadcrumbs lang={lang} items={[{ name: 'Tools', path: '/tools' }, { name: t.name, path }]} />
-        <header className="phero tl-thero">
+        <header className="phero tl-thero tl2-hero">
           <div>
             <p className="eyebrow"><Icon name={ICON[t.slug]} size={15} />{t.name} {t.comingSoon ? <span className="tag tag--soon">Coming soon</span> : null} <RoadmapTag status={t.status} /></p>
             <h1 className="h1">{HEAD[t.slug].split('|')[0]}<span className="it">{HEAD[t.slug].split('|')[1]}</span></h1>
@@ -89,7 +90,6 @@ export default async function ToolPage({ params }: P) {
         <ToolDemo slug={t.slug} lang={lang} />
         <div className="row tl-after">
           <Cta lang={lang} to={t.comingSoon ? `${path}#demo` : `/signup?tool=${t.slug}`} cta={`tool_demo_cta_${t.slug}`}>{t.comingSoon ? 'Join the waitlist' : `Start free with ${t.name}`}</Cta>
-          <TLink lang={lang} to="/pricing" cta={`tool_demo_pricing_${t.slug}`}>See plans and pricing</TLink>
         </div>
       </section>
 
@@ -113,49 +113,34 @@ export default async function ToolPage({ params }: P) {
         </ul>
       </section>
 
-      {/* plans strip */}
+      {/* pricing */}
       <section className="wrap sec" id="pricing">
-        <div className="slab tl-strip">
+        <div className="tl2-price">
           <div>
-            <p className="eyebrow">Pricing</p>
-            <h2 className="h2">Use it once,<span className="it">or on a plan.</span></h2>
-            <ul className="tl-strip__rows">
+            <h2 className="tl2-h">Use it once, <span className="it">or on a plan.</span></h2>
+            <ul className="tl2-price__rows">
               <li><span>Pay per use</span><b><Money usd={ppu.price} /> {ppu.unit}</b></li>
               {paid.map((p) => <li key={p.id}><span>{p.name} plan</span><b><Money usd={p.monthly} per="/month" /></b></li>)}
               <li><span>Enterprise</span><b>Contact us</b></li>
             </ul>
           </div>
-          <div className="tl-strip__cta">
-            <Cta lang={lang} to="/pricing" cta={`tool_strip_choose_plan_${t.slug}`} size="lg">{CTA.plan}</Cta>
+          <div className="tl2-price__cta">
+            <Cta lang={lang} to="/pricing" cta={`tool_strip_choose_plan_${t.slug}`}>{CTA.plan}</Cta>
             <TLink lang={lang} to="/tools#plans" cta={`tool_strip_compare_${t.slug}`}>Compare plans</TLink>
-            <Trust items={planTrustItems} />
+            <Trust items={planTrustItems.slice(0, 2)} />
           </div>
         </div>
-      </section>
-
-      {/* cross-sell */}
-      <section className="wrap sec">
-        <div className="band tl-cross">
-          <div>
-            <p className="eyebrow">Want us to do it for you?</p>
-            <h2 className="h3">A campaign manager runs {t.name} for you.</h2>
-          </div>
-          <Cta lang={lang} to="/about-agency" cta={`tool_cross_agency_${t.slug}`} variant="dark">{CTA.agency}</Cta>
-        </div>
+        <p className="th2-agency"><Icon name="users" size={16} /><span><b>Want us to do it?</b> A campaign manager runs {t.name} for you.</span><TLink lang={lang} to="/about-agency" cta={`tool_cross_agency_${t.slug}`}>{CTA.agency}</TLink></p>
       </section>
 
       {/* FAQ */}
       <section className="wrap sec" id="faq">
         <FaqCards lang={lang} items={t.faq} title={`About|${t.name}.`} />
-          <div className="row tl-after">
-            <a className="btn" href="#demo" data-cta={`tool_faq_try_${t.slug}`}>{tryLabel}<Icon name="arrow" size={16} className="arr" stroke={1.9} /></a>
-            <TLink lang={lang} to="/pricing" cta={`tool_faq_pricing_${t.slug}`}>Pricing</TLink>
-          </div>
       </section>
 
       {/* other tools */}
       <section className="wrap sec" aria-labelledby="h-more">
-        <h2 className="eyebrow" id="h-more">More tools</h2>
+        <h2 className="tl2-h" id="h-more">More tools</h2>
         <ul className="tl-more">
           {others.map((o) => (
             <li key={o.slug}><Link href={href(lang, `/tools/${o.slug}`)} prefetch={false} data-cta={`tool_more_${o.slug}`}><Icon name={ICON[o.slug]} size={18} /><b>{o.name}</b><span>{o.job}</span></Link></li>

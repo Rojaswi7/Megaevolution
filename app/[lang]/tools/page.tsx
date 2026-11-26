@@ -3,9 +3,10 @@
 import Link from 'next/link'
 import '@/styles/tools.css'
 import '@/styles/tools-hub.css'
+import '@/styles/tools-hub2.css'
 import { href, CTA } from '@/data/site'
 import { TOOLS, type Tool } from '@/data/tools'
-import { TOOL_FROM, TOOL_PLANS, PAY_PER_USE } from '@/data/pricing'
+import { TOOL_FROM, TOOL_PLANS } from '@/data/pricing'
 import { PRICING_FAQ } from '@/data/faq'
 import { pageMeta, productLd, offerLd, abs, itemListLd } from '@/lib/seo'
 import { Cta, TLink, SectionHead, Breadcrumbs, JsonLd, RoadmapTag, StickyCta } from '@/components/ui'
@@ -21,33 +22,25 @@ const TOOL_ICON: Record<string, string> = { 'ai-listup': 'list', 'performance-re
 // The order a campaign actually runs in.
 const FLOW: [string, string][] = [['Find', 'ai-listup'], ['Check sales', 'commerce-data'], ['Script', 'script-studio'], ['Draft', 'ai-video-edit'], ['Report', 'performance-report']]
 const toolBySlug = Object.fromEntries(TOOLS.map((t) => [t.slug, t]))
-const ppu = (slug: string) => (PAY_PER_USE as Record<string, { price: number | 'TBD'; unit: string }>)[slug]
 
 export async function generateMetadata({ params }: P) {
   const { lang } = await params
   return pageMeta({ lang, path: '/tools', title: 'Influencer Marketing Tools & Plans — AI Listup, Reports, Scripts', description: DESC })
 }
 
-function ToolCard({ t, lang, step, lead }: { t: Tool; lang: string; step: string; lead?: boolean }) {
-  const u = ppu(t.slug)
+function ToolRow({ t, lang, n, step }: { t: Tool; lang: string; n: number; step: string }) {
   return (
-    <article className={`th-card ${lead ? 'th-card--lead' : ''} ${t.comingSoon ? 'th-card--soon' : ''}`}>
-      <div className="th-card__top">
-        <span className="th-card__ico"><Icon name={TOOL_ICON[t.slug]} size={22} /></span>
-        <span className="th-card__step">{step}</span>
-        {t.comingSoon ? <span className="tag tag--soon">Coming soon</span> : null}
-        <RoadmapTag status={t.status} />
-      </div>
-      <h3 className="h3"><Link className="th-card__link" href={href(lang, `/tools/${t.slug}`)} prefetch={false} data-cta={`tools_card_title_${t.slug}`}>{t.name}</Link></h3>
-      <p className="th-card__job">{t.job}</p>
-      <ul className="th-card__feat">
-        {t.features.slice(0, lead ? 4 : 3).map((f) => <li key={f.title}><Icon name="check" size={14} />{lead ? <span><b>{f.title}</b>{f.text}</span> : f.title}</li>)}
-      </ul>
-      <div className="th-card__foot">
-        <p className="th-card__price"><Money usd={TOOL_FROM[t.slug]} from per="/mo" /><small>or <Money usd={u.price} /> {u.unit}</small></p>
-        <span className="th-card__go">{t.comingSoon ? 'Join the waitlist' : `Try ${t.name}`}<Arrow size={15} /></span>
-      </div>
-    </article>
+    <li className={`tl2 ${t.comingSoon ? 'tl2--soon' : ''}`}>
+      <span className="tl2__n">{String(n).padStart(2, '0')}</span>
+      <span className="tl2__ico"><Icon name={TOOL_ICON[t.slug]} size={18} /></span>
+      <span className="tl2__t">
+        <b><Link className="tl2__link" href={href(lang, `/tools/${t.slug}`)} prefetch={false} data-cta={`tools_card_title_${t.slug}`}>{t.name}</Link>{t.comingSoon ? <i className="tl2__soon">Soon</i> : null}</b>
+        <small>{t.job}</small>
+      </span>
+      <span className="tl2__step">{step}</span>
+      <span className="tl2__price"><Money usd={TOOL_FROM[t.slug]} from per="/mo" /></span>
+      <span className="tl2__go" aria-hidden="true"><Arrow size={16} /></span>
+    </li>
   )
 }
 
@@ -65,38 +58,29 @@ export default async function ToolsHub({ params }: P) {
 
       <div className="wrap"><Breadcrumbs lang={lang} items={[{ name: 'Tools', path: '/tools' }]} /></div>
 
-      <section className="th-hero on-dark">
-        <div className="wrap">
-          <div className="th-hero__copy">
-            <div>
-              <p className="eyebrow">Tools <RoadmapTag status="dev" /></p>
-              <h1 className="h1">Our managers’ tools,<span className="it">open to you.</span></h1>
-            </div>
-            <div className="th-hero__side">
-              <p className="lede">Five tools, one per campaign job. Pay per run or by plan.</p>
-              <div className="th-hero__cta">
-                <Cta lang={lang} to="/tools#plans" cta="tools_hero_choose_plan" size="lg">{CTA.plan}</Cta>
-                <TLink lang={lang} to="/signup?plan=free" cta="tools_hero_start_free">{CTA.startFree}</TLink>
-              </div>
-            </div>
-          </div>
-          <ToolsShowcase lang={lang} />
+      <section className="wrap th2-hero">
+        <p className="eyebrow">Tools <RoadmapTag status="dev" /></p>
+        <h1 className="th2-hero__h">Our managers’ tools, <span className="it">open to you.</span></h1>
+        <p className="th2-hero__lede">Five tools, one per campaign job. Pay per run or by plan.</p>
+        <div className="th2-hero__cta">
+          <Cta lang={lang} to="/tools#plans" cta="tools_hero_choose_plan">{CTA.plan}</Cta>
+          <TLink lang={lang} to="/signup?plan=free" cta="tools_hero_start_free">{CTA.startFree}</TLink>
         </div>
       </section>
 
-      <section className="wrap sec" aria-label="All tools">
-        <SectionHead eyebrow="All tools, in campaign order" title="One job each.|Priced on their own.">Monthly or pay per use.</SectionHead>
-        <div className="th-grid">
-          {FLOW.map(([k, s], i) => <ToolCard key={s} t={toolBySlug[s]} lang={lang} step={`${String(i + 1).padStart(2, '0')} · ${k}`} lead={i === 0} />)}
-        </div>
-        <div className="th-agency on-dark">
-          <span className="th-agency__ico"><Icon name="users" size={22} /></span>
-          <p><b>Short on time?</b> Our managers run them for you.</p>
-          <Cta lang={lang} to="/about-agency" cta="tools_cross_agency" size="sm">{CTA.agency}</Cta>
-        </div>
+      <section className="wrap th2-list" aria-labelledby="h-all">
+        <div className="th2-head"><h2 className="th2-h" id="h-all">All tools, <span className="it">in campaign order.</span></h2><small>Monthly or pay per use</small></div>
+        <ol className="tl2s">
+          {FLOW.map(([k, s], i) => <ToolRow key={s} t={toolBySlug[s]} lang={lang} n={i + 1} step={k} />)}
+        </ol>
       </section>
 
-      <section className="wrap sec" id="plans">
+      <section className="wrap th2-demo" aria-label="Try a tool">
+        <ToolsShowcase lang={lang} />
+        <p className="th2-agency"><Icon name="users" size={16} /><span><b>Short on time?</b> Our managers run them for you.</span><TLink lang={lang} to="/about-agency" cta="tools_cross_agency">{CTA.agency}</TLink></p>
+      </section>
+
+      <section className="wrap sec th2-plans" id="plans">
         <SectionHead eyebrow="Plans" title="Monthly, yearly|or per use.">Start free, upgrade later. <RoadmapTag status="planned" /></SectionHead>
         <PlanTable lang={lang} source="tools" />
         <div className="row tl-after">
