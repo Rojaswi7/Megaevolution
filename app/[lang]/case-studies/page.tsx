@@ -1,14 +1,12 @@
 // Case studies listing. Only the public figures in data/cases.ts are shown.
 import Link from 'next/link'
-import '@/styles/agency.css'
-import '@/styles/cases.css'
+import '@/styles/cases2.css'
 import { PROOF, CTA, href } from '@/data/site'
 import { CASES } from '@/data/cases'
 import { marketBySlug } from '@/data/markets'
 import { pageMeta, itemListLd } from '@/lib/seo'
-import { Cta, TLink, SectionHead, JsonLd, Breadcrumbs, StickyCta } from '@/components/ui'
+import { Cta, TLink, JsonLd, Breadcrumbs, StickyCta } from '@/components/ui'
 import { Arrow, Flag } from '@/components/Icon'
-import { CaseMeta, CaseTile } from '@/components/CaseTile'
 
 type P = { params: Promise<{ lang: string }> }
 const PATH = '/case-studies'
@@ -21,63 +19,69 @@ export async function generateMetadata({ params }: P) {
   })
 }
 
-const TONES = ['accent', 'light', 'dark'] as const
+// JINRO uses a post from the campaign; the others use unbranded stand-in photos for now.
+const PHOTO: Record<string, { src: string; pos: string }> = {
+  'jinro-14-countries': { src: '/agency-a/img/p3.jpg', pos: '50% 18%' },
+  'rejuran-philippines-tiktok-shop': { src: '/sample/c13.jpg', pos: '50% 50%' },
+  'beauty-company-p': { src: '/sample/c12.jpg', pos: '50% 30%' },
+  'beauty-brand-r': { src: '/sample/c7.jpg', pos: '50% 30%' },
+}
 
 export default async function CaseStudies({ params }: P) {
   const { lang } = await params
-  const [feat, ...rest] = CASES
-  const [head, tail] = (feat.headline ?? feat.title).includes(': ') ? (feat.headline ?? feat.title).split(': ') : [feat.headline ?? feat.title, '']
-  const featMarkets = feat.markets.map((s) => marketBySlug[s]).filter(Boolean)
   return (
     <>
       <JsonLd data={itemListLd(CASES.map((c) => ({ name: c.title, url: `${PATH}/${c.slug}` })))} />
-      <div className="wrap"><Breadcrumbs lang={lang} items={[{ name: 'Case studies', path: PATH }]} /></div>
-
-      <section className="wrap cs-sec">
-        <SectionHead as="h1" eyebrow="Case studies" title="What happened|when brands tried it.">
-          What each client wanted, and what they got.
-        </SectionHead>
-        <ul className="cs-proof" aria-label="Across all campaigns">
-          <li><b className="num">{PROOF.creators}</b>creators worked with</li>
-          <li><b className="num">{PROOF.views}</b>views</li>
-          <li><b className="num">{PROOF.engagement}</b>avg. engagement on paid posts</li>
-        </ul>
-
-        <article className="cs-feat on-dark">
-          <div className="cs-feat__copy">
-            <CaseMeta c={feat} />
-            <h2 className="h1">{head}{tail ? <span className="it">{tail}</span> : null}</h2>
-            <p className="lede">{feat.achieved}</p>
-            <div className="cs-feat__cta">
-              <Link className="btn" href={href(lang, `${PATH}/${feat.slug}`)} data-cta="case_feature_open" prefetch={false}>Read the case<Arrow /></Link>
-              {featMarkets.length ? (
-                <span className="cs-feat__flags">{featMarkets.map((m) => <Flag key={m.id} market={m.id} title={m.name} />)}{feat.target ? <small>{feat.target} in total</small> : null}</span>
-              ) : null}
-            </div>
-          </div>
-          <ul className="cs-feat__stats">
-            {feat.stats.map((s) => <li key={s.label}><b className="num">{s.value}</b><span>{s.label}</span></li>)}
-          </ul>
-        </article>
-
-        <div className="cs-grid">
-          {rest.map((c, i) => <CaseTile key={c.slug} c={c} lang={lang} tone={TONES[i % TONES.length]} />)}
-        </div>
-      </section>
-
-      <section className="wrap cs-sec">
-        <div className="cs-next">
-          <p className="cs-next__no" aria-hidden="true">05</p>
+      <div className="wrap">
+        <Breadcrumbs lang={lang} items={[{ name: 'Case studies', path: PATH }]} />
+        <header className="cs2h">
           <div>
-            <h2 className="h2">Your brand<span className="it">could be case 05.</span></h2>
-            <p>Tell us the product and markets. We reply within one business day.</p>
+            <p className="eyebrow">Case studies</p>
+            <h1 className="cs2h__h">Real campaigns, <span className="it">real results.</span></h1>
+            <p className="cs2h__lede">What each brand wanted, and what it got.</p>
           </div>
-          <div className="cs-next__cta">
-            <Cta lang={lang} to="/about-agency#inquiry" cta="cases_explore_options" variant="dark" size="lg">{CTA.agency}</Cta>
-            <TLink lang={lang} to="/creators" cta="cases_to_search">Or search creators yourself</TLink>
-          </div>
-        </div>
-      </section>
+          <ul className="cs2-tot" aria-label="Across all campaigns">
+            <li><b>{PROOF.creators}</b><span>creators worked with</span></li>
+            <li><b>{PROOF.views}</b><span>views</span></li>
+            <li><b>{PROOF.engagement}</b><span>avg. engagement, paid posts</span></li>
+          </ul>
+        </header>
+
+        <section className="cs2-grid" aria-label="All case studies">
+          {CASES.map((c) => {
+            const [lead, ...rest] = c.stats
+            const markets = c.markets.map((s) => marketBySlug[s]).filter(Boolean)
+            const ph = PHOTO[c.slug] || { src: '/sample/c4.jpg', pos: '50% 50%' }
+            return (
+              <article className="cs2c" key={c.slug}>
+                <div className="cs2c__ph">
+                  <img src={ph.src} alt="" loading="lazy" decoding="async" style={{ objectPosition: ph.pos }} />
+                  <span className="cs2c__no">Case {c.no}</span>
+                  {markets.length ? <span className="cs2c__flags" aria-label="Markets">{markets.map((m) => <Flag key={m.id} market={m.id} title={m.name} />)}</span> : null}
+                  {lead ? <p className="cs2c__big"><b>{lead.value}</b><span>{lead.label}</span></p> : null}
+                </div>
+                <div className="cs2c__bd">
+                  <p className="cs2c__meta">
+                    {c.category ? <span>{c.category}</span> : null}
+                    {c.origin || c.target ? <span>{[c.origin, c.target].filter(Boolean).join(' → ')}</span> : null}
+                  </p>
+                  <h2 className="cs2c__h"><Link className="cs2c__link" href={href(lang, `${PATH}/${c.slug}`)} data-cta="case_tile_open" prefetch={false}>{c.client}</Link></h2>
+                  <p className="cs2c__sum">{c.summary}</p>
+                  {rest.length ? <ul className="cs2c__stats">{rest.map((s) => <li key={s.label}><b>{s.value}</b><span>{s.label}</span></li>)}</ul> : null}
+                  {c.feedback ? <blockquote className="cs2c__q">{c.feedback}{c.feedbackBy ? <cite>{c.feedbackBy}</cite> : null}</blockquote> : null}
+                  <span className="cs2c__go">Read the case<Arrow size={15} /></span>
+                </div>
+              </article>
+            )
+          })}
+        </section>
+
+        <section className="cs2-next" aria-label="Start a campaign">
+          <p className="cs2-next__t"><b>Your brand <span className="it">could be case 05.</span></b><span>Tell us the product and markets. We reply within one business day.</span></p>
+          <Cta lang={lang} to="/about-agency#inquiry" cta="cases_explore_options">{CTA.agency}</Cta>
+          <TLink lang={lang} to="/creators" cta="cases_to_search">Or search creators yourself</TLink>
+        </section>
+      </div>
 
       <StickyCta lang={lang} to="/about-agency#inquiry" cta="agency_inquiry" label={CTA.agency} />
     </>
