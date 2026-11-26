@@ -1,0 +1,199 @@
+/* =====================================================================================
+   MegaEvolution design system — one set of rules every page follows.
+   Loaded last. Rules are prefixed with `html:not(#z)` so they outrank page stylesheets,
+   which load after the layout's CSS. Change a size, colour or box here, not per page.
+
+   Type      title (h1) · section (h2) · card (h3) · label (small caps) · lede · body
+   Buttons   one shape; sizes sm 36 · md 44 · lg 50; looks: lime · navy · outline · white
+   Boxes     card (white, hairline) · tint (grey) · panel (navy or lime, large blocks only)
+   Radius    tile 14 · card 20 · panel 28
+   Spacing   page header 8 / 32 · sections --sec-gap apart
+   Palette   navy · inner navy · lime · grey · white (+ ok / warn / bad for status only)
+   ===================================================================================== */
+
+:root {
+  --fs-title: clamp(30px, 3.4vw, 44px);
+  --fs-section: clamp(22px, 2.1vw, 28px);
+  --fs-card: 17px;
+  --fs-label: 11px;
+  --fs-lede: 16px;
+  --fs-body: 15px;
+  --r-tile: 14px;
+  --r-card: 20px;
+  --r-panel: 28px;
+  --sec-gap: clamp(28px, 3vw, 44px);
+  --hdr-gap: clamp(20px, 2.4vw, 32px);
+  /* placeholder tones stay inside the palette: navy, lime, greys, lime tint */
+  --t2: #edeff5; --t3: #e2e4ee; --t4: #ffffff; --t6: #d9dce8; --t7: #e7f6bd;
+  /* the old type tokens point at the same roles */
+  --fs-h1: var(--fs-title);
+  --fs-h2: var(--fs-section);
+  --fs-h3l: 20px;
+  --fs-h3: var(--fs-card);
+  --fs-h4: var(--fs-card);
+  --fs-k: var(--fs-label);
+  --fs-lede: 16px;
+}
+
+/* ---------- type roles ---------- */
+html:not(#z) :is(main h1:not(.sr):not(.wa-h1), .h1:not(h2):not(h3), .cs2h__h, .th2-hero__h, .tp-hero__h, .ve2-hero__h, .cp-hero__h) {
+  font-family: var(--sans); font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; max-width: none;
+}
+html:not(#z) :is(.h2, h2.h1, .shead__title, .th2-h, .tl2-h, .ve2-h, .cp-h, .cr-h, h2.h3) {
+  font-family: var(--sans); font-size: var(--fs-section); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15;
+}
+html:not(#z) main h1.h2 { font-size: var(--fs-title); }
+html:not(#z) :is(.h3:not(h2), .cs2c__h, .tp-steps h3, .tp-feats h3, .ve2-steps h3, .ve2-card h3) {
+  font-family: var(--sans); font-size: var(--fs-card); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3;
+}
+/* the italic second half of a heading: same size, serif, inline */
+html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+html:not(#z) .eyebrow { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+html:not(#z) .lede { font-size: var(--fs-lede); line-height: 1.55; }
+
+/* ---------- buttons ---------- */
+html:not(#z) .btn {
+  --h: 44px;
+  min-height: var(--h); height: var(--h); padding: 0 20px; gap: 8px;
+  border-radius: 999px; font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: -0.005em; line-height: 1;
+  background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+html:not(#z) .btn:hover { background: var(--accent-press); }
+html:not(#z) .btn--sm { --h: 36px; padding: 0 14px; font-size: 13px; gap: 6px; }
+html:not(#z) .btn--lg { --h: 50px; padding: 0 26px; font-size: 15px; }
+html:not(#z) .btn--block { width: 100%; }
+html:not(#z) .btn--dark { background: var(--dark); color: #fff; box-shadow: none; }
+html:not(#z) .btn--dark:hover { background: var(--dark-2); }
+html:not(#z) .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+html:not(#z) .btn--ghost:hover { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); }
+html:not(#z) .btn--white { background: #fff; color: var(--navy); box-shadow: none; }
+html:not(#z) :is(.on-dark, .slab) .btn:not(.btn--ghost):not(.btn--white):not(.btn--dark) { box-shadow: none; }
+html:not(#z) :is(.on-dark, .slab) .btn--ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4); }
+html:not(#z) :is(.on-dark, .slab) .btn--ghost:hover { background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1.5px #fff; }
+
+/* ---------- boxes ---------- */
+/* card: white with a hairline, no drop shadow */
+html:not(#z) :is(.card, .wcard, .ct-card, .tl-plan:not(.tl-plan--rec), .ve2-card:not(.ve2-card--dark), .bh-kpi:not(.bh-kpi--spend), .ed-job, .cr-rates, .hc-topic, .hc-ch:not(.hc-ch--lime), .ct-feat:not(.ct-feat--dark):not(.ct-feat--accent), .cs2c, .ag-fact, .ct-win, .pr-sub, .cs-tile--light, .cai-can, .ct-auth__form, .tw__screen, .tp-plan__bar, .tl-demo, .st-box, .bf, .mc__table, .tq__card) {
+  background: var(--surface); border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line);
+}
+/* a few cards are colourful variations of the same thing: keep them white like the rest */
+html:not(#z) .hc-topic { background: var(--surface); color: var(--ink); }
+/* tint: soft grey blocks */
+html:not(#z) :is(.band:not(.band--accent), .cs-facts, .tl-ppu, .pr-once, .ag-hd__c:not(.ag-hd__c--dark)) { border-radius: var(--r-card); box-shadow: none; }
+/* panel: navy or lime blocks */
+html:not(#z) :is(.slab, .band--accent, .tq.on-dark, .pr-ent, .cs-feat, .mh-more, .cai-app, .tw, .cs2-next, .wb2-band, .bh-hero) { border-radius: var(--r-panel); box-shadow: none; }
+html:not(#z) :is(.tl-plan--rec, .ve2-card--dark, .bh-kpi--spend, .ct-feat--dark, .ct-feat--accent, .cs-tile--dark, .cs-tile--accent, .cs-story--quote, .cs-story--result, .cai-asks, .mm__card, .st-sum, .ag-hd__c--dark, .pr-glance, .pr-glance__free, .hc-ch--lime, .hc-answer) { border-radius: var(--r-card); box-shadow: none; }
+/* tiles: photos and small inner boxes */
+html:not(#z) :is(.pc2__ph, .cs6__ph, .cp-tile, .rc__tile, .cs2c__ph) { border-radius: var(--r-tile); }
+html:not(#z) .cs2c__ph { border-radius: 0; }
+html:not(#z) .cp-hero__ph { border-radius: var(--r-card); }
+
+/* ---------- checkboxes and radios ---------- */
+html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr):not([hidden]) {
+  appearance: none; -webkit-appearance: none; flex: none; display: inline-grid; place-content: center;
+  width: 18px; height: 18px; margin: 0; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  cursor: pointer; transition: background 0.12s, box-shadow 0.12s; vertical-align: -3px;
+}
+html:not(#z) input[type='radio']:not(.sr) { border-radius: 50%; }
+html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr):hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr):checked { background: var(--navy); box-shadow: none; }
+html:not(#z) input[type='checkbox']:not(.sr)::before { content: ''; width: 10px; height: 10px; background: #fff; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); transform: scale(0); transition: transform 0.12s; }
+html:not(#z) input[type='checkbox']:not(.sr):checked::before { transform: scale(1); }
+html:not(#z) input[type='radio']:not(.sr)::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform 0.12s; }
+html:not(#z) input[type='radio']:not(.sr):checked::before { transform: scale(1); }
+html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr):focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+/* the rate card's drawn checkbox matches */
+html:not(#z) .cr-pkg__box { width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+html:not(#z) .cr-pkg.is-on .cr-pkg__box { background: var(--navy); color: #fff; box-shadow: none; }
+
+/* ---------- page headers: light, no box, on every page ---------- */
+html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat, .phero) {
+  --on-dark: var(--ink); --on-dark-2: var(--ink-2); --accent-on-dark: var(--ink); --on-dark-line: var(--line);
+  background: transparent; color: var(--ink); border-radius: 0; box-shadow: none; margin-top: 0;
+  padding: 8px 0 var(--hdr-gap);
+}
+html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) :is(.crumbs [aria-current], .chip) { color: var(--ink); }
+html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) .chip { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) .btn--ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) .btn:not(.btn--ghost):not(.btn--white):not(.btn--dark) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+/* dark pieces inside a light header (visual mocks) keep their own light-on-dark colours */
+html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) :is(.inner, .card--inner, .pr-glance, .cai-chat, .hc-answer, [class*='--dark'], .on-dark, .slab, .mh-stats > div:not(:first-child), .ag-mgr, .ct-ai, .ct-builder__hero, .cs-feat__stats li:not(:first-child)) {
+  --on-dark: #fff; --on-dark-2: rgba(255, 255, 255, 0.74); --accent-on-dark: var(--lime); --on-dark-line: rgba(255, 255, 255, 0.16); color: #fff;
+}
+
+/* ---------- section rhythm ---------- */
+html:not(#z) .sec { padding-block: calc(var(--sec-gap) / 2); }
+html:not(#z) .sec--tight { padding-block: calc(var(--sec-gap) / 2); }
+html:not(#z) :is(.ve2-sec, .tp-how, .tp-plan, .th2-demo, .pr-sec, .hc-sec, .cs-sec) { padding-top: calc(var(--sec-gap) / 2); padding-bottom: calc(var(--sec-gap) / 2); }
+html:not(#z) :is(.cs2h, .th2-hero, .tp-hero, .ve2-hero, .cs2-top) { padding-top: 8px; padding-bottom: var(--hdr-gap); }
+
+/* ---------- more roles found by the audit ---------- */
+/* workspace page titles (greeting, "My orders", "Queue"…) use the section size */
+html:not(#z) :is(.bh-hero__copy h2, .bw-head__t h2, .bo-head__t h2, .wb2-band__t h2, .pf-hero__who h2) {
+  font-size: var(--fs-section); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15;
+}
+/* large card titles: the few big feature cards */
+html:not(#z) :is(.split__card :is(h2, h3), .tw__info h3, .cs2c__h, .ct-lead__body h2, .ct-auth__side h2, .st-box h2) {
+  font-family: var(--sans); font-style: normal; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25;
+}
+/* card titles */
+html:not(#z) :is(.hc-topic h3, .wcard h3, .case h3) { font-size: var(--fs-card); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+
+/* ---------- remaining boxes ---------- */
+html:not(#z) :is(.mm__map, .ct-lead, .ai-win, .is-free) { background: var(--surface); border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); }
+html:not(#z) :is(.is-url, .tw__info, .ws__side, .ba__frame, .sw--lg) { border-radius: var(--r-card); box-shadow: none; }
+html:not(#z) :is(.ag-mgr, .cs-tile__quote, .ct-builder__hero, .todo) { border-radius: var(--r-tile); box-shadow: none; }
+html:not(#z) .ve2-hero { align-items: start; }
+
+/* light headers: links and chips that were drawn white for navy */
+html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) .tlink:not(:is(.ag-mgr, .inner) .tlink) { color: var(--ink); }
+html:not(#z) :is(.cai-works li, .ai-scenes button:not([aria-pressed='true']), .hc-who button:not([aria-pressed='true']), .hc-popular button) { color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+html:not(#z) .hc-topic { --on-dark: var(--ink); --on-dark-2: var(--ink-3); --accent-on-dark: var(--ink); color: var(--ink); }
+html:not(#z) .hc-topic * { color: inherit; }
+html:not(#z) .hc-topic .hc-topic__n { color: var(--ink-3); }
+html:not(#z) .cs-story--result .cs-story__n { color: var(--ink); }
+/* page titles sit at the top of their header, not centred against a tall visual */
+html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat), html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) :is([class*='grid'], [class*='__top'], [class*='__in']) { align-items: start; }
+html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) h1 { margin-top: 10px; }
+
+/* case cards: one white card everywhere; navy only for the call to action */
+html:not(#z) :is(.cs-tile, .cs-story > li:not(.cs-story--quote)) {
+  --on-dark: var(--ink); --on-dark-2: var(--ink-2); --accent-on-dark: var(--ink);
+  background: var(--surface); color: var(--ink); border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line);
+}
+html:not(#z) :is(.cs-tile, .cs-story > li:not(.cs-story--quote)) :is(.cs-meta span:not(.cs-meta__no)) { background: var(--surface-2); color: var(--ink-2); }
+html:not(#z) .cs-tile .cs-tile__quote { background: var(--surface-2); color: var(--ink); }
+
+/* ---------- one page structure: sections sit on the page, not in coloured boxes ---------- */
+/* the home header is light like every other page header */
+html:not(#z) .hero3 {
+  --on-dark: var(--ink); --on-dark-2: var(--ink-2); --accent-on-dark: var(--ink); --on-dark-line: var(--line);
+  background: transparent; color: var(--ink);
+}
+html:not(#z) .hero3 .hs { box-shadow: inset 0 0 0 1px var(--line-strong); }
+html:not(#z) .hero3 .tlink { color: var(--ink); }
+html:not(#z) .hero3 .rc { --on-dark: #fff; --on-dark-2: rgba(255, 255, 255, 0.8); }
+/* boxed sections on the home page become plain sections; their visuals keep their own look */
+html:not(#z) :is(.slab.studio2, .tq.on-dark, .band.ai) {
+  --on-dark: var(--ink); --on-dark-2: var(--ink-2); --accent-on-dark: var(--ink); --on-dark-line: var(--line);
+  background: transparent; color: var(--ink); border-radius: 0; padding-inline: 0; box-shadow: none;
+}
+html:not(#z) :is(.slab.studio2, .tq.on-dark, .band.ai) .btn--ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+html:not(#z) :is(.slab.studio2, .tq.on-dark, .band.ai) .btn:not(.btn--ghost):not(.btn--white):not(.btn--dark) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+html:not(#z) :is(.slab.studio2, .tq.on-dark, .band.ai) .tlink { color: var(--ink); }
+html:not(#z) :is(.slab.studio2, .band.ai) :is(.ba, .ba__frame, .inner, [class*='--dark'], .ai__chat, .ai__q) { --on-dark: #fff; --on-dark-2: rgba(255, 255, 255, 0.74); --accent-on-dark: var(--lime); }
+
+/* closing panels: one compact size */
+html:not(#z) :is(.slab.final, .slab.ag-talk, .slab.cr-help, .slab.ct-news, .mh-more, .pr-ent, .cs2-next) { padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 40px); }
+html:not(#z) .slab.final :is(h2, .h1, .h2) { font-size: var(--fs-section); }
+html:not(#z) .studio2__prices li:not(:last-child), html:not(#z) .tq .tq__cat { --on-dark: #fff; --on-dark-2: rgba(255, 255, 255, 0.74); --accent-on-dark: var(--lime); color: #fff; }
+html:not(#z) .hc-topic .hc-topic__ico { background: var(--surface-2); color: var(--ink); }
+/* every heading inside a card is a card title */
+html:not(#z) :is(.card, .wcard, .ct-card, .ed-job, .tl-plan, .ve2-card, .bh-kpi, .hc-ch, .ct-feat, .ag-fact, .ct-win, .pr-sub, .cs-tile, .hc-topic, .case) :is(h3, h4) {
+  font-size: var(--fs-card); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3;
+}
+
+/* ---------- figures: one style for every big number and price ---------- */
+html:not(#z) :is(.num, .tl-plan__amt b, .ve2-card__amt b, .cs2c__big b, .cs-tile__big b, .case__big b, .pr-glance b) {
+  font-family: var(--sans); font-style: normal; font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums;
+}
