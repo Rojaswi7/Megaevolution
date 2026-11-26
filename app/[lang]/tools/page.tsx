@@ -34,10 +34,9 @@ function ToolRow({ t, lang, n, step }: { t: Tool; lang: string; n: number; step:
       <span className="tl2__n">{String(n).padStart(2, '0')}</span>
       <span className="tl2__ico"><Icon name={TOOL_ICON[t.slug]} size={18} /></span>
       <span className="tl2__t">
-        <b><Link className="tl2__link" href={href(lang, `/tools/${t.slug}`)} prefetch={false} data-cta={`tools_card_title_${t.slug}`}>{t.name}</Link>{t.comingSoon ? <i className="tl2__soon">Soon</i> : null}</b>
+        <b><Link className="tl2__link" href={href(lang, `/tools/${t.slug}`)} prefetch={false} data-cta={`tools_card_title_${t.slug}`}>{t.name}</Link><em className="tl2__step">{step}</em>{t.comingSoon ? <i className="tl2__soon">Soon</i> : null}</b>
         <small>{t.job}</small>
       </span>
-      <span className="tl2__step">{step}</span>
       <span className="tl2__price"><Money usd={TOOL_FROM[t.slug]} from per="/mo" /></span>
       <span className="tl2__go" aria-hidden="true"><Arrow size={16} /></span>
     </li>
@@ -59,12 +58,16 @@ export default async function ToolsHub({ params }: P) {
       <div className="wrap"><Breadcrumbs lang={lang} items={[{ name: 'Tools', path: '/tools' }]} /></div>
 
       <section className="wrap th2-hero">
-        <p className="eyebrow">Tools <RoadmapTag status="dev" /></p>
-        <h1 className="th2-hero__h">Our managers’ tools, <span className="it">open to you.</span></h1>
+        <div>
+          <p className="eyebrow">Tools <RoadmapTag status="dev" /></p>
+          <h1 className="th2-hero__h">Our managers’ tools, <span className="it">open to you.</span></h1>
+        </div>
+        <div className="th2-hero__side">
         <p className="th2-hero__lede">Five tools, one per campaign job. Pay per run or by plan.</p>
         <div className="th2-hero__cta">
           <Cta lang={lang} to="/tools#plans" cta="tools_hero_choose_plan">{CTA.plan}</Cta>
           <TLink lang={lang} to="/signup?plan=free" cta="tools_hero_start_free">{CTA.startFree}</TLink>
+        </div>
         </div>
       </section>
 
