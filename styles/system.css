@@ -229,3 +229,66 @@ html:not(#z) :is(.wa-sel, .cr2-lang select) { height: 34px; border-radius: 999px
 html:not(#z) .bo-plan__act .btn--ghost { color: inherit; }
 html:not(#z) .ag-lu__n { color: var(--ink-3); }
 html:not(#z) .bo-plan .money__per { color: var(--on-dark-2); }
+
+/* =====================================================================================
+   Workspaces in the site's light look: white sidebar card, light page heads, white tiles.
+   Navy stays only for things that mean "selected", "yours" or "primary".
+   ===================================================================================== */
+/* sidebar */
+html:not(#z) .ws .ws__side {
+  --on-dark: var(--ink); --on-dark-2: var(--ink-3); --accent-on-dark: var(--ink);
+  background: var(--surface); color: var(--ink); border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line);
+}
+html:not(#z) .ws :is(.ws__acct, .ws__help) { background: var(--surface-2); }
+html:not(#z) .ws .ws__acct b { color: var(--ink); }
+html:not(#z) .ws .ws__group p { color: var(--ink-3); }
+html:not(#z) .ws .ws__group button { color: var(--ink-2); }
+html:not(#z) .ws .ws__group button svg { color: var(--ink-3); }
+html:not(#z) .ws .ws__group button:hover { background: var(--surface-2); color: var(--ink); }
+html:not(#z) .ws .ws__group button:hover svg { color: var(--ink); }
+html:not(#z) .ws .ws__group button.is-on { background: var(--surface-2); color: var(--ink); }
+html:not(#z) .ws .ws__group button.is-on::before { background: var(--navy); }
+html:not(#z) .ws .ws__group button.is-on svg { color: var(--ink); }
+html:not(#z) .ws .ws__group button em { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+html:not(#z) .ws .ws__group button.is-on em { background: var(--navy); color: #fff; box-shadow: none; }
+html:not(#z) .ws .ws__help a { color: var(--ink); }
+html:not(#z) .ws .ws__sidefoot, html:not(#z) .ws .ws__sidefoot :is(a, button) { color: var(--ink-3); }
+html:not(#z) .ws .ws__sidefoot :is(a, button):hover { color: var(--ink); }
+html:not(#z) .ws .ws__side :focus-visible { outline-color: var(--ink); }
+
+/* page heads: light, no box, like every site page header */
+html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) {
+  --on-dark: var(--ink); --on-dark-2: var(--ink-3); --accent-on-dark: var(--ink); --on-dark-line: var(--line);
+  background: transparent; color: var(--ink); border-radius: 0; box-shadow: none; padding: 2px 0 10px;
+}
+html:not(#z) .ws .bh-hero::after { display: none; }
+html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) :is(h2, h3, b, strong, dd) { color: var(--ink); }
+html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) .it { color: var(--ink); }
+html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) .btn:not(.btn--ghost):not(.btn--dark):not(.btn--white) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) .btn--ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) .tlink { color: var(--ink); }
+/* the head's number tiles become white cards; the one that needs you gets a lime tint */
+html:not(#z) .ws :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats) > div { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-tile); }
+html:not(#z) .ws :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats) > div :is(dd, b) { font-family: var(--sans); font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+html:not(#z) .ws :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats) > div :is(dt, small, span:not(.money):not(.money *)) { color: var(--ink-3); }
+html:not(#z) .ws :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats, .mc2-portal__kpis, .mc2-share) > .is-hot { background: var(--t7); box-shadow: inset 0 0 0 1px rgba(14, 13, 57, 0.08); }
+/* home quick actions: white cards */
+html:not(#z) .ws .bh-quick > * { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+html:not(#z) .ws .bh-quick > * small { color: var(--ink-3); }
+html:not(#z) .ws .bh-quick > * svg { background: var(--surface-2); color: var(--ink); }
+html:not(#z) .ws .bh-quick > *:hover { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); transform: translateY(-2px); }
+html:not(#z) .ws .bh-quick > *:hover small { color: var(--ink-3); }
+html:not(#z) .ws .bh-quick > *:hover svg { background: var(--accent); color: var(--accent-ink); }
+html:not(#z) .ws .pf-hero__done { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+/* the spend tile is a white card like its neighbours */
+html:not(#z) .ws .bh-kpi--spend { --on-dark: var(--ink); --on-dark-2: var(--ink-3); --accent-on-dark: var(--ink); background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+html:not(#z) .ws .bh-kpi--spend :is(b, strong, .num) { color: var(--ink); }
+html:not(#z) .ws .bh-kpi--spend .bh-kpi__bar { background: var(--grey); }
+html:not(#z) .ws .bh-kpi--spend .bh-kpi__bar i { background: var(--navy); }
+html:not(#z) .ws .bh-kpi--spend .bh-kpi__bar i:nth-child(2) { background: var(--accent); }
+html:not(#z) .ws .bh-kpi--spend .bh-kpi__bar i:nth-child(3) { background: var(--ink-3); }
+/* preview notice: a quiet card, not a lime bar */
+html:not(#z) .ws__signin { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-card); }
+html:not(#z) .ws .pf-ring { background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--grey) 0); }
+html:not(#z) .ws .pf-ring b { background: var(--surface); color: var(--ink); }
+html:not(#z) .ws :is(.wb2-band, .bw-head, .bo-head, .pf-hero)::after, html:not(#z) .ws :is(.wb2-band, .bw-head, .bo-head, .pf-hero)::before { display: none; }
