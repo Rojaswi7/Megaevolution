@@ -13,7 +13,6 @@ import { Cta, TLink, SectionHead, Breadcrumbs, JsonLd, RoadmapTag, StickyCta } f
 import { Icon, Arrow } from '@/components/Icon'
 import { Money } from '@/components/Money'
 import PlanTable from '@/components/tools/PlanTable'
-import ToolsShowcase from '@/components/home/ToolsShowcase'
 import FaqCards from '@/components/home/FaqCards'
 
 type P = { params: Promise<{ lang: string }> }
@@ -78,8 +77,7 @@ export default async function ToolsHub({ params }: P) {
         </ol>
       </section>
 
-      <section className="wrap th2-demo" aria-label="Try a tool">
-        <ToolsShowcase lang={lang} />
+      <section className="wrap th2-demo" aria-label="Agency">
         <p className="th2-agency"><Icon name="users" size={16} /><span><b>Short on time?</b> Our managers run them for you.</span><TLink lang={lang} to="/about-agency" cta="tools_cross_agency">{CTA.agency}</TLink></p>
       </section>
 

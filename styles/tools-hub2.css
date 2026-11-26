@@ -29,7 +29,7 @@
 .tl2__go { color: var(--ink-3); transition: transform 0.15s, color 0.15s; }
 .tl2:hover .tl2__go { color: var(--ink); transform: translateX(3px); }
 
-.th2-demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 40px; }
+.th2-demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 18px; }
 .th2-agency { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13.5px; color: var(--ink-2); }
 .th2-agency b { color: var(--ink); }
 .th2-agency .tlink { margin-left: auto; font-size: 13.5px; }
