@@ -1,4 +1,4 @@
-// Home: a light row of six creators (photo, handle, place, reach, starting rate) instead of the
+// Home: a slowly scrolling row of creators (photo, handle, place, reach, starting rate) instead of the
 // full search grid. The full search lives on /creators.
 import Link from 'next/link'
 import { href } from '@/data/site'
@@ -14,12 +14,13 @@ export default function CreatorStrip({ lang, creators, total }: { lang: string; 
         <h2 className="h2" id="h-results">Creators on <span className="it it--inline">MegaEvolution</span></h2>
         <Link className="tlink" href={href(lang, '/creators')} data-cta="home_strip_all" prefetch={false}>See all {total} creators<Arrow size={15} /></Link>
       </div>
-      <ul className="cs6__row">
-        {creators.slice(0, 6).map((c, i) => (
-          <li key={c.handle}>
-            <Link className="cs6__card" href={href(lang, `/@${c.handle}`)} data-cta="home_strip_creator" prefetch={false}>
+      <div className="cs6__row">
+      <ul className="cs6__track">
+        {[...creators.slice(0, 12), ...creators.slice(0, 12)].map((c, i) => (
+          <li key={c.handle + i} aria-hidden={i >= 12 || undefined}>
+            <Link className="cs6__card" href={href(lang, `/@${c.handle}`)} data-cta="home_strip_creator" prefetch={false} tabIndex={i >= 12 ? -1 : undefined}>
               <span className="cs6__ph">
-                <img src={`/sample/p${((i + 4) % 12) + 1}.jpg`} alt="" loading="lazy" decoding="async" />
+                <img src={`/sample/p${((i % 12) + 4) % 12 + 1}.jpg`} alt="" loading="lazy" decoding="async" />
                 <span className="cs6__plat"><PlatformIcon name={c.platforms[0].platform} size={12} />{compact(c.followers)}</span>
               </span>
               <span className="cs6__meta">
@@ -31,6 +32,7 @@ export default function CreatorStrip({ lang, creators, total }: { lang: string; 
           </li>
         ))}
       </ul>
+      </div>
     </div>
   )
 }

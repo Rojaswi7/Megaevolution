@@ -192,3 +192,17 @@ main .sec .h2 .it::before, main .shead__title .it::before { content: ' '; }
 .rw__col { width: 100%; }
 .hero3__grid > * { min-width: 0; }
 @media (max-width: 760px) { .hs { border-radius: 18px; padding: 6px; } .hs__go { border-radius: 12px; } }
+
+/* creators strip: slow sideways scroll, pauses on hover */
+.cs6__row { display: block; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.cs6__track { display: flex; gap: 12px; width: max-content; animation: cs6-scroll 90s linear infinite; }
+.cs6__track > li { width: clamp(150px, 13vw, 200px); flex: none; }
+.cs6__row:hover .cs6__track, .cs6__row:focus-within .cs6__track { animation-play-state: paused; }
+@keyframes cs6-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 6px)); } }
+@media (prefers-reduced-motion: reduce) { .cs6__track { animation: none; } .cs6__row { overflow-x: auto; } }
+/* campaign tiles in the hero */
+.rw__kind { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; }
+.rw__tile .rw__kind { display: inline-flex; }
+.rw__tile { aspect-ratio: 9 / 10; }
+.rw__kind { height: 20px; padding: 0 7px; font-size: 10px; }
+.rw__top { gap: 4px; }

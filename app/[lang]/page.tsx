@@ -51,6 +51,24 @@ const PROMPTS = [
   'Draft a reply to @minh.beauty asking for one more revision.',
 ]
 
+// Sample campaign media for the hero wall. Names are made up; the media is placeholder stock photography.
+const CAMPAIGN_WALL = [
+  { handle: 'Serum launch', place: 'Beauty · Vietnam', platform: 'TikTok', followers: '1.2M', kind: 'Reel' },
+  { handle: 'Glow kit unboxing', place: 'Beauty · Korea', platform: 'Instagram', followers: '640K', kind: 'Reel' },
+  { handle: 'Night routine', place: 'Beauty · Japan', platform: 'YouTube', followers: '880K', kind: 'Short' },
+  { handle: 'Street food week', place: 'F & B · Thailand', platform: 'TikTok', followers: '2.1M', kind: 'Reel' },
+  { handle: 'Pizza drop', place: 'F & B · Philippines', platform: 'TikTok', followers: '930K', kind: 'LIVE' },
+  { handle: 'Fall lookbook', place: 'Fashion · Korea', platform: 'Instagram', followers: '410K', kind: 'Post' },
+  { handle: 'Mall haul', place: 'Fashion · Indonesia', platform: 'TikTok', followers: '1.6M', kind: 'Reel' },
+  { handle: 'Earbuds review', place: 'Tech · US', platform: 'YouTube', followers: '720K', kind: 'Video' },
+  { handle: 'Phone camera test', place: 'Tech · Japan', platform: 'YouTube', followers: '1.1M', kind: 'Short' },
+  { handle: 'Sneaker drop', place: 'Fashion · Brazil', platform: 'Instagram', followers: '530K', kind: 'Reel' },
+  { handle: 'Desk setup', place: 'Lifestyle · Europe', platform: 'YouTube', followers: '300K', kind: 'Video' },
+  { handle: 'Summer edit', place: 'Fashion · Mexico', platform: 'Instagram', followers: '460K', kind: 'Post' },
+  { handle: 'Lip tint swatches', place: 'Beauty · China', platform: 'TikTok', followers: '2.4M', kind: 'Reel' },
+  { handle: 'Healthy lunch', place: 'F & B · Vietnam', platform: 'TikTok', followers: '780K', kind: 'Reel' },
+]
+
 export default async function Home({ params }: P) {
   const { lang } = await params
 
@@ -60,11 +78,8 @@ export default async function Home({ params }: P) {
   const seen = new Set<string>()
   const slice = [...FEATURED, ...chipSets, ...[...CREATORS].sort((a, b) => b.followers - a.followers)].filter((c) => !seen.has(c.handle) && seen.add(c.handle)).slice(0, 48)
     .map(({ bio, captions, mcn, ...c }) => ({ ...c, bio: '', captions: [], mcn: null }))
-  const wall = [...FEATURED, ...slice.slice(12, 18)].slice(0, 15).map((c, i) => ({
-    handle: c.handle, name: c.name, place: `${categoryBySlug[c.category].label} · ${c.city}`, caption: c.caption, tone: [6, 5, 1, 2, 0, 3, 4, 7, 1, 5, 2, 6, 0, 4, 3][i],
-    platform: c.platforms[0].platform, followers: compact(c.followers), from: localMoney(c.rateLocal, c.currency),
-    photo: `/sample/p${(i % 12) + 1}.jpg`,
-  }))
+  // hero wall: sample campaign posts and reels (stock photos, to be replaced with real campaign media)
+  const wall = CAMPAIGN_WALL.map((w, i) => ({ ...w, name: w.handle, caption: '', tone: i % 8, from: '', photo: `/sample/c${i + 1}.jpg` }))
 
   return (
     <>
@@ -92,7 +107,7 @@ export default async function Home({ params }: P) {
 
       {/* 2 — creator search results, directly below the hero */}
       <section className="wrap sec--tight home-results" aria-labelledby="h-results">
-        <CreatorStrip lang={lang} creators={FEATURED.length >= 6 ? FEATURED : [...FEATURED, ...slice].slice(0, 6)} total={CREATORS.length} />
+        <CreatorStrip lang={lang} creators={slice.slice(0, 12) as typeof CREATORS} total={CREATORS.length} />
       </section>
 
       {/* 3 — logo strip */}
