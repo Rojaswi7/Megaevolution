@@ -228,3 +228,26 @@ main .sec .h2 .it::before, main .shead__title .it::before { content: ' '; }
 @media (prefers-reduced-motion: reduce) { .rc__tile { animation: none; } }
 @media (max-width: 1020px) { .rc { height: 300px; margin-bottom: 18px; gap: 8px; } .rc__tile { padding: 7px; border-radius: 12px; } }
 @media (max-width: 560px) { .rc { grid-template-columns: repeat(3, minmax(0, 1fr)); height: 320px; } .rc__tile:nth-child(n + 8) { display: none; } }
+
+/* FAQ: minimal ruled list (no boxes, no numbers), light contact line on the left */
+.fq { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 18px clamp(24px, 5vw, 80px); }
+.fq__side { gap: 12px; }
+.fq__ask { padding: 0; background: none; color: var(--ink-2); border-radius: 0; gap: 4px; }
+.fq__ico { display: none; }
+.fq__ask b { font-size: 15px; color: var(--ink); }
+.fq__ask p { color: var(--ink-2); font-size: 14px; }
+.fq__ask .btn { margin-top: 6px; }
+.fq__mail { color: var(--ink-3); }
+.fq__list { gap: 0; border-top: 1px solid var(--line-strong); }
+.fq__item, .fq__item:hover, .fq__item[open] { position: relative; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--line-strong); }
+.fq__item[open]::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 0 1px var(--navy); }
+.fq__item summary { padding: 16px 4px 16px 18px; gap: 14px; }
+.fq__n { display: none; }
+.fq__q { font-size: 15.5px; font-weight: 600; }
+.fq__item summary:hover .fq__q { text-decoration: underline; text-underline-offset: 3px; }
+.fq__tg { width: 28px; height: 28px; box-shadow: none; color: var(--ink-2); }
+.fq__item[open] .fq__tg { background: none; color: var(--ink); transform: rotate(45deg); }
+.fq__a { padding: 0 44px 18px 18px; color: var(--ink-2); font-size: 14.5px; line-height: 1.6; animation: fq-open 0.25s ease both; }
+@keyframes fq-open { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .fq__a { animation: none; } }
+@media (max-width: 900px) { .fq { grid-template-columns: 1fr; } }
