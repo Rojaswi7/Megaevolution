@@ -4,7 +4,7 @@
 // Creator profiles use the public URL /@handle, which Next can't express as a
 // folder name ("@" means a parallel route), so it rewrites to /profile/handle.
 const OTHER = 'ko|ja|zh|vi'
-const NOT_REWRITTEN = `(?!(?:en|${OTHER})(?:/|$)|_next/|og/|sitemaps/|media/|.*\\.(?:xml|txt|png|jpg|jpeg|svg|ico|webp|avif|woff2|json|webmanifest)$)`
+const NOT_REWRITTEN = `(?!(?:en|${OTHER})(?:/|$)|_next/|og/|sitemaps/|media/|agency-a/|.*\\.(?:xml|txt|png|jpg|jpeg|svg|ico|webp|avif|woff2|json|webmanifest)$)`
 
 /** @type {import('next').NextConfig} */
 const config = {
