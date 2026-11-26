@@ -85,7 +85,7 @@ export default async function ToolsHub({ params }: P) {
 
       <section className="wrap sec th2-plans" id="plans">
         <SectionHead eyebrow="Plans" title="Monthly, yearly|or per use.">Start free, upgrade later. <RoadmapTag status="planned" /></SectionHead>
-        <PlanTable lang={lang} source="tools" />
+        <PlanTable lang={lang} source="tools" payPerUse={false} />
         <div className="row tl-after">
           <TLink lang={lang} to="/pricing" cta="tools_to_pricing">Compare on the pricing page</TLink>
         </div>

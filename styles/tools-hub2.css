@@ -1,6 +1,6 @@
 /* Tools hub, sleek: light hero, ruled list of tools, showcase, quieter plans. */
-.th2-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: end; gap: 16px 56px; padding-top: 16px; padding-bottom: 44px; }
-.th2-hero__side { display: grid; justify-items: start; gap: 12px; }
+.th2-hero { display: grid; gap: 14px; padding-top: 16px; padding-bottom: 44px; }
+.th2-hero__side { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 @media (max-width: 860px) { .th2-hero { grid-template-columns: 1fr; } }
 .th2-hero__h { font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; }
 .th2-hero__h .it { display: inline; }
