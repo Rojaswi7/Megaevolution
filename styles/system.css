@@ -204,3 +204,9 @@ html:not(#z) .hero3__grid { align-items: start; }
 html:not(#z) .studio2 { align-items: center; }
 html:not(#z) .studio2__clips { max-width: 560px; justify-self: end; }
 html:not(#z) .studio2__clips .sw:nth-child(2) { margin-top: 36px; }
+/* home header: the copy block is centred against the collage */
+@media (min-width: 1021px) {
+  html:not(#z) .hero3__grid { align-items: center; }
+  html:not(#z) .hero3__copy .hs { margin-top: 28px; }
+  html:not(#z) .hero3__copy .lede { margin-top: 14px; }
+}
