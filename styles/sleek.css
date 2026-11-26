@@ -298,3 +298,7 @@ main .sec .h2 .it::before, main .shead__title .it::before { content: ' '; }
 .hero3__copy { padding-block: clamp(16px, 2vw, 28px); }
 @media (max-width: 760px) { .hero3__alt { padding-left: 4px; } .hs__f:not(.hs__f--plat)::after { display: none; } }
 .hs .hs__f, .hs .hs__f--q { border: 0; border-radius: 0; box-shadow: none; }
+/* hero links: same left edge as the headline; underline the word only, arrow close to it */
+.hero3__alt { padding-left: 0; gap: 6px 28px; }
+.hero3__alt .tlink { gap: 5px; margin-left: 6px; border-bottom: 0; box-shadow: none; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+.hero3__alt .tlink .arr { text-decoration: none; }
