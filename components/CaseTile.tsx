@@ -20,7 +20,7 @@ export function CaseTile({ c, lang, tone = 'light' }: { c: CaseStudy; lang: stri
   const [lead, ...rest] = c.stats
   const markets = c.markets.map((s) => marketBySlug[s]).filter(Boolean)
   return (
-    <article className={`cs-tile cs-tile--${tone}`}>
+    <article className={`cs-tile cs-tile--light`} data-tone={tone}>
       <CaseMeta c={c} />
       {lead ? <p className="cs-tile__big"><b className="num">{lead.value}</b><span>{lead.label}</span></p> : null}
       <div className="cs-tile__who">

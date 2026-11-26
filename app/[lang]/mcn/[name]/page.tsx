@@ -58,7 +58,7 @@ export default async function McnPublicPage({ params }: P) {
       </section>
 
       <section className="wrap sec">
-        <SectionHead eyebrow="Roster" title={`Creators signed to|${m.name}.`}>Numbers come from each creator’s own profile. Sample profiles for the mockup.</SectionHead>
+        <SectionHead eyebrow="Roster" title={`Creators signed to|${m.name}.`}>Sample profiles for the mockup.</SectionHead>
         {roster.length ? <div className="cgrid">{roster.map((c) => <CreatorCard key={c.handle} c={c} lang={lang} />)}</div> : <p className="muted">The roster block is empty in this sample.</p>}
         <div className="row" style={{ marginTop: 26 }}>
           <Cta lang={lang} to={`/creators/${market.slug}`} cta="mcn_page_search_country">Search creators in {market.short}</Cta>
@@ -70,12 +70,12 @@ export default async function McnPublicPage({ params }: P) {
         <div className="band band--accent ct-app" style={{ gridTemplateColumns: 'minmax(0,1fr) auto' }}>
           <div>
             <p className="eyebrow">For creators</p>
-            <h2 className="h2" style={{ marginTop: 12 }}>Are you a creator?<span className="it">Join {m.name}.</span></h2>
-            <p style={{ marginTop: 14, maxWidth: '48ch' }}>Sign up with this link and “Join {m.name} as my MCN” is ticked for you. {m.name} reviews your application.</p>
+            <h2 className="h2" style={{ marginTop: 12 }}>Creator?<span className="it">Join {m.name}.</span></h2>
+            <p style={{ marginTop: 14, maxWidth: '48ch' }}>Sign up with this link and {m.name} reviews your application.</p>
           </div>
           <Cta lang={lang} to={`/signup?as=creator&mcn=${m.slug}`} cta="mcn_page_join" variant="dark" size="lg">Join {m.name}</Cta>
         </div>
-        <p className="ct-made">Made with the MegaEvolution homepage builder · later on a custom domain <TLink lang={lang} to="/mcn" cta="mcn_page_made_with">Build a page for your MCN</TLink></p>
+        <p className="ct-made">Made with the MegaEvolution homepage builder <TLink lang={lang} to="/mcn" cta="mcn_page_made_with">Build a page for your MCN</TLink></p>
       </section>
       <StickyCta lang={lang} to={`/signup?as=creator&mcn=${m.slug}`} cta="join_mcn" label={`Join ${m.name}`} />
     </>

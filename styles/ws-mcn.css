@@ -96,7 +96,7 @@
 .mc2-tpls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .mc2-tpls button { display: grid; gap: 6px; justify-items: center; padding: 8px 6px 10px; border-radius: 14px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.12s; }
 .mc2-tpls button:hover { box-shadow: inset 0 0 0 1.5px var(--navy); }
-.mc2-tpls button[aria-pressed='true'] { color: var(--ink); box-shadow: inset 0 0 0 2px var(--navy), 0 4px 0 var(--accent); }
+.mc2-tpls button[aria-pressed='true'] { color: var(--ink); box-shadow: inset 0 0 0 2px var(--navy); }
 .mc2-tpl { width: 100%; height: 52px; display: grid; grid-template-rows: 18px 1fr; gap: 4px; padding: 5px; border-radius: 8px; background: var(--surface-2); }
 .mc2-tpl i { display: block; border-radius: 3px; background: var(--line-strong); }
 .mc2-tpl i:first-child { background: var(--navy); }
@@ -159,7 +159,7 @@
 /* agency requests */
 .mc2-reqs { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
 .mc2-req { display: grid; gap: 14px; align-content: start; padding: 18px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-.mc2-req.is-pending { box-shadow: inset 0 0 0 1.5px var(--navy), 0 5px 0 var(--accent); }
+.mc2-req.is-pending { box-shadow: inset 0 0 0 1.5px var(--navy); }
 .mc2-req.is-out { opacity: 0.55; }
 .mc2-req header { display: flex; align-items: flex-start; gap: 12px; }
 .mc2-req header > div { flex: 1; min-width: 0; display: grid; gap: 1px; }

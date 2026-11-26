@@ -19,31 +19,31 @@ export const ACCOUNTS: Account[] = [
     role: 'brand', email: 'brand@demo.megaevolution.io', password: 'demo1234',
     name: 'Hana Park', org: 'Lumi Skin (sample brand)', title: 'Brand owner', initial: 'H', tone: 2,
     home: '/preview/brand', can: ['orders', 'lists', 'inbox-readonly', 'billing', 'team', 'agency-orders'],
-    blurb: 'Search creators, order packages and videos, track orders, manage the team and billing.',
+    blurb: 'Search creators, order, track orders, manage team and billing.',
   },
   {
     role: 'agency', email: 'agency@demo.megaevolution.io', password: 'demo1234',
     name: 'Daniel Cho', org: 'MegaEvolution team (platform organization)', title: 'Platform admin', initial: 'D', tone: 0,
     home: '/preview/agency', can: ['agency-orders', 'inbox', 'lists', 'reports', 'billing', 'team'],
-    blurb: 'Our own team (platform admins): Agency Orders for every client, AI Listup, Campaign Inbox, reports and admin tools.',
+    blurb: 'Our team: Agency Orders, AI Listup, Campaign Inbox and reports.',
   },
   {
     role: 'creator', email: 'creator@demo.megaevolution.io', password: 'demo1234',
     name: 'Minh', org: '@minh.beauty', title: 'Creator', initial: 'M', tone: 1,
     home: '/preview/creator', can: ['profile', 'rates', 'orders', 'scripts', 'earnings'],
-    blurb: 'Profile and My Rates, AI pricing, incoming orders, Script Studio, earnings and PDFs.',
+    blurb: 'Profile, My Rates, orders, Script Studio and earnings.',
   },
   {
     role: 'mcn', email: 'mcn@demo.megaevolution.io', password: 'demo1234',
     name: 'Trang Lê', org: 'Lotus Talent (sample MCN)', title: 'MCN admin', initial: 'T', tone: 5,
     home: '/preview/mcn', can: ['talent', 'contracts', 'homepage-builder', 'inbox', 'agency-orders', 'billing'],
-    blurb: 'Talent dashboard, creator applications, contracts and counter-offers, homepage builder.',
+    blurb: 'Roster, applications, contracts and your homepage.',
   },
   {
     role: 'editor', email: 'editor@demo.megaevolution.io', password: 'demo1234',
     name: 'Jae Kim', org: 'Video Editing Studio', title: 'Video editor', initial: 'J', tone: 4,
     home: '/preview/editor', can: ['editor-queue'],
-    blurb: 'Pick up Studio orders, upload drafts and handle revision requests.',
+    blurb: 'Pick up Studio orders, upload drafts, handle revisions.',
   },
 ]
 

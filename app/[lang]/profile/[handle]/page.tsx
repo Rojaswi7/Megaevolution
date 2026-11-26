@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import '@/styles/creators.css'
 import '@/styles/workspace.css'
+import '@/styles/profile2.css'
 import { href, LOCALES, SITE_URL } from '@/data/site'
 import { CREATORS, creatorByHandle, creatorsIn, captionMix } from '@/data/creators'
 import { marketById } from '@/data/markets'
@@ -15,7 +16,7 @@ import { pageMeta, abs } from '@/lib/seo'
 import { compact, localMoney } from '@/lib/format'
 import { Breadcrumbs, JsonLd, RoadmapTag, StickyCta, Cta, TLink } from '@/components/ui'
 import { Flag, Icon, PlatformIcon, Arrow } from '@/components/Icon'
-import { Avatar, Thumb, Verified, CreatorCard } from '@/components/CreatorCard'
+import { Verified, CreatorCard, samplePhoto } from '@/components/CreatorCard'
 import { SaveButton, GatedButton } from '@/components/client'
 import { Money } from '@/components/Money'
 import { RateCard, AudiencePanel } from '@/components/creators/ProfileClient'
@@ -53,7 +54,9 @@ export default async function Profile({ params }: P) {
   const mcn = c.mcn ? MCNS.find((x) => x.name === c.mcn) : null
   const first = c.name.split(' ')[0]
   const mix = captionMix(c)
-  const tiles = [0, 1, 2, 3, 4, 5].map((i) => ({ caption: mix[i], tone: (c.tone + i * 3) % 8, views: Math.round(c.avgViews * [1.4, 0.8, 1.1, 0.6, 2.1, 0.9][i]), platform: c.platforms[i % c.platforms.length].platform }))
+  const IMGS = ['c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c11', 'c12', 'c13', 'c14']
+  const off = c.handle.length
+  const tiles = [0, 1, 2, 3, 4, 5].map((i) => ({ img: IMGS[(off + i * 3) % IMGS.length], caption: mix[i], tone: (c.tone + i * 3) % 8, views: Math.round(c.avgViews * [1.4, 0.8, 1.1, 0.6, 2.1, 0.9][i]), platform: c.platforms[i % c.platforms.length].platform }))
 
   const ld = {
     '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs(href(lang, `/@${c.handle}`)), dateModified: '2026-11-19',
@@ -68,7 +71,7 @@ export default async function Profile({ params }: P) {
   return (
     <>
       <JsonLd data={ld} />
-      <div className="wrap">
+      <div className="wrap cp">
         <Breadcrumbs lang={lang} items={[
           { name: 'Creators', path: '/creators' },
           { name: m.name, path: `/creators/${m.slug}` },
@@ -78,68 +81,76 @@ export default async function Profile({ params }: P) {
 
         <div className="cr-prof">
           <div className="cr-main">
-            <header className="cr-head">
-              <Avatar c={{ name: c.name, tone: (c.tone + 5) % 8 }} size={104} />
-              <div className="cr-head__id">
-                <h1 className="cr-head__h">@{c.handle}{c.verified ? <Verified /> : null}</h1>
-                <p className="cr-head__name">{c.name} <span className="sr">(full name)</span></p>
-                <p className="cr-head__meta">
+            <header className="cp-hero">
+              <div className="cp-hero__ph">
+                <img src={samplePhoto(c.handle)} alt="" decoding="async" />
+                <span className="cp-hero__plat"><PlatformIcon name={c.platforms[0].platform} size={12} />{compact(c.followers)}</span>
+              </div>
+              <div className="cp-hero__id">
+                <h1 className="cp-hero__h">@{c.handle}{c.verified ? <Verified /> : null}</h1>
+                <p className="cp-hero__name">{c.name} <span className="sr">(full name)</span></p>
+                <p className="cp-hero__meta">
                   <Link href={href(lang, `/creators/${m.slug}`)} prefetch={false}><Flag market={c.market} title={m.name} />{c.city}, {m.name}</Link>
-                  <Link href={href(lang, `/creators/${m.slug}/${c.category}`)} className="tag" prefetch={false}>{cat.label}</Link>
+                  <Link href={href(lang, `/creators/${m.slug}/${c.category}`)} className="cp-pill" prefetch={false}>{cat.label}</Link>
                   <span>{c.langs.join(' · ')}</span>
                 </p>
-                <p className="cr-head__bio">{c.bio}</p>
-                {mcn ? <p className="cr-head__mcn"><Icon name="building" size={14} />Managed by <Link className="ulink" href={href(lang, `/mcn/${mcn.slug}`)} prefetch={false}>{mcn.name}</Link></p> : null}
-                <div className="row cr-head__act">
+                <p className="cp-hero__bio">{c.bio}</p>
+                {mcn ? <p className="cp-hero__mcn"><Icon name="building" size={14} />Managed by <Link className="ulink" href={href(lang, `/mcn/${mcn.slug}`)} prefetch={false}>{mcn.name}</Link></p> : null}
+                <dl className="cp-kpis">
+                  <div><dt>Followers</dt><dd>{compact(c.followers)}</dd></div>
+                  <div><dt>Avg views</dt><dd>{compact(c.avgViews)}</dd></div>
+                  <div><dt>Engagement</dt><dd>{c.er}%</dd></div>
+                  <div><dt>From</dt><dd>{localMoney(c.rateLocal, c.currency)}</dd></div>
+                </dl>
+                <div className="cp-act">
                   <a className="btn" href="#rates" data-cta="profile_order_package_top">Order a package<Arrow /></a>
                   <SaveButton handle={c.handle} label />
-                  <GatedButton lang={lang} reason="export_pdf_profile" title="Export this profile as a PDF" text="Create a free account to export rate cards and audience analytics as a PDF, in your language.">Export as PDF</GatedButton>
+                  <GatedButton lang={lang} reason="export_pdf_profile" title="Export this profile as a PDF" text="Free account needed to export rates and audience as a PDF.">Export PDF</GatedButton>
                   <RoadmapTag status="dev" />
                 </div>
               </div>
             </header>
 
-            <section className="cr-plats" aria-label="Channel numbers">
-              {c.platforms.map((p) => (
-                <div className="cr-plat" key={p.platform}>
-                  <p className="cr-plat__n"><PlatformIcon name={p.platform} size={18} />{p.platform}</p>
-                  <dl>
-                    <div><dt>Followers</dt><dd className="num">{compact(p.followers)}</dd></div>
-                    <div><dt>Avg views</dt><dd className="num">{compact(p.avgViews)}</dd></div>
-                    <div><dt>Engagement</dt><dd className="num">{p.er}%</dd></div>
-                    <div><dt>Posts</dt><dd className="num">{p.posts}</dd></div>
-                  </dl>
-                </div>
-              ))}
-              <div className="cr-plat cr-plat--soon" title="Coming soon: TikTok Shop sales per creator">
-                <p className="cr-plat__n"><Icon name="bag" size={18} />TikTok Shop sales <RoadmapTag status="planned" /></p>
-                <p className="small muted">Coming soon: sales per creator and product. <Link className="ulink" href={href(lang, '/tools/commerce-data')} data-cta="profile_commerce_waitlist" prefetch={false}>Join the waitlist</Link></p>
-              </div>
+            <section aria-labelledby="h-chan">
+              <div className="cp-sechead"><h2 className="cp-h" id="h-chan">Channels</h2></div>
+              <table className="cp-tbl">
+                <thead><tr><th scope="col">Platform</th><th scope="col">Followers</th><th scope="col">Avg views</th><th scope="col">Eng.</th><th scope="col">Posts</th></tr></thead>
+                <tbody>
+                  {c.platforms.map((p) => (
+                    <tr key={p.platform}>
+                      <td><span><PlatformIcon name={p.platform} size={16} />{p.platform}</span></td>
+                      <td>{compact(p.followers)}</td>
+                      <td>{compact(p.avgViews)}</td>
+                      <td>{p.er}%</td>
+                      <td>{p.posts}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="cp-soon"><Icon name="bag" size={14} />TikTok Shop sales per creator, coming soon. <Link className="ulink" href={href(lang, '/tools/commerce-data')} data-cta="profile_commerce_waitlist" prefetch={false}>Join the waitlist</Link><RoadmapTag status="planned" /></p>
             </section>
 
             <section aria-labelledby="h-recent">
-              <h2 className="h3 cr-h" id="h-recent">Recent content</h2>
-              <div className="cr-tiles">
-                {tiles.map((t, i) => <Thumb key={i} c={c} caption={t.caption} tone={t.tone} views={t.views} platform={t.platform} ratio="9 / 14" />)}
+              <div className="cp-sechead"><h2 className="cp-h" id="h-recent">Recent content</h2><small>Sample posts</small></div>
+              <div className="cp-tiles">
+                {tiles.map((t, i) => (
+                  <div className="cp-tile" key={i} title={t.caption}>
+                    <img src={`/sample/${t.img}.jpg`} alt="" loading="lazy" decoding="async" />
+                    <span><PlatformIcon name={t.platform} size={12} mono /><i><Icon name="play" size={10} stroke={2.2} />{compact(t.views)}</i></span>
+                  </div>
+                ))}
               </div>
-              <p className="small muted cr-note">Sample tiles. Real profiles show the creator’s latest posts with a poster image, loaded as you scroll.</p>
             </section>
 
             <AudiencePanel lang={lang} handle={c.handle} audience={audience} />
 
-            <section className="cr-cross2">
-              <div className="card card--pad">
-                <p className="eyebrow eyebrow--plain">Video Editing Studio</p>
-                <h2 className="h3">Need {first}’s video edited?</h2>
-                <p className="muted">Add editing <Money usd={STUDIO.addOnFrom} from />. Our editors cut ad-ready versions from the raw footage.</p>
-                <TLink lang={lang} to="/video-editing" cta="profile_cross_sell_editing">Order a video</TLink>
-              </div>
-              <div className="card card--pad cr-cross2__dark">
-                <p className="eyebrow eyebrow--plain">Agency</p>
-                <h2 className="h3">Run a multi-country campaign with a manager</h2>
-                <p>One account manager, a local manager in {m.name} and every other market.</p>
-                <TLink lang={lang} to={`/about-agency?market=${m.slug}`} cta="profile_cross_sell_agency">Explore your campaign options</TLink>
-              </div>
+            <section className="cp-cross" aria-label="More services">
+              <Link href={href(lang, '/video-editing')} data-cta="profile_cross_sell_editing" prefetch={false}>
+                <span><b>Need {first}’s video edited?</b><small>Ad-ready edits <Money usd={STUDIO.addOnFrom} from /></small></span><Arrow />
+              </Link>
+              <Link className="cp-cross--dark" href={href(lang, `/about-agency?market=${m.slug}`)} data-cta="profile_cross_sell_agency" prefetch={false}>
+                <span><b>Running more than one country?</b><small>One manager, plus a local one in {m.name}.</small></span><Arrow />
+              </Link>
             </section>
           </div>
 

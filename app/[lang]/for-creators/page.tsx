@@ -30,7 +30,7 @@ export default async function ForCreators({ params }: P) {
           <div>
             <p className="eyebrow">For creators <RoadmapTag status="dev" /></p>
             <h1 className="h1">Set your rates once.<span className="it">Get booked directly.</span></h1>
-            <p className="lede">Your profile shows your price up front, in your own currency. Brands see it converted to theirs and order a package without the back-and-forth.</p>
+            <p className="lede">Show your price up front. Brands see it in their currency and book.</p>
             <div className="ct-hero__cta">
               <Cta lang={lang} to="/signup?as=creator" cta="for_creators_create_profile_hero" size="lg">Create your profile</Cta>
               <TLink lang={lang} to="/@minh.beauty" cta="for_creators_see_sample_profile">See a sample profile</TLink>
@@ -41,22 +41,22 @@ export default async function ForCreators({ params }: P) {
       </div>
 
       <section className="wrap sec">
-        <SectionHead eyebrow="My Rates" title="A rate card that|fills itself in.">One currency per rate card. You stay in charge of every number.</SectionHead>
+        <SectionHead eyebrow="My Rates" title="A rate card that|fills itself in.">You stay in charge of every number.</SectionHead>
         <div className="ct-feats">
           <article className="ct-feat">
             <div className="ct-feat__top"><span className="ct-feat__n">1</span><RoadmapTag status="dev" /></div>
             <h3 className="h3">Pre-filled by AI</h3>
-            <p>We read your channel numbers and suggest a rate for each package. Edit any of them before you publish.</p>
+            <p>AI suggests a rate per package. Edit before you publish.</p>
           </article>
           <article className="ct-feat ct-feat--dark">
             <div className="ct-feat__top"><span className="ct-feat__n">2</span><RoadmapTag status="dev" /></div>
             <h3 className="h3">One currency, shown converted</h3>
-            <p>Set rates in dong, won, yen, pesos or dollars. A brand in Seoul sees won; a brand in Tokyo sees yen.</p>
+            <p>Set rates in your currency. Each brand sees its own.</p>
           </article>
           <article className="ct-feat">
             <div className="ct-feat__top"><span className="ct-feat__n">3</span><RoadmapTag status="planned" /></div>
             <h3 className="h3">Let AI adjust my rates</h3>
-            <p>Turn it on and your rates follow your views and engagement. Turn it off and nothing changes without you.</p>
+            <p>Rates follow your views. Off means nothing changes without you.</p>
           </article>
         </div>
       </section>
@@ -66,7 +66,7 @@ export default async function ForCreators({ params }: P) {
           <div className="ct-duo__copy">
             <p className="eyebrow">Brand ranking <RoadmapTag status="planned" /></p>
             <h2 className="h2">See how you rank<span className="it">for brands.</span></h2>
-            <p>Brands sort search results. This card shows where you land for your category and country, and which one thing would move you up.</p>
+            <p>See where you rank and what would move you up.</p>
             <Cta lang={lang} to="/signup?as=creator" cta="for_creators_create_profile_rank">Create your profile</Cta>
           </div>
           <div className="ct-win">
@@ -84,8 +84,8 @@ export default async function ForCreators({ params }: P) {
         <div className="ct-duo">
           <div className="ct-duo__copy">
             <p className="eyebrow">Script Studio <RoadmapTag status="planned" /></p>
-            <h2 className="h2">Write the script.<span className="it">Pass the brief first time.</span></h2>
-            <p>Start from a hook that worked, write scene by scene, and run the guideline check before you film. Export a PDF for the brand to approve.</p>
+            <h2 className="h2">Write the script.<span className="it">Pass first time.</span></h2>
+            <p>Write scene by scene and check the brief before you film.</p>
             <TLink lang={lang} to="/tools/script-studio" cta="for_creators_script_studio">Try Script Studio</TLink>
           </div>
           <div className="ct-win">
@@ -106,7 +106,7 @@ export default async function ForCreators({ params }: P) {
           <div className="card card--pad stack">
             <p className="eyebrow eyebrow--plain">PDFs <RoadmapTag status="planned" /></p>
             <h3 className="h3">Analytics and rate card as a PDF</h3>
-            <p className="muted">Send your numbers and prices to a brand that isn’t on MegaEvolution yet. The PDF is in the site’s language.</p>
+            <p className="muted">Send your numbers to brands not on MegaEvolution yet.</p>
             <div className="row">
               <GatedButton lang={lang} reason="export_pdf_rate_card" title="Export your rate card as a PDF" text="Create your free creator profile to export your rate card and analytics as a PDF.">Export as PDF</GatedButton>
             </div>
@@ -114,7 +114,7 @@ export default async function ForCreators({ params }: P) {
           <div className="card card--pad stack">
             <p className="eyebrow eyebrow--plain">MCN <RoadmapTag status="planned" /></p>
             <h3 className="h3">Join my MCN at sign-up</h3>
-            <p className="muted">If an MCN invited you, the box is ticked for you. Your application shows as pending on your profile until they answer.</p>
+            <p className="muted">Invited by an MCN? The box is already ticked.</p>
             <p className="ct-check"><i><Icon name="check" size={14} stroke={2.6} /></i><span>Join Lotus Talent as my MCN</span></p>
             <TLink lang={lang} to="/signup?as=creator&mcn=lotus-talent" cta="for_creators_invite_example" className="">See the invited sign-up</TLink>
           </div>
@@ -128,7 +128,7 @@ export default async function ForCreators({ params }: P) {
       <section className="wrap">
         <div className="slab final">
           <h2 className="h1">Your price,<span className="it">on your profile.</span></h2>
-          <p className="lede">Creating a profile is free. It takes a few minutes, and AI fills in the first draft of your rates.</p>
+          <p className="lede">Free, takes minutes, and AI drafts your rates.</p>
           <div className="row">
             <Cta lang={lang} to="/signup?as=creator" cta="for_creators_create_profile_final" size="lg">Create your profile</Cta>
             <Cta lang={lang} to="/login" cta="for_creators_demo_login" size="lg" variant="ghost">Try the creator demo login</Cta>

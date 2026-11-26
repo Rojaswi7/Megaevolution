@@ -50,10 +50,10 @@ export default async function MarketPage({ params }: P) {
   const talk = `/about-agency?market=${m.slug}#inquiry`
 
   const faq = [
-    { q: `Which platforms matter most for influencer marketing in ${m.name}?`, a: `${listText(m.watches.slice(0, 3))} are the most watched, in that order.${m.watches.length > 3 ? ` ${listText(m.watches.slice(3))} also ${m.watches.length > 4 ? 'matter' : 'matters'} locally.` : ''} ${m.fact}` },
-    { q: `Where do people in ${m.name} shop online?`, a: `Mostly on ${listText(m.shops)}. We link creator content to the shop your product is listed on.` },
-    { q: `When should a campaign in ${m.name} run?`, a: `The biggest selling seasons are ${m.season}. Creators book up early for these, so plan ahead.` },
-    { q: `Which creator categories are strongest in ${m.name}?`, a: `${listText(cats.map((c) => c.label))}. You can browse ${m.adjective} creators in each category, with starting rates in ${m.currency}.` },
+    { q: `Which platforms matter most for influencer marketing in ${m.name}?`, a: `${listText(m.watches.slice(0, 3))} are the most watched, in that order.${m.watches.length > 3 ? ` ${listText(m.watches.slice(3))} also ${m.watches.length > 4 ? 'matter' : 'matters'} locally.` : ''}` },
+    { q: `Where do people in ${m.name} shop online?`, a: `Mostly on ${listText(m.shops)}. Creator posts link to your shop.` },
+    { q: `When should a campaign in ${m.name} run?`, a: `${m.season}. Creators book up early, so plan ahead.` },
+    { q: `Which creator categories are strongest in ${m.name}?`, a: `${listText(cats.map((c) => c.label))}, each with its own creator page.` },
   ]
 
   return (
@@ -76,7 +76,7 @@ export default async function MarketPage({ params }: P) {
           </div>
           <aside className="ag-mgr" aria-label="Local manager">
             <Todo label="TODO: real photo" ratio="4 / 3" />
-            <div><b>{m.manager.role}</b><small>Based in {m.city}. Works with {m.adjective} creators directly, in {m.langs[0]}.</small></div>
+            <div><b>{m.manager.role}</b><small>Based in {m.city}. Briefs creators in {m.langs[0]}.</small></div>
           </aside>
         </div>
       </section>
@@ -93,7 +93,7 @@ export default async function MarketPage({ params }: P) {
           <div className="ag-fact">
             <h2>Where {m.short} shops</h2>
             <ul className="ag-shops">{m.shops.map((x) => <li className="chip" key={x}>{x}</li>)}</ul>
-            <p>Biggest selling seasons: {m.season}.</p>
+            <p>Big seasons: {m.season}.</p>
           </div>
           <div className="ag-fact">
             <h2>Strongest categories</h2>
@@ -111,7 +111,7 @@ export default async function MarketPage({ params }: P) {
       {/* creators */}
       <section className="wrap sec">
         <SectionHead eyebrow={`Creators · ${total} in ${m.short}`} title={`${m.adjective} creators|you can book.`}>
-          Starting rates are in {m.currency}, converted to your currency. {logos(m.watches).length ? `Covers ${listText(logos(m.watches))}.` : 'Local platforms are handled by our team.'}
+          Rates in {m.currency}, shown in your currency.
         </SectionHead>
         <div className="cgrid">{creators.map((c) => <CreatorCard key={c.handle} c={c} lang={lang} />)}</div>
         <div className="ag-after">
@@ -123,7 +123,7 @@ export default async function MarketPage({ params }: P) {
       {/* hard / different — copy from the current megaevolution.io market pages */}
       {s?.hard?.length && s?.different?.length ? (
         <section className="wrap sec">
-          <SectionHead eyebrow="On the ground" title={`What makes ${m.short} hard,|and what we do about it.`} />
+          <SectionHead eyebrow="On the ground" title={`What’s hard in ${m.short}.|What we do.`} />
           <div className="ag-hd">
             <div className="ag-hd__c"><h3>What’s hard</h3><ul>{s.hard.map((t: string) => <li key={t}>{t}</li>)}</ul></div>
             <div className="ag-hd__c ag-hd__c--dark"><h3>What we do differently</h3><ul>{s.different.map((t: string) => <li key={t}>{t}</li>)}</ul></div>
@@ -133,7 +133,7 @@ export default async function MarketPage({ params }: P) {
 
       {cases.length ? (
         <section className="wrap sec">
-          <SectionHead eyebrow="Proof" title={`Campaigns that ran|in ${m.name}.`} />
+          <SectionHead eyebrow="Proof" title={`Campaigns|in ${m.name}.`} />
           <div className="grid-3">{cases.map((c) => <CaseCard key={c.slug} c={c} lang={lang} />)}</div>
         </section>
       ) : null}
@@ -142,8 +142,8 @@ export default async function MarketPage({ params }: P) {
       <section className="wrap sec">
         <div className="slab ag-talk">
           <div>
-            <h2 className="h2">Want someone in {m.city}<span className="it">to run it for you?</span></h2>
-            <p className="lede">Our {m.short} manager casts the creators, localises the brief and gets the posts live. You talk to one account manager. No brief needed.</p>
+            <h2 className="h2">Let our {m.short} manager<span className="it">run it.</span></h2>
+            <p className="lede">They cast creators, localise the brief and get posts live.</p>
           </div>
           <div className="ag-talk__cta">
             <Cta lang={lang} to={talk} cta="market_talk_to_manager_band" size="lg">Talk to our {m.short} manager</Cta>

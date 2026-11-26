@@ -16,7 +16,7 @@ export default function FaqCards({ lang, items, title = 'Before you|ask us.' }: 
         <div className="fq__ask">
           <span className="fq__ico"><Icon name="message" size={22} /></span>
           <b>Still have a question?</b>
-          <p>A campaign manager answers within one business day, in your language.</p>
+          <p>A manager replies within one business day.</p>
           <Link className="btn btn--sm" href={href(lang, '/about-agency#inquiry')} data-cta="faq_ask_us">Ask us<Arrow size={14} /></Link>
           <span className="fq__mail">{CONTACT_EMAIL}</span>
         </div>

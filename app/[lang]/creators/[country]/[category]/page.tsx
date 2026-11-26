@@ -48,7 +48,7 @@ export default async function CategoryHub({ params }: P) {
         <header className="cr-top cr-top--hub">
           <div>
             <p className="eyebrow"><Flag market={m.id} />{cat.label} · {m.name}</p>
-            <h1 className="h2">{cat.label} influencers in {m.name}<span className="it">with rates up front.</span></h1>
+            <h1 className="h2">{cat.label} influencers<span className="it">in {m.name}.</span></h1>
           </div>
           <div className="cr-intro">{intro.map((p, i) => <p key={i}>{p}</p>)}</div>
         </header>
@@ -56,11 +56,11 @@ export default async function CategoryHub({ params }: P) {
         <h2 className="sr">Top {cat.noun} creators in {m.name}</h2>
         {thin ? (
           <>
-            <p className="wnote cr-thin"><Icon name="sparkle" size={15} />Only {list.length} {cat.noun} {list.length === 1 ? 'creator' : 'creators'} listed in {m.name} so far. Our {m.short} manager can find more for you, or see <Link className="ulink" href={href(lang, `/creators/${m.slug}`)} prefetch={false}>all creators in {m.name}</Link>.</p>
+            <p className="wnote cr-thin"><Icon name="sparkle" size={15} />Only {list.length} so far. Ask our {m.short} manager, or see <Link className="ulink" href={href(lang, `/creators/${m.slug}`)} prefetch={false}>all creators in {m.name}</Link>.</p>
             <div className="cgrid">{list.map((c) => <CreatorCard key={c.handle} c={c} lang={lang} />)}</div>
           </>
         ) : (
-          <CreatorExplorer lang={lang} creators={slim(list) as any} pageSize={20} mode="full" lock={['country', 'category']} initial={{ country: m.slug, category: cat.slug }} />
+          <CreatorExplorer lang={lang} creators={slim(list) as any} pageSize={24} mode="full" lock={['country', 'category']} initial={{ country: m.slug, category: cat.slug }} />
         )}
 
         <section className="sec--tight" aria-labelledby="h-market">
@@ -85,7 +85,7 @@ export default async function CategoryHub({ params }: P) {
         <div className="slab cr-help">
           <div>
             <p className="eyebrow">Agency</p>
-            <h2 className="h2">Need more than a list?<span className="it">Our {m.short} manager runs it.</span></h2>
+            <h2 className="h2">Need more?<span className="it">We run it.</span></h2>
           </div>
           <Cta lang={lang} to={`/about-agency?market=${m.slug}#inquiry`} cta="hub_to_agency" size="lg">Explore your campaign options</Cta>
         </div>

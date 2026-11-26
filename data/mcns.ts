@@ -7,14 +7,14 @@ export const MCNS: Mcn[] = [
   {
     slug: 'lotus-talent', name: 'Lotus Talent', initials: 'LT', city: 'Ho Chi Minh City', market: 'vn', template: 'Roster first',
     tagline: 'Beauty and lifestyle creators across Vietnam.',
-    about: 'Lotus Talent is a sample MCN used to show the homepage builder. It manages beauty, F & B and lifestyle creators in Ho Chi Minh City, Hanoi and Da Nang.',
+    about: 'A sample MCN for beauty, F & B and lifestyle creators across Vietnam.',
     services: ['Creator casting', 'TikTok Shop LIVE selling', 'Brand ambassador programmes', 'Content licensing'],
     stats: [{ value: '38', label: 'signed creators' }, { value: '3', label: 'cities' }, { value: 'VN', label: 'home market' }],
   },
   {
     slug: 'seoul-wave-media', name: 'Seoul Wave Media', initials: 'SW', city: 'Seoul', market: 'kr', template: 'Editorial',
     tagline: 'K-beauty and fashion creators for global brands.',
-    about: 'Seoul Wave Media is a sample MCN. It represents beauty and fashion creators in Seoul and Busan.',
+    about: 'A sample MCN for beauty and fashion creators in Seoul and Busan.',
     services: ['Creator casting', 'Global brand deals', 'Shoot production'],
     stats: [{ value: '24', label: 'signed creators' }, { value: 'KR', label: 'home market' }],
   },

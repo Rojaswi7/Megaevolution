@@ -53,12 +53,12 @@ export default async function Pricing({ params }: P) {
           <div className="pr-hero__copy">
             <p className="eyebrow">Pricing</p>
             <h1 className="h1">Every price,<span className="it">on one page.</span></h1>
-            <p className="lede">Searching creators is free. You pay for tools, edited videos and deeper audience data. Numbers marked TBD are still being set.</p>
+            <p className="lede">Search is free. Tools, videos and audience data are paid. TBD means not set yet.</p>
           </div>
           <div className="pr-glance">
             <div className="pr-glance__free">
               <span className="pr-glance__badge">Free</span>
-              <p><b>Search every creator, open profiles and rates, save lists.</b> No card, no trial clock.</p>
+              <p><b>Search creators, open profiles, save lists.</b> No card needed.</p>
             </div>
             <ul aria-label="On this page">
               {glance.map((g) => (
@@ -70,12 +70,12 @@ export default async function Pricing({ params }: P) {
       </section>
 
       <section className="wrap pr-sec" id="tools">
-        <SectionHead eyebrow="Tools" title="Tool plans.|Start free.">AI Listup, Performance Report, AI Video Edit, Script Studio and, soon, Creator Commerce Data. <RoadmapTag status="planned" /></SectionHead>
+        <SectionHead eyebrow="Tools" title="Tool plans.|Start free.">Five tools, one plan. <RoadmapTag status="planned" /></SectionHead>
         <PlanTable lang={lang} source="pricing" />
       </section>
 
       <section className="wrap pr-sec" id="studio">
-        <SectionHead eyebrow="Video Editing Studio" title="Pay per video,|or subscribe.">Order online by card. Bundles of several videos cost less. <RoadmapTag status="dev" /></SectionHead>
+        <SectionHead eyebrow="Video Editing Studio" title="Pay per video,|or subscribe.">Bundles cost less. <RoadmapTag status="dev" /></SectionHead>
         <div className="pr-studio">
           <div className="pr-once">
             <p className="tl-k">One-time order</p>
@@ -112,7 +112,7 @@ export default async function Pricing({ params }: P) {
       </section>
 
       <section className="wrap pr-sec" id="analytics">
-        <SectionHead eyebrow="Audience analytics" title="Audience breakdowns|you can open a day.">Where a creator’s followers live, their age and gender split, and what else they watch. <RoadmapTag status="dev" /></SectionHead>
+        <SectionHead eyebrow="Audience analytics" title="Audience data|per day.">Followers’ location, age and gender. <RoadmapTag status="dev" /></SectionHead>
         <ol className="pr-meter">
           {tiers.map((t, i) => (
             <li key={t.who} className={i === 1 ? 'is-free' : ''} style={{ ['--lvl' as string]: (i + 1) / 4 }}>
@@ -120,11 +120,11 @@ export default async function Pricing({ params }: P) {
               <p className="tl-k">{t.who}</p>
               <p className="pr-meter__n"><b className="num">{t.limit}</b><span>a day</span></p>
               <p className="small">{t.note}</p>
-              {t.cta ? <Cta lang={lang} to={t.cta[1]} cta={t.cta[2]} size="sm" variant={i === 1 ? 'accent' : 'ghost'}>{t.cta[0]}</Cta> : <span className="small muted">Then the panel blurs until you sign up.</span>}
+              {t.cta ? <Cta lang={lang} to={t.cta[1]} cta={t.cta[2]} size="sm" variant={i === 1 ? 'accent' : 'ghost'}>{t.cta[0]}</Cta> : <span className="small muted">Then it blurs until you sign up.</span>}
             </li>
           ))}
         </ol>
-        <p className="pr-note"><Icon name="lock" size={15} />After the daily limit the audience panel is blurred with “Unlock full audience data”. PDF export of analytics or a rate card needs a paid plan.</p>
+        <p className="pr-note"><Icon name="lock" size={15} />Past the daily limit, audience data is blurred. PDF exports need a paid plan.</p>
       </section>
 
       <section className="wrap pr-sec" id="enterprise">
@@ -132,11 +132,11 @@ export default async function Pricing({ params }: P) {
           <span className="pr-ent__ico"><Icon name="building" size={24} /></span>
           <div>
             <h2 className="h3">Agencies and multi-brand groups</h2>
-            <p>Organisations with teams and roles, per-brand invoices on shared orders, custom limits and a named account manager.</p>
+            <p>Teams, per-brand invoices, custom limits and a named manager.</p>
           </div>
           <div className="pr-ent__cta">
             <Cta lang={lang} to="/about-agency#inquiry" cta="pricing_enterprise_contact" variant="accent">Contact us</Cta>
-            <TLink lang={lang} to="/about-agency" cta="pricing_cross_agency">Or let our team run the campaign</TLink>
+            <TLink lang={lang} to="/about-agency" cta="pricing_cross_agency">Or let our team run it</TLink>
           </div>
         </div>
       </section>

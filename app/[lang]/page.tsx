@@ -8,9 +8,12 @@ import { CATEGORIES, categoryBySlug } from '@/data/categories'
 import { MARKETS } from '@/data/markets'
 import ReelWall from '@/components/home/ReelWall'
 import ToolsShowcase from '@/components/home/ToolsShowcase'
-import BeforeAfter from '@/components/home/BeforeAfter'
+import SwipeCompare from '@/components/studio/SwipeCompare'
+import { STUDIO_CLIPS } from '@/components/studio/clips'
+import '@/styles/ve2.css'
 import BriefForm from '@/components/home/BriefForm'
 import FaqCards from '@/components/home/FaqCards'
+import CreatorStrip from '@/components/home/CreatorStrip'
 import Testimonials from '@/components/home/Testimonials'
 import { TOOLS } from '@/data/tools'
 import { HOME_CASES } from '@/data/cases'
@@ -20,7 +23,7 @@ import { pageMeta, orgLd, websiteLd } from '@/lib/seo'
 import { Cta, TLink, SectionHead, Faq, JsonLd, RoadmapTag, StickyCta, Trust, Stat } from '@/components/ui'
 import { Icon, Arrow, Flag, PlatformIcon } from '@/components/Icon'
 import { Thumb, Avatar, Verified } from '@/components/CreatorCard'
-import CreatorExplorer, { HeroSearch, QuickChip } from '@/components/CreatorExplorer'
+import CreatorExplorer, { HeroSearch } from '@/components/CreatorExplorer'
 import MarketMap from '@/components/MarketMap'
 import { Money } from '@/components/Money'
 import { CaseCard } from '@/components/CaseCard'
@@ -50,6 +53,20 @@ const PROMPTS = [
   'Draft a reply to @minh.beauty asking for one more revision.',
 ]
 
+// Sample campaign media for the hero wall. Names are made up; the media is placeholder stock photography.
+const CAMPAIGN_WALL = [
+  { img: 'c13', handle: 'Make-up kit', place: 'Beauty · Vietnam', platform: 'TikTok', followers: '1.2M', kind: 'Reel' },
+  { img: 'c4', handle: 'Street food week', place: 'F & B · Thailand', platform: 'TikTok', followers: '2.1M', kind: 'Reel' },
+  { img: 'c7', handle: 'Mall haul', place: 'Fashion · Indonesia', platform: 'TikTok', followers: '1.6M', kind: 'Reel' },
+  { img: 'c8', handle: 'Earbuds review', place: 'Tech · US', platform: 'YouTube', followers: '720K', kind: 'Video' },
+  { img: 'c5', handle: 'Pizza drop', place: 'F & B · Philippines', platform: 'TikTok', followers: '930K', kind: 'LIVE' },
+  { img: 'c6', handle: 'Fall lookbook', place: 'Fashion · Korea', platform: 'Instagram', followers: '410K', kind: 'Post' },
+  { img: 'c9', handle: 'Phone camera test', place: 'Tech · Japan', platform: 'YouTube', followers: '1.1M', kind: 'Short' },
+  { img: 'c12', handle: 'Summer edit', place: 'Fashion · Mexico', platform: 'Instagram', followers: '460K', kind: 'Post' },
+  { img: 'c14', handle: 'Healthy lunch', place: 'F & B · Vietnam', platform: 'TikTok', followers: '780K', kind: 'Reel' },
+  { img: 'c11', handle: 'Desk setup', place: 'Lifestyle · Europe', platform: 'YouTube', followers: '300K', kind: 'Video' },
+]
+
 export default async function Home({ params }: P) {
   const { lang } = await params
 
@@ -59,10 +76,8 @@ export default async function Home({ params }: P) {
   const seen = new Set<string>()
   const slice = [...FEATURED, ...chipSets, ...[...CREATORS].sort((a, b) => b.followers - a.followers)].filter((c) => !seen.has(c.handle) && seen.add(c.handle)).slice(0, 48)
     .map(({ bio, captions, mcn, ...c }) => ({ ...c, bio: '', captions: [], mcn: null }))
-  const wall = [...FEATURED, ...slice.slice(12, 18)].slice(0, 15).map((c, i) => ({
-    handle: c.handle, name: c.name, place: `${categoryBySlug[c.category].label} · ${c.city}`, caption: c.caption, tone: [6, 5, 1, 2, 0, 3, 4, 7, 1, 5, 2, 6, 0, 4, 3][i],
-    platform: c.platforms[0].platform, followers: compact(c.followers), from: localMoney(c.rateLocal, c.currency),
-  }))
+  // hero wall: sample campaign posts and reels (stock photos, to be replaced with real campaign media)
+  const wall = CAMPAIGN_WALL.map((w, i) => ({ ...w, name: w.handle, caption: '', tone: i % 8, from: '', photo: `/sample/${w.img}.jpg` }))
 
   return (
     <>
@@ -73,15 +88,12 @@ export default async function Home({ params }: P) {
         <div className="wrap hero3__grid">
           <div className="hero3__copy">
             <p className="eyebrow">Creator marketing · 11 markets</p>
-            <h1 className="h1">Find and book the creators<span className="it">your customers already watch.</span></h1>
-            <p className="lede">Local creators on TikTok, Instagram and YouTube. See the rate first, book in a few clicks.</p>
+            <h1 className="h1">Find creators<span className="it">your customers watch.</span></h1>
+            <p className="lede">Local TikTok, Instagram and YouTube creators, with rates up front.</p>
             <HeroSearch lang={lang} />
-            <div className="hero3__quick">
-              {CHIPS.map((c) => <QuickChip key={c.label} lang={lang} country={c.country} category={c.category}>{c.label}</QuickChip>)}
-            </div>
             <p className="hero3__alt">
-              <span>Need us to run it? <TLink lang={lang} to="/about-agency" cta="hero_to_agency">Agency</TLink></span>
-              <span>Need videos edited? <TLink lang={lang} to="/video-editing" cta="hero_to_video">Video Editing</TLink></span>
+              <span>Done for you: <TLink lang={lang} to="/about-agency" cta="hero_to_agency">Agency</TLink></span>
+              <span>Just the edit: <TLink lang={lang} to="/video-editing" cta="hero_to_video">Video Editing</TLink></span>
             </p>
           </div>
           <ReelWall items={wall} />
@@ -90,8 +102,7 @@ export default async function Home({ params }: P) {
 
       {/* 2 — creator search results, directly below the hero */}
       <section className="wrap sec--tight home-results" aria-labelledby="h-results">
-        <CreatorExplorer lang={lang} creators={slice as any} total={CREATORS.length} pageSize={12} mode="home" initial={{ sort: 'featured' }}
-          heading={<><p className="eyebrow">Creator search <RoadmapTag status="dev" /></p><h2 className="h2" id="h-results">Creators on <span className="it it--inline">MegaEvolution</span></h2></>} />
+        <CreatorStrip lang={lang} creators={slice.slice(0, 12) as typeof CREATORS} total={CREATORS.length} />
       </section>
 
       {/* 3 — logo strip */}
@@ -104,26 +115,26 @@ export default async function Home({ params }: P) {
 
       {/* 4 — how can we help */}
       <section className="wrap sec" id="help">
-        <SectionHead eyebrow="How can we help?" title="Three ways in.|Pick the one that fits.">You can switch any time. Plenty of brands start with a search and hand the next campaign to a manager.</SectionHead>
+        <SectionHead eyebrow="How can we help?" title="Three ways in.|Pick one.">Switch any time.</SectionHead>
         <div className="split">
           <Link className="split__card" href={href(lang, '/creators')} data-cta="splitter_find_creators" prefetch={false}>
             <span className="split__k">Do it yourself</span>
             <h3 className="h2">Find creators yourself</h3>
-            <p>Filter by country, category and platform. Rates are on every card, so there’s no guessing and no waiting for a quote.</p>
+            <p>Filter by country, category and platform. Every card shows the rate.</p>
             <ul className="split__mini" aria-hidden="true">{FEATURED.slice(0, 4).map((c) => <li key={c.handle}><Avatar c={c} size={34} /></li>)}<li className="split__n">+{PROOF.creators.replace('+', '')}</li></ul>
             <span className="tlink">{CTA.search}<Arrow size={15} /></span>
           </Link>
           <Link className="split__card split__card--dark" href={href(lang, '/about-agency')} data-cta="splitter_agency" prefetch={false}>
             <span className="split__k">Done for you</span>
             <h3 className="h2">Let our team run it</h3>
-            <p>One dedicated account manager, and a local manager in every market who handles creators, contracts and posting.</p>
+            <p>One account manager, plus a local manager in every market.</p>
             <ul className="split__flags" aria-hidden="true">{['kr', 'jp', 'vn', 'ph', 'th', 'id', 'us', 'mx', 'br'].map((m) => <li key={m}><Flag market={m} /></li>)}</ul>
             <span className="tlink">{CTA.agency}<Arrow size={15} /></span>
           </Link>
           <Link className="split__card split__card--accent" href={href(lang, '/video-editing')} data-cta="splitter_video" prefetch={false}>
             <span className="split__k">Just the edit</span>
             <h3 className="h2">Get videos edited</h3>
-            <p>Send raw footage, get short or long videos back, ready to post. Revisions included.</p>
+            <p>Send raw footage, get ready-to-post videos back.</p>
             <div className="split__bars" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></div>
             <span className="tlink">{CTA.video}<Arrow size={15} /></span>
           </Link>
@@ -132,13 +143,13 @@ export default async function Home({ params }: P) {
 
       {/* 5 — market map */}
       <section className="wrap sec" id="markets">
-        <SectionHead eyebrow="Markets" title="Every market works differently.|We have someone there.">Pick a country to see what people watch, where they shop and who would run your campaign.</SectionHead>
+        <SectionHead eyebrow="Markets" title="Every market differs.|We’re in each one.">Pick a country to see what people watch and buy.</SectionHead>
         <MarketMap lang={lang} />
       </section>
 
       {/* 6 — tools */}
       <section className="wrap sec" id="tools">
-        <SectionHead eyebrow="Tools" title="The tools our own managers use,|open to you.">Pick one to see it. Use it for a single job, or put the set on a plan.</SectionHead>
+        <SectionHead eyebrow="Tools" title="Our managers’ tools,|open to you.">Pay per job, or put them on a plan.</SectionHead>
         <ToolsShowcase lang={lang} />
       </section>
 
@@ -147,8 +158,8 @@ export default async function Home({ params }: P) {
         <div className="slab studio2">
           <div className="studio2__copy">
             <p className="eyebrow">Video Editing Studio <RoadmapTag status="dev" /></p>
-            <h2 className="h2">Raw footage in.<span className="it">Ready-to-post videos out.</span></h2>
-            <p className="lede">Human editors who cut for TikTok, Reels and YouTube every day. Drag the handle to see the difference.</p>
+            <h2 className="h2">Raw footage in.<span className="it">Posts out.</span></h2>
+            <p className="lede">Human editors for TikTok, Reels and YouTube. Drag to compare.</p>
             <ul className="studio2__prices">
               {STUDIO.products.map((p) => <li key={p.id}><span>{p.name}</span><b><Money usd={p.price} from /></b><small>{p.spec}</small></li>)}
               <li className="is-accent"><span>Bundle</span><b>{typeof STUDIO.bundles[0].percent === 'number' ? `${STUDIO.bundles[0].percent}% off` : 'TBD% off'}</b><small>{STUDIO.bundles[0].min}+ videos in one order</small></li>
@@ -163,14 +174,14 @@ export default async function Home({ params }: P) {
               { icon: 'clock', text: STUDIO.products[0].delivery },
             ]} />
           </div>
-          <BeforeAfter />
+          <div className="ve2-hero__pair studio2__clips">{STUDIO_CLIPS.map((c, i) => <SwipeCompare key={c.img} s={c} auto delay={i * 1100} size={i === 0 ? 'lg' : 'md'} />)}</div>
         </div>
       </section>
 
       {/* 8 — proof */}
       <section className="wrap sec" id="proof">
-        <SectionHead eyebrow="Proof" title="What happened|when brands tried it.">
-          <span className="proof__stats"><b className="num">{PROOF.views}</b> views · <b className="num">{PROOF.engagement}</b> average engagement on paid posts, from {PROOF.reports} campaign reports.</span>
+        <SectionHead eyebrow="Proof" title="Real campaigns.|Real results.">
+          <span className="proof__stats"><b className="num">{PROOF.views}</b> views · <b className="num">{PROOF.engagement}</b> avg. engagement, {PROOF.reports} reports.</span>
         </SectionHead>
         <div className="grid-3">
           {HOME_CASES.map((c) => <CaseCard key={c.slug} c={c} lang={lang} />)}
@@ -191,8 +202,8 @@ export default async function Home({ params }: P) {
         <div className="band band--accent ai">
           <div>
             <p className="eyebrow">Connect your AI <span className="tag tag--dark">New</span> <RoadmapTag status="live" /></p>
-            <h2 className="h2">Use MegaEvolution<span className="it">from Claude or ChatGPT.</span></h2>
-            <p className="ai__text">Add one connector and ask in plain words. Search creators, check orders and draft replies without opening a dashboard.</p>
+            <h2 className="h2">MegaEvolution<span className="it">in Claude or ChatGPT.</span></h2>
+            <p className="ai__text">Add one connector, then search creators and check orders in chat.</p>
             <div className="row">
               <Cta lang={lang} to="/connect-ai" cta="home_connect_ai" variant="dark">Connect your AI</Cta>
               <code className="ai__url">{MCP_URL}</code>
@@ -201,26 +212,6 @@ export default async function Home({ params }: P) {
           <ul className="ai__prompts" aria-label="Example prompts">
             {PROMPTS.map((p, i) => <li key={i} className={`ai__p ai__p--${i}`}><Icon name="sparkle" size={15} />{p}</li>)}
           </ul>
-        </div>
-      </section>
-
-      {/* 10 — creators and MCNs */}
-      <section className="wrap sec" id="join">
-        <div className="grid-2 join">
-          <Link className="card card--pad join__card" href={href(lang, '/for-creators')} data-cta="home_create_profile" prefetch={false}>
-            <div className="join__av">{FEATURED.slice(4, 7).map((c) => <Avatar key={c.handle} c={c} size={40} />)}</div>
-            <p className="eyebrow eyebrow--plain">For creators</p>
-            <h3 className="h3">Create your creator profile</h3>
-            <p className="muted">Set My Rates once, in your own currency. Brands see your price and order directly.</p>
-            <span className="tlink">Create your profile<Arrow size={15} /></span>
-          </Link>
-          <Link className="card card--pad join__card" href={href(lang, '/mcn')} data-cta="home_bring_mcn" prefetch={false}>
-            <div className="join__av"><span className="join__logo">LT</span><span className="join__logo join__logo--2">SW</span></div>
-            <p className="eyebrow eyebrow--plain">For MCNs</p>
-            <h3 className="h3">Bring your MCN</h3>
-            <p className="muted">A public page for your roster, a talent dashboard and contracts in one place.</p>
-            <span className="tlink">Apply as an MCN<Arrow size={15} /></span>
-          </Link>
         </div>
       </section>
 

@@ -84,7 +84,7 @@ export default function BriefForm({ lang, pool }: { lang: string; pool: BriefPoo
             <input id="bf-email" className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@brand.com" autoComplete="email" required />
             <button className="btn btn--lg" data-cta="home_brief_send">Send brief<Arrow /></button>
           </div>
-          <p className="bf__fine">No brief document needed. Free, and we reply within one business day.</p>
+          <p className="bf__fine">Free. We reply within one business day.</p>
         </fieldset>
       </form>
 
@@ -123,13 +123,13 @@ export default function BriefForm({ lang, pool }: { lang: string; pool: BriefPoo
             </ul>
             <p className="bf__k">What happens next</p>
             <ol className="bf__next">
-              <li><i>1</i>Our team in that market reads your brief</li>
+              <li><i>1</i>A local team reads it</li>
               <li><i>2</i>You get a shortlist with rates</li>
               <li><i>3</i>You approve, then we launch</li>
             </ol>
             <div className="bf__match">
               <span className="bf__avs">{matches.slice(0, 4).map((c) => <span key={c.handle} className={`av tone-${(c.tone + 5) % 8}`}>{c.name[0]}</span>)}</span>
-              <p><b>{matches.length}</b> sample {categoryBySlug[cat].noun} creators match<small>Your real shortlist comes from our local teams.</small></p>
+              <p><b>{matches.length}</b> sample {categoryBySlug[cat].noun} creators match<small>Your real shortlist comes from our teams.</small></p>
             </div>
             <div className="bf__talk">
               <span className="bf__talkav" role="img" aria-label="TODO: real photo of an account manager"><Icon name="user" size={18} /></span>

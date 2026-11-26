@@ -35,14 +35,14 @@ export default async function Markets({ params }: P) {
           <div className="mh-hero__top">
             <div>
               <p className="eyebrow">Markets</p>
-              <h1 className="h1">Every market works differently.<span className="it">Here’s how each one does.</span></h1>
+              <h1 className="h1">Every market<span className="it">works differently.</span></h1>
             </div>
             <div className="mh-hero__side">
-              <p>The apps people watch, the places they shop and the seasons that matter change from country to country. Pick one on the map, or compare them all side by side.</p>
+              <p>What people watch and where they shop changes by country.</p>
               <dl className="mh-stats">
-                <div><dt>markets with a local manager</dt><dd className="num">{MARKETS.length}</dd></div>
-                <div><dt>languages briefed natively</dt><dd className="num">{languages}</dd></div>
-                <div><dt>shopping apps covered</dt><dd className="num">{apps}</dd></div>
+                <div><dt>markets, each with a manager</dt><dd className="num">{MARKETS.length}</dd></div>
+                <div><dt>languages</dt><dd className="num">{languages}</dd></div>
+                <div><dt>shopping apps</dt><dd className="num">{apps}</dd></div>
               </dl>
             </div>
           </div>
@@ -50,12 +50,12 @@ export default async function Markets({ params }: P) {
       </section>
 
       <section className="wrap sec mh-map" id="map">
-        <SectionHead eyebrow="Map" title="Pick a country.|See what works there.">What people watch, where they shop and who runs your campaign locally.</SectionHead>
+        <SectionHead eyebrow="Map" title="Pick a country.|See what works there.">Hover a pin for a quick look.</SectionHead>
         <MarketMap lang={lang} />
       </section>
 
       <section className="wrap sec" id="compare">
-        <SectionHead eyebrow="Compare markets" title="Side by side.|Pick where to start.">Filter by region or by the category you sell. Every row opens that market’s full page.</SectionHead>
+        <SectionHead eyebrow="Compare markets" title="Side by side.|Pick where to start.">Filter by region or category.</SectionHead>
         <MarketCompare lang={lang} />
       </section>
 
@@ -64,7 +64,7 @@ export default async function Markets({ params }: P) {
           <span className="mh-more__ico"><Icon name="globe" size={22} /></span>
           <div>
             <b>Not on the list?</b>
-            <p>We also run campaigns in {REGIONS.map((r) => (r.name === 'Latin America' ? 'the rest of Latin America' : `the ${r.name}`)).join(' and ')} on request, through our agency team.</p>
+            <p>We also run campaigns in {REGIONS.map((r) => (r.name === 'Latin America' ? 'the rest of Latin America' : `the ${r.name}`)).join(' and ')} on request.</p>
           </div>
           <div className="mh-more__cta">
             <Cta lang={lang} to="/about-agency#inquiry" cta="markets_other_region" size="sm">{CTA.agency}</Cta>

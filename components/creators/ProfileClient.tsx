@@ -60,7 +60,7 @@ export function RateCard({ lang, handle, name, currency, packages }: { lang: str
 
       <label className="cr-addon">
         <input type="checkbox" checked={edit} onChange={(e) => { setEdit(e.target.checked); track('cta_click', { cta: 'profile_editing_addon', checked: e.target.checked }) }} />
-        <span><b>Need this creator’s video edited?</b> Add editing from {formatAmount(STUDIO.addOnFrom, viewCur)}. Our Studio cuts ad versions from the raw footage.</span>
+        <span><b>Need it edited?</b> Add editing from {formatAmount(STUDIO.addOnFrom, viewCur)}.</span>
       </label>
 
       <button className="btn btn--lg btn--block cr-rates__order" onClick={start} disabled={!chosen.length} data-cta="profile_order_package">
@@ -69,7 +69,7 @@ export function RateCard({ lang, handle, name, currency, packages }: { lang: str
       <ul className="trust">
         <li><Icon name="lock" size={16} />Secure card checkout</li>
         <li><Icon name="refresh" size={16} />Revisions included ({isTBD(STUDIO.freeRevisions) ? 'number TBD' : STUDIO.freeRevisions})</li>
-        <li><Icon name="clock" size={16} />Draft delivery date agreed before you pay</li>
+        <li><Icon name="clock" size={16} />Delivery date agreed before you pay</li>
         <li><Icon name="shield" size={16} />{STUDIO.refundNote}</li>
       </ul>
 
@@ -99,7 +99,7 @@ export function RateCard({ lang, handle, name, currency, packages }: { lang: str
             {step === 'account' && (
               <div className="stack">
                 <h3 className="h3">Sign in to order</h3>
-                <p className="muted small">This is a mockup. Use the dummy brand account — nothing is sent anywhere.</p>
+                <p className="muted small">Mockup: use the dummy brand account. Nothing is sent.</p>
                 <button className="btn btn--block" data-cta="order_continue_dummy_brand" onClick={() => { setRole('brand'); track('login', { role: 'brand', via: 'order_flow' }); setStep('pay') }}>
                   Continue as {brand.name} (brand, dummy)<Arrow />
                 </button>
@@ -115,7 +115,7 @@ export function RateCard({ lang, handle, name, currency, packages }: { lang: str
                   <label className="field"><span>Expiry</span><input className="input" placeholder="MM / YY" defaultValue="12 / 28" /></label>
                   <label className="field"><span>CVC</span><input className="input" placeholder="123" defaultValue="123" /></label>
                 </div>
-                <p className="wnote" id="cr-mock"><Icon name="lock" size={15} />Mock checkout. No card is charged and nothing leaves this page.</p>
+                <p className="wnote" id="cr-mock"><Icon name="lock" size={15} />Mock checkout. No card is charged.</p>
                 <button className="btn btn--lg btn--block" data-cta="order_pay">Pay {localMoney(totalLocal, currency)}<Arrow /></button>
                 <ul className="trust">
                   <li><Icon name="shield" size={16} />{STUDIO.refundNote}</li>
@@ -127,7 +127,7 @@ export function RateCard({ lang, handle, name, currency, packages }: { lang: str
               <div className="stack">
                 <p className="form-ok"><Icon name="check" />Order placed. Receipt sent to {brand.email}.</p>
                 <h3 className="h3">Now send {first} your brief</h3>
-                <p className="muted small">A few lines are enough. You can add files and edit it later from My orders.</p>
+                <p className="muted small">A few lines is enough. Edit it later in My orders.</p>
                 <button className="btn btn--block" onClick={() => setStep('brief')} data-cta="order_write_brief">Write the brief<Arrow /></button>
               </div>
             )}
@@ -135,8 +135,8 @@ export function RateCard({ lang, handle, name, currency, packages }: { lang: str
             {step === 'brief' && (
               <form className="stack" onSubmit={(e) => { e.preventDefault(); track('brief_submitted', { type: 'creator_package', handle }); setStep('sent') }}>
                 <h3 className="h3">Brief for {first}</h3>
-                <label className="field"><span>What should the video get across?</span><textarea className="textarea" required placeholder="Product, the one thing to say, anything to avoid." /></label>
-                <button type="button" className="wdrop" data-cta="order_brief_upload"><Icon name="upload" />Add files (product shots, guidelines)</button>
+                <label className="field"><span>What should the video get across?</span><textarea className="textarea" required placeholder="Product, key message, what to avoid." /></label>
+                <button type="button" className="wdrop" data-cta="order_brief_upload"><Icon name="upload" />Add files</button>
                 <button className="btn btn--block" data-cta="order_send_brief">Send brief<Arrow /></button>
               </form>
             )}
@@ -147,7 +147,7 @@ export function RateCard({ lang, handle, name, currency, packages }: { lang: str
                 <Link className="btn btn--block" href={href(lang, '/preview/brand?tab=orders')} data-cta="order_go_to_orders">Go to My orders<Arrow /></Link>
                 <div className="cr-cross">
                   <b>Running this in more than one country?</b>
-                  <span>A manager can cast, contract and report across markets for you.</span>
+                  <span>A manager can run every market for you.</span>
                   <Link className="tlink" href={href(lang, '/about-agency')} data-cta="order_cross_sell_agency">Explore your campaign options<Arrow size={15} /></Link>
                 </div>
               </div>
@@ -222,7 +222,7 @@ export function AudiencePanel({ lang, handle, audience }: { lang: string; handle
             <Icon name="lock" size={22} />
             <h3>Unlock full audience data</h3>
             <p>{role === 'guest'
-              ? `You’ve opened your ${ANALYTICS_LIMITS.loggedOut} free breakdowns for today. Verified brands get ${ANALYTICS_LIMITS.verifiedBrand} a day, and paid plans more.`
+              ? `${ANALYTICS_LIMITS.loggedOut} free breakdowns used today. Verified brands get ${ANALYTICS_LIMITS.verifiedBrand} a day.`
               : `You’ve used today’s ${limit} breakdowns. Paid plans raise the limit.`}</p>
             <div className="row" style={{ justifyContent: 'center' }}>
               {role === 'guest'

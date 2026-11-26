@@ -101,7 +101,7 @@
 .spot__media--youtube .pf__thumb .pf__cap { font-size: clamp(1.6rem, 2.6vw, 2.6rem); max-width: 70%; }
 .spot__media--youtube .pf__dur { font-size: 13px; right: 14px; bottom: 16px; }
 .spot__media--youtube .pf__bar { height: 5px; }
-.spot__media--tiktok .pf, .spot__media--instagram .pf { width: auto; height: calc(100% - 36px); aspect-ratio: 9 / 15; border-radius: 18px; box-shadow: 0 0 0 1.5px var(--navy), 0 6px 0 var(--navy); }
+.spot__media--tiktok .pf, .spot__media--instagram .pf { width: auto; height: calc(100% - 36px); aspect-ratio: 9 / 15; border-radius: 18px; box-shadow: 0 0 0 1.5px var(--navy); }
 .spot__media--instagram .pf { aspect-ratio: 4 / 6; }
 .spot__media--tiktok { background: var(--grey); }
 .spot__media--instagram { background: var(--grey); }
@@ -121,7 +121,7 @@
 .bf__chips .chip .flag { width: 18px; }
 .bf__chips .chip[aria-pressed='true'] .flag { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6); }
 .bf__range { -webkit-appearance: none; appearance: none; width: 100%; height: 10px; border-radius: 5px; background: linear-gradient(to right, var(--accent) 0 var(--p), var(--grey) var(--p) 100%); box-shadow: inset 0 0 0 1px var(--line); }
-.bf__range::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--navy), 0 3px 0 var(--navy); cursor: pointer; }
+.bf__range::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--navy); cursor: pointer; }
 .bf__range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 2px solid var(--navy); cursor: pointer; }
 .bf__scale { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-3); }
 .bf__reply { display: flex; gap: 10px; }

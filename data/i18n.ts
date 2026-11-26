@@ -17,7 +17,7 @@ const en = {
   currency: 'Currency',
   footerTag: 'Reach globally, delivered locally.',
   newsletterTitle: 'The market report, once a month',
-  newsletterText: 'What’s selling, which platforms are moving and what creators charge, by market.',
+  newsletterText: 'What sells, what moves and what creators charge.',
   newsletterCta: 'Subscribe',
   emailLabel: 'Work email',
   skip: 'Skip to content',

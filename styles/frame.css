@@ -1,0 +1,21 @@
+/* White frame around every page, as in the reviewed Pattern A v2 page: navy areas never touch
+   the screen edge and get rounded corners. Drawn as a fixed overlay, so it costs no layout. */
+:root { --frame: 12px; --frame-r: 26px; }
+html::after {
+  content: ''; position: fixed; inset: var(--frame); z-index: 85; pointer-events: none;
+  border-radius: var(--frame-r); box-shadow: 0 0 0 calc(var(--frame) + 40px) #fff;
+}
+/* keep the page's own edge content clear of the frame */
+.dock { left: calc(var(--frame) + 12px); bottom: calc(var(--frame) + 12px); }
+@media (max-width: 760px) { :root { --frame: 6px; --frame-r: 16px; } }
+@media print { html::after { display: none; } }
+/* the frame covers the top of the sticky header, so the header starts below it and its row stays centred */
+.hdr { padding-top: var(--frame); }
+/* --hdr now includes the frame so sticky elements and anchor jumps clear the taller header; the row keeps its own height */
+:root { --hdr-row: 68px; --hdr: calc(var(--hdr-row) + var(--frame)); }
+@media (max-width: 760px) { :root { --hdr-row: 58px; } }
+.hdr__row { height: var(--hdr-row); }
+/* the header scrolls away with the page; sticky things below it now only clear the frame */
+.hdr { position: relative; }
+:root { --hdr: var(--frame); }
+html { scroll-padding-top: calc(var(--frame) + 16px); }

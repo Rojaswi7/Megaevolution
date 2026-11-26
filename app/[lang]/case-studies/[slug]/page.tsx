@@ -34,7 +34,7 @@ export default async function CasePage({ params }: P) {
   const path = `/case-studies/${slug}`
   const markets = c.markets.map((s) => marketBySlug[s]).filter(Boolean)
   const others = CASES.filter((x) => x.slug !== slug).slice(0, 3)
-  const [head, tail] = c.title.includes(': ') ? c.title.split(': ') : [c.title, '']
+  const [head, tail] = (c.headline ?? c.title).includes(': ') ? (c.headline ?? c.title).split(': ') : [c.headline ?? c.title, '']
 
   return (
     <>
@@ -70,7 +70,7 @@ export default async function CasePage({ params }: P) {
             ) : (
               <li className="cs-story--quote on-dark">
                 <span className="cs-story__n">03</span><h2 className="cs-story__k">Want the same?</h2>
-                <p>Tell us the product and the markets. A campaign manager replies within one business day.</p>
+                <p>Tell us the product and markets. We reply in one business day.</p>
                 <Cta lang={lang} to="/about-agency#inquiry" cta="case_story_explore_options" size="sm">{CTA.agency}</Cta>
               </li>
             )}

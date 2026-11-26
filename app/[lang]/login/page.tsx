@@ -25,8 +25,8 @@ export default async function LoginPage({ params }: P) {
       </section>
       <section className="slab ct-auth__side" aria-labelledby="demo-h">
         <p className="eyebrow">Mockup · dummy accounts</p>
-        <h2 id="demo-h">One click signs you in as any role.</h2>
-        <p className="muted small">Nothing is checked against a server. The account stays in this browser until you log out.</p>
+        <h2 id="demo-h">Sign in as any role.</h2>
+        <p className="muted small">No server. Stays in this browser until you log out.</p>
         <DemoAccounts lang={lang} />
       </section>
     </div>

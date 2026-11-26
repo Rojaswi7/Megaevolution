@@ -112,7 +112,7 @@
 .st-plan--rec .st-plan__amt > span, .st-plan--rec .small, .st-plan--rec dt { color: var(--ink-3); }
 .st-plan--rec dl { border-color: var(--line); }
 .st-plan .btn { box-shadow: none !important; }
-.st-plan--rec .btn { box-shadow: inset 0 0 0 1.5px var(--navy), 0 3px 0 var(--navy) !important; }
+.st-plan--rec .btn { box-shadow: inset 0 0 0 1.5px var(--navy) !important; }
 @media (max-width: 980px) { .st-subs { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .st-subs__plans { grid-template-columns: 1fr; } }
 
