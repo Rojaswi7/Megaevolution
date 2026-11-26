@@ -1466,17 +1466,17 @@ const MAP={"world":{"W":1430,"H":600,"g":10,"p":[0,0,1,0,2,0,3,0,37,0,38,0,39,0,
 window.PLAT={
  KR:{s:['YouTube','=','Instagram','>>>','TikTok','≥','X'],b:['Coupang','Naver']},
  JP:{s:['YouTube','=','Instagram','≥','X','>>>','TikTok'],b:['Qoo10','Amazon','Rakuten']},
- VN:{s:['TikTok','≥','Facebook','>','YouTube','>','Instagram'],b:['Shopee','TikTok Shop','Lazada']},
- TH:{s:['TikTok','=','Facebook','>','Instagram','=','YouTube'],b:['Shopee','Lazada','TikTok Shop']},
+ VN:{s:['TikTok','≥','YouTube','>','Instagram'],b:['Shopee','TikTok Shop','Lazada']},
+ TH:{s:['TikTok','=','Instagram','=','YouTube'],b:['Shopee','Lazada','TikTok Shop']},
  ID:{s:['TikTok','>','Instagram','>','YouTube'],b:['Shopee','Tokopedia','Lazada']},
- PH:{s:['Facebook','=','TikTok','>','YouTube','>','Instagram'],b:['Shopee','Lazada','TikTok Shop']},
+ PH:{s:['TikTok','>','YouTube','>','Instagram'],b:['Shopee','Lazada','TikTok Shop']},
  CN:{s:['Douyin','>','RED','>','Bilibili','>','Weibo'],b:['Tmall','JD','Douyin Shop']},
  US:{s:['TikTok','=','Instagram','>','YouTube'],b:['Amazon','TikTok Shop','Walmart']},
- MX:{s:['TikTok','=','Facebook','>','Instagram','>','YouTube'],b:['Mercado Libre','Amazon']},
+ MX:{s:['TikTok','=','Instagram','>','YouTube'],b:['Mercado Libre','Amazon']},
  BR:{s:['Instagram','>','TikTok','>','YouTube'],b:['Mercado Livre','Shopee','Amazon']},
  EU:{s:['Instagram','>','TikTok','>','YouTube'],b:['Amazon','Zalando']}
 };
-window.PCOL={YouTube:'#FF0000',Instagram:'#E1306C',TikTok:'#0E0D39',X:'#0E0D39',Facebook:'#1877F2',Douyin:'#0E0D39',RED:'#FF2442',Bilibili:'#00A1D6',Weibo:'#E6162D'};
+window.PCOL={YouTube:'#FF0000',Instagram:'#E1306C',TikTok:'#0E0D39',X:'#0E0D39',Douyin:'#0E0D39',RED:'#FF2442',Bilibili:'#00A1D6',Weibo:'#E6162D'};
 window.SCOL={Coupang:'#E52528',Naver:'#03C75A',Qoo10:'#E21A22',Amazon:'#FF9900',Rakuten:'#BF0000',Shopee:'#EE4D2D','TikTok Shop':'#0E0D39',Lazada:'#0F146D',Tokopedia:'#42B549',Tmall:'#FF0036',JD:'#E1251B','Douyin Shop':'#0E0D39',Walmart:'#0071CE','Mercado Libre':'#2D3277','Mercado Livre':'#2D3277',Zalando:'#FF6900'};
 window.__mk=(t,c)=>`<i class="lg" data-logo="${t.toLowerCase().replace(/[^a-z0-9]+/g,'-')}" style="background:${c||'#0E0D39'}" aria-hidden="true">${t==='RED'?'R':t[0]}</i>`;
 window.rankHTML=k=>{const p=window.PLAT[k];if(!p)return '';return '<span class="rk">'+p.s.filter(t=>!/^[=≥>]+$/.test(t)).map((t,i)=>`<b><small class="rn">${i+1}</small>${window.__mk(t,window.PCOL[t])}${t}</b>`).join('')+'</span>'};
@@ -1909,7 +1909,19 @@ if(y<120||d<-6)n.classList.remove('nav-hide');else if(d>6&&!n.contains(document.
 last=y;t=false})},{passive:true});
 n.addEventListener('focusin',()=>n.classList.remove('nav-hide'));})();</script>
 
-<style>html,body{overflow:hidden!important}</style>
+<style>
+html,body{overflow:hidden!important}
+/* under the site header: no room needed for the page's own nav, a small gap above the first card */
+main{padding-top:var(--frame)}
+#top.hero.canvas{padding-top:var(--pad)!important}
+.canvas:not(.shorts){padding-top:clamp(28px,3.6vw,48px)!important;padding-bottom:clamp(28px,3.6vw,48px)!important}
+.hero-top{margin-bottom:32px!important;align-items:center!important}
+/* calmer type so sections are shorter */
+.hero .h-xl{font-size:clamp(38px,4.4vw,66px)!important}
+.hero-usp{font-size:clamp(22px,2vw,30px)!important}
+.hero-usp span{font-size:clamp(24px,2.2vw,32px)!important}
+.h-lg{font-size:clamp(30px,3.4vw,50px)!important}
+</style>
 <script>
 (function(){
   // Embedded under the site header: report height to the parent page and let it do the scrolling.
