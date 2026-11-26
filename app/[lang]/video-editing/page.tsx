@@ -10,7 +10,8 @@ import { pageMeta, serviceLd, offerLd, abs } from '@/lib/seo'
 import { Cta, TLink, Breadcrumbs, JsonLd, RoadmapTag, StickyCta } from '@/components/ui'
 import { Icon } from '@/components/Icon'
 import { Money } from '@/components/Money'
-import SwipeCompare, { type SwipeSample } from '@/components/studio/SwipeCompare'
+import SwipeCompare from '@/components/studio/SwipeCompare'
+import { STUDIO_CLIPS } from '@/components/studio/clips'
 import FaqCards from '@/components/home/FaqCards'
 import { pct } from '@/components/studio/shared'
 
@@ -37,9 +38,6 @@ const STEPS = [
 const INCLUDED = ['Hook in the first seconds', 'Cuts and pacing', 'Captions in your language', 'Music and sound clean-up', 'Sized for every platform']
 
 // Placeholder samples: stock stills stand in for raw and edited clips until real ones are supplied.
-const HERO: SwipeSample = { img: '/sample/c13.jpg', hook: 'Wait for the last one', caption: 'three picks I would buy again', platform: 'TikTok', time: '01:12' }
-const HERO_2: SwipeSample = { img: '/sample/c6.jpg', hook: 'Made in 10 minutes', caption: 'save it for tonight', platform: 'Instagram', time: '00:39' }
-const HERO_3: SwipeSample = { img: '/sample/c8.jpg', hook: 'Do not skip step two', caption: 'full routine in one minute', platform: 'YouTube', time: '00:58' }
 
 export default async function Studio({ params }: P) {
   const { lang } = await params
@@ -68,7 +66,7 @@ export default async function Studio({ params }: P) {
             </ul>
           </div>
           <div className="ve2-hero__demo">
-            <div className="ve2-hero__pair"><SwipeCompare s={HERO} auto size="lg" /><SwipeCompare s={HERO_2} auto delay={1100} /><SwipeCompare s={HERO_3} auto delay={2200} /></div>
+            <div className="ve2-hero__pair">{STUDIO_CLIPS.map((c, i) => <SwipeCompare key={c.img} s={c} auto delay={i * 1100} size={i === 0 ? 'lg' : 'md'} />)}</div>
             <p className="ve2-hint">Drag to compare raw and edited</p>
           </div>
         </section>

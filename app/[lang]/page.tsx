@@ -8,7 +8,9 @@ import { CATEGORIES, categoryBySlug } from '@/data/categories'
 import { MARKETS } from '@/data/markets'
 import ReelWall from '@/components/home/ReelWall'
 import ToolsShowcase from '@/components/home/ToolsShowcase'
-import BeforeAfter from '@/components/home/BeforeAfter'
+import SwipeCompare from '@/components/studio/SwipeCompare'
+import { STUDIO_CLIPS } from '@/components/studio/clips'
+import '@/styles/ve2.css'
 import BriefForm from '@/components/home/BriefForm'
 import FaqCards from '@/components/home/FaqCards'
 import CreatorStrip from '@/components/home/CreatorStrip'
@@ -172,7 +174,7 @@ export default async function Home({ params }: P) {
               { icon: 'clock', text: STUDIO.products[0].delivery },
             ]} />
           </div>
-          <BeforeAfter />
+          <div className="ve2-hero__pair studio2__clips">{STUDIO_CLIPS.map((c, i) => <SwipeCompare key={c.img} s={c} auto delay={i * 1100} size={i === 0 ? 'lg' : 'md'} />)}</div>
         </div>
       </section>
 
