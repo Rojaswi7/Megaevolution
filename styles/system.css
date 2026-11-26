@@ -197,3 +197,6 @@ html:not(#z) :is(.card, .wcard, .ct-card, .ed-job, .tl-plan, .ve2-card, .bh-kpi,
 html:not(#z) :is(.num, .tl-plan__amt b, .ve2-card__amt b, .cs2c__big b, .cs-tile__big b, .case__big b, .pr-glance b) {
   font-family: var(--sans); font-style: normal; font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums;
 }
+/* home header: same gap under the site header as every page header */
+html:not(#z) .hero3 { padding: 20px 0 var(--hdr-gap); margin-top: 0; }
+html:not(#z) .hero3__grid { align-items: start; }
