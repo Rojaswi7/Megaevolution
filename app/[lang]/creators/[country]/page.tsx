@@ -46,7 +46,7 @@ export default async function CountryHub({ params }: P) {
         </header>
 
         <h2 className="sr">Top creators in {m.name}</h2>
-        <CreatorExplorer lang={lang} creators={slim(list) as any} pageSize={20} mode="full" lock={['country']} initial={{ country: m.slug }} />
+        <CreatorExplorer lang={lang} creators={slim(list) as any} pageSize={24} mode="full" lock={['country']} initial={{ country: m.slug }} />
 
         <section className="sec--tight" aria-labelledby="h-cats">
           <h2 className="h3 cr-h" id="h-cats">{m.adjective} creators by category</h2>

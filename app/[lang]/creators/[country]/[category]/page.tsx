@@ -60,7 +60,7 @@ export default async function CategoryHub({ params }: P) {
             <div className="cgrid">{list.map((c) => <CreatorCard key={c.handle} c={c} lang={lang} />)}</div>
           </>
         ) : (
-          <CreatorExplorer lang={lang} creators={slim(list) as any} pageSize={20} mode="full" lock={['country', 'category']} initial={{ country: m.slug, category: cat.slug }} />
+          <CreatorExplorer lang={lang} creators={slim(list) as any} pageSize={24} mode="full" lock={['country', 'category']} initial={{ country: m.slug, category: cat.slug }} />
         )}
 
         <section className="sec--tight" aria-labelledby="h-market">

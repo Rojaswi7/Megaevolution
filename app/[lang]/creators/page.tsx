@@ -8,6 +8,7 @@ import { pageMeta, itemListLd } from '@/lib/seo'
 import { Breadcrumbs, JsonLd, RoadmapTag, StickyCta, Cta, SectionHead } from '@/components/ui'
 import FaqCards from '@/components/home/FaqCards'
 import CreatorExplorer from '@/components/CreatorExplorer'
+import { samplePhoto } from '@/components/CreatorCard'
 import { slim, CountryLinks } from '@/components/creators/HubParts'
 import { HOME_FAQ } from '@/data/faq'
 
@@ -30,12 +31,16 @@ export default async function Creators({ params }: P) {
       <JsonLd data={itemListLd(sorted.slice(0, 20).map((c) => ({ name: `@${c.handle}`, url: `/@${c.handle}` })))} />
       <div className="wrap">
         <Breadcrumbs lang={lang} items={[{ name: 'Creators', path: '/creators' }]} />
-        <header className="cr-top">
+        <header className="cs2-top">
           <div>
             <p className="eyebrow">Creator search <RoadmapTag status="dev" /></p>
-            <h1 className="h2">Find creators<span className="it">with rates up front.</span></h1>
+            <h1 className="h2">Find creators <span className="it it--inline">with rates up front.</span></h1>
+            <p className="cs2-top__note">{CREATORS.length} sample creators in {MARKETS.length} markets. Filter, save or order.</p>
           </div>
-          <p className="cr-top__note">{CREATORS.length} sample creators in {MARKETS.length} markets. Filter, save or order.</p>
+          <ul className="cs2-faces" aria-hidden="true">
+            {sorted.slice(0, 5).map((c) => <li key={c.handle}><img src={samplePhoto(c.handle)} alt="" loading="lazy" decoding="async" /></li>)}
+            <li className="cs2-faces__n">+{CREATORS.length - 5}</li>
+          </ul>
         </header>
 
         <CreatorExplorer lang={lang} creators={slim(sorted) as any} pageSize={24} mode="full" />
@@ -59,13 +64,9 @@ export default async function Creators({ params }: P) {
         </section>
 
         <section className="sec--tight">
-          <div className="slab cr-help">
-            <div>
-              <p className="eyebrow">Agency</p>
-              <h2 className="h2">Short on time?<span className="it">We’ll shortlist.</span></h2>
-              <p className="lede">A local manager casts and briefs them. {PROOF.creators} creators so far.</p>
-            </div>
-            <Cta lang={lang} to="/about-agency#inquiry" cta="search_to_agency" size="lg">Explore your campaign options</Cta>
+          <div className="cs2-help">
+            <p><b>Short on time?</b> A local manager casts and briefs creators for you. {PROOF.creators} creators so far.</p>
+            <Cta lang={lang} to="/about-agency#inquiry" cta="search_to_agency">Explore your campaign options</Cta>
           </div>
         </section>
 

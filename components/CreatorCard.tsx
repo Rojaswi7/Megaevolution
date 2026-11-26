@@ -52,33 +52,32 @@ export function PlatformList({ c, size = 14 }: { c: Creator; size?: number }) {
 
 type CardProps = { c: Creator; lang: string; selected?: boolean; onSelect?: () => void }
 
+/** Sample photo for a creator, picked from the handle so it stays the same on every page. */
+export function samplePhoto(handle: string) {
+  let h = 0
+  for (const ch of handle) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  return `/sample/p${(h % 12) + 1}.jpg`
+}
+
 export function CreatorCard({ c, lang, selected = false, onSelect }: CardProps) {
   const m = marketById[c.market]
+  const main = c.platforms[0]
   return (
-    <article className={`rt ${selected ? 'is-on' : ''} ${onSelect ? 'rt--pick' : ''}`} data-handle={c.handle}>
+    <article className={`pc2 ${selected ? 'is-on' : ''} ${onSelect ? 'rt--pick' : ''}`} data-handle={c.handle}>
       {onSelect ? <button className="rt__pick" onClick={onSelect} aria-pressed={selected} aria-label={`Show @${c.handle} in the spotlight`} data-cta="creator_card_spotlight" /> : null}
-      <div className="rt__media"><PostFrame c={c} /></div>
-      <div className="rt__body">
-        <div className="rt__who">
-          <Avatar c={{ name: c.name, tone: (c.tone + 5) % 8 }} size={36} />
-          <div className="rt__id">
-            <p className="rt__handle">
-              <Link href={href(lang, `/@${c.handle}`)} className="rt__link" data-cta="creator_card_view_profile" prefetch={false}>@{c.handle}</Link>
-              {c.verified && <Verified />}
-            </p>
-            <p className="rt__place"><Flag market={c.market} title={m.name} />{c.city} · {categoryBySlug[c.category].label}</p>
-          </div>
-        </div>
-        <dl className="rt__stats">
-          <div><dt>Followers</dt><dd>{compact(c.followers)}</dd></div>
-          <div><dt>Avg views</dt><dd>{compact(c.avgViews)}</dd></div>
-          <div><dt>Eng.</dt><dd>{c.er}%</dd></div>
-        </dl>
-        <div className="rt__on"><span>On</span><PlatformList c={c} size={13} /></div>
-        <div className="rt__foot">
-          <p className="rt__from">from <b>{localMoney(c.rateLocal, c.currency)}</b>{c.currency !== 'USD' ? <small>≈ <Money usd={c.rateUsd} /></small> : null}</p>
-          <SaveButton handle={c.handle} />
-        </div>
+      <div className="pc2__ph">
+        <img src={samplePhoto(c.handle)} alt="" loading="lazy" decoding="async" />
+        <span className="pc2__plat">{LOGOS.includes(main.platform) ? <PlatformIcon name={main.platform} size={12} /> : <em>{main.platform}</em>}{compact(c.followers)}</span>
+        <span className="pc2__save"><SaveButton handle={c.handle} /></span>
+      </div>
+      <div className="pc2__body">
+        <p className="pc2__handle">
+          <Link href={href(lang, `/@${c.handle}`)} className="pc2__link" data-cta="creator_card_view_profile" prefetch={false}>@{c.handle}</Link>
+          {c.verified && <Verified />}
+        </p>
+        <p className="pc2__place"><Flag market={c.market} title={m.name} />{c.city} · {categoryBySlug[c.category].label}</p>
+        <p className="pc2__stats"><span>{compact(c.avgViews)} avg views</span><span>{c.er}% eng.</span></p>
+        <p className="pc2__from">from <b>{localMoney(c.rateLocal, c.currency)}</b>{c.currency !== 'USD' ? <small>≈ <Money usd={c.rateUsd} /></small> : null}</p>
       </div>
     </article>
   )
