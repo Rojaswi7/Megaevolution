@@ -40,14 +40,6 @@ const INCLUDED = ['Hook in the first seconds', 'Cuts and pacing', 'Captions in y
 const HERO: SwipeSample = { img: '/sample/c13.jpg', hook: 'Wait for the last one', caption: 'three picks I would buy again', platform: 'TikTok', time: '01:12' }
 const HERO_2: SwipeSample = { img: '/sample/c6.jpg', hook: 'Made in 10 minutes', caption: 'save it for tonight', platform: 'Instagram', time: '00:39' }
 const HERO_3: SwipeSample = { img: '/sample/c8.jpg', hook: 'Do not skip step two', caption: 'full routine in one minute', platform: 'YouTube', time: '00:58' }
-const SAMPLES: (SwipeSample & { place: string; style: string })[] = [
-  { img: '/sample/c5.jpg', hook: 'Nobody tells you this', caption: 'swipe for the full routine', platform: 'Instagram', place: 'Seoul', style: 'Fast cuts, bold captions', time: '00:48' },
-  { img: '/sample/c7.jpg', hook: 'POV: day one', caption: 'first try honest review', platform: 'TikTok', place: 'Tokyo', style: 'Calm pacing, soft grade', time: '02:05' },
-  { img: '/sample/c9.jpg', hook: 'Under 5 minutes', caption: 'save this for later', platform: 'YouTube', place: 'Ho Chi Minh City', style: 'Tutorial, step titles', time: '03:30' },
-  { img: '/sample/c11.jpg', hook: 'Is it worth it?', caption: 'watch before you buy', platform: 'TikTok', place: 'Bangkok', style: 'Punchy, meme beats', time: '00:57' },
-  { img: '/sample/c12.jpg', hook: 'Real results, 2 weeks', caption: 'before and after inside', platform: 'Instagram', place: 'Jakarta', style: 'Clean, product close-ups', time: '01:34' },
-  { img: '/sample/c14.jpg', hook: 'Try this tonight', caption: 'link is in my bio', platform: 'YouTube', place: 'Manila', style: 'Warm grade, music-led', time: '01:20' },
-]
 
 export default async function Studio({ params }: P) {
   const { lang } = await params
@@ -67,7 +59,7 @@ export default async function Studio({ params }: P) {
             <p className="ve2-hero__lede">Human editors for TikTok, Reels and YouTube. Order, brief, review.</p>
             <div className="ve2-hero__cta">
               <Cta lang={lang} to={`${PATH}/checkout`} cta="studio_hero_order_video">{CTA.video}</Cta>
-              <a className="tlink" href="#samples" data-cta="studio_hero_see_samples">See samples</a>
+              <a className="tlink" href="#pricing" data-cta="studio_hero_see_pricing">See pricing</a>
             </div>
             <ul className="ve2-facts">
               {STUDIO.products.map((p) => <li key={p.id}><span>{p.name}</span><b><Money usd={p.price} from /></b></li>)}
@@ -81,21 +73,6 @@ export default async function Studio({ params }: P) {
           </div>
         </section>
       </div>
-
-      <section className="wrap ve2-sec" id="samples" aria-labelledby="h-samples">
-        <div className="ve2-head">
-          <h2 className="ve2-h" id="h-samples">Edits <span className="it">by market.</span></h2>
-          <small>Hover or tap to see the edit. Sample stills for now.</small>
-        </div>
-        <div className="ve2-samples">
-          {SAMPLES.map((s) => (
-            <figure key={s.place}>
-              <SwipeCompare s={{ ...s, label: s.place }} simple />
-              <figcaption><b>{s.place}</b><small>{s.style}</small></figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
 
       <section className="wrap ve2-sec" id="pricing" aria-labelledby="h-price">
         <div className="ve2-head">

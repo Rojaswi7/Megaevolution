@@ -89,11 +89,11 @@
 .ve2-card h3 { font-size: 16px; font-weight: 600; }
 .ve2-card__amt { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
 .ve2-card__amt b, .ve2-card__amt b * { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; }
-.ve2-card__amt span { font-size: 12.5px; color: var(--ink-3); }
+.ve2-card__amt > span { font-size: 12.5px; color: var(--ink-3); }
 .ve2-card__note { font-size: 12.5px; color: var(--ink-3); min-height: 2.6em; }
 .ve2-card .btn { height: 40px; margin-top: 6px; font-size: 13.5px; }
 .ve2-card--dark { background: var(--navy); color: #fff; box-shadow: none; }
-.ve2-card--dark .ve2-card__k, .ve2-card--dark .ve2-card__amt span, .ve2-card--dark .ve2-card__note { color: var(--on-dark-2); }
+.ve2-card--dark .ve2-card__k, .ve2-card--dark .ve2-card__amt > span, .ve2-card--dark .ve2-card__note { color: var(--on-dark-2); }
 .ve2-card--dark .ve2-card__amt b { color: var(--accent); }
 .ve2-incl { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 13px; color: var(--ink-2); }
 .ve2-incl li { display: inline-flex; align-items: center; gap: 6px; }
@@ -145,3 +145,4 @@
 .sw__state i + i { background: var(--accent); color: var(--accent-ink); }
 .sw--simple:hover .sw__state i, .sw--simple.is-on .sw__state i, .sw--simple:focus-visible .sw__state i { transform: translateY(-100%); }
 .sw--simple .sw__plat { bottom: 10px; right: 10px; }
+#how .th2-agency { margin-bottom: 28px; }
