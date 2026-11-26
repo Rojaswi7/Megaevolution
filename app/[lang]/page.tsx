@@ -11,6 +11,7 @@ import ToolsShowcase from '@/components/home/ToolsShowcase'
 import BeforeAfter from '@/components/home/BeforeAfter'
 import BriefForm from '@/components/home/BriefForm'
 import FaqCards from '@/components/home/FaqCards'
+import CreatorStrip from '@/components/home/CreatorStrip'
 import Testimonials from '@/components/home/Testimonials'
 import { TOOLS } from '@/data/tools'
 import { HOME_CASES } from '@/data/cases'
@@ -91,8 +92,7 @@ export default async function Home({ params }: P) {
 
       {/* 2 — creator search results, directly below the hero */}
       <section className="wrap sec--tight home-results" aria-labelledby="h-results">
-        <CreatorExplorer lang={lang} creators={slice as any} total={CREATORS.length} pageSize={12} mode="home" initial={{ sort: 'featured' }}
-          heading={<><p className="eyebrow">Creator search <RoadmapTag status="dev" /></p><h2 className="h2" id="h-results">Creators on <span className="it it--inline">MegaEvolution</span></h2></>} />
+        <CreatorStrip lang={lang} creators={FEATURED.length >= 6 ? FEATURED : [...FEATURED, ...slice].slice(0, 6)} total={CREATORS.length} />
       </section>
 
       {/* 3 — logo strip */}

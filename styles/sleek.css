@@ -127,3 +127,68 @@
 .home-results .show__grid .rt { border-radius: 16px; }
 .home-results .show__grid .rt__body { gap: 6px; padding: 10px 14px; }
 .home-results .show__grid .rt__stats b, .home-results .show__grid .rt__stats dd { font-size: 1.15rem; }
+
+/* ===== round 2 ===== */
+/* 1. hero wall: three flat rows sliding sideways instead of tilted columns drifting up */
+.rw { display: flex; flex-direction: column; gap: 10px; height: clamp(360px, 29vw, 480px); transform: none; }
+.rw__col { flex: 1; min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.rw__track { display: flex; gap: 10px; height: 100%; width: max-content; animation: rw-left 70s linear infinite; }
+.rw__col--1 .rw__track { animation-name: rw-right; animation-duration: 80s; }
+.rw__col--2 .rw__track { animation-duration: 90s; }
+.rw__tile { height: 100%; width: auto; aspect-ratio: 4 / 5; padding: 8px; border-radius: 14px; gap: 4px; }
+.rw__tile .rw__rate, .rw__tile .rw__who small { display: none; }
+.rw__plat { height: 22px; font-size: 10.5px; padding: 0 7px; }
+.rw__who .av { --s: 22px; font-size: 10px; }
+.rw__who b { font-size: 11px; }
+@keyframes rw-left { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 5px)); } }
+@keyframes rw-right { from { transform: translateX(calc(-50% - 5px)); } to { transform: translateX(0); } }
+@media (max-width: 1020px) { .rw { height: 260px; margin: 0 0 18px; } }
+
+/* 2. search bar: one slim line, labels kept for screen readers only */
+.hs { margin-top: 16px; min-height: 54px; border-radius: 999px; padding: 5px 5px 5px 8px; }
+.hs__f { padding: 0 14px; }
+.hs__f > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hs__f input, .hs__f select { height: 42px; font-size: 14.5px; }
+.hs__f--plat div button { width: 30px; height: 30px; }
+.hs__go { --h: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px; }
+
+/* 3. creators strip */
+.cs6 { display: grid; gap: 16px; }
+.cs6__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
+.cs6__row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.cs6__card { display: grid; gap: 8px; }
+.cs6__ph { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--grey); }
+.cs6__ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+.cs6__card:hover .cs6__ph img { transform: scale(1.04); }
+.cs6__plat { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px; background: #fff; color: var(--navy); font-size: 11px; font-weight: 600; }
+.cs6__meta { display: grid; gap: 1px; padding-inline: 2px; }
+.cs6__meta b { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs6__meta small { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-3); overflow: hidden; white-space: nowrap; }
+.cs6__meta small .flag { width: 15px; }
+.cs6__meta em { font-style: normal; font-size: 12.5px; font-weight: 600; }
+@media (max-width: 1000px) { .cs6__row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cs6__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 4. section headings on one line (the hero keeps its two lines) */
+main .sec .h2 .it, main .shead__title .it, .tq .h2 .it { display: inline; }
+main .sec .h2 .it::before, main .shead__title .it::before { content: ' '; }
+
+/* 5. video editing box: smaller preview, no timeline, no trust row */
+.studio2 .ba__frame { width: min(100%, 440px); aspect-ratio: 16 / 10; }
+.studio2 .ba__tl { display: none; }
+.studio2 .trust { display: none; }
+.studio2__prices li { min-width: 0; }
+
+/* 6. proof cards: number, name, stats, link only */
+#proof .case__body, #proof .case blockquote, #proof .case__quote { display: none; }
+#proof .case { gap: 8px; }
+#proof .case__big .num { font-size: clamp(2rem, 2.8vw, 2.6rem); }
+
+/* 7. what clients say: a contained box like every other section */
+.tq-sec { max-width: var(--max); margin-inline: auto; padding: clamp(22px, 2.4vw, 36px) var(--gutter); }
+.tq { border-radius: 26px; overflow: hidden; margin: 0; }
+.tq-sec { padding-top: 0; }
+.rw { min-width: 0; width: 100%; max-width: 100%; }
+.rw__col { width: 100%; }
+.hero3__grid > * { min-width: 0; }
+@media (max-width: 760px) { .hs { border-radius: 18px; padding: 6px; } .hs__go { border-radius: 12px; } }
