@@ -61,10 +61,10 @@
 /* status pill */
 .pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: var(--surface-2); color: var(--ink-2); }
 .pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.pill--ok { background: #dcf3e5; color: #0c5c36; }
-.pill--do { background: #e3e0fb; color: #33298a; }
-.pill--warn { background: #ffe9bd; color: #6b4300; }
-.pill--bad { background: #fbdcd9; color: #8c1d18; }
+.pill--ok { background: var(--ok-bg); color: var(--ok-ink); }
+.pill--do { background: var(--info-bg); color: var(--info-ink); }
+.pill--warn { background: var(--warn-bg); color: var(--warn-ink); }
+.pill--bad { background: var(--bad-bg); color: var(--bad-ink); }
 
 /* kanban board */
 .kan { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 4px; }
@@ -84,7 +84,7 @@ button.kan__card:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .wsteps li { flex: 1; display: grid; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
 .wsteps li::before { content: ''; height: 5px; border-radius: 3px; background: var(--surface-2); }
 .wsteps li.is-done::before { background: var(--ink); }
-.wsteps li.is-now::before { background: var(--accent); box-shadow: inset 0 0 0 1px var(--ink); }
+.wsteps li.is-now::before { background: var(--accent); box-shadow: inset 0 0 0 1px var(--ink); color: var(--accent-ink); }
 .wsteps li.is-done, .wsteps li.is-now { color: var(--ink); }
 .wnote { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 13.5px; color: var(--ink-2); }
 .wnote .ico { flex: none; margin-top: 2px; }
@@ -94,12 +94,12 @@ button.kan__card:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .wseg button { height: 32px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
 .wseg button[aria-pressed='true'] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
 .wtoggle { position: relative; width: 44px; height: 26px; border-radius: 999px; background: var(--line-strong); flex: none; transition: background 0.15s; }
-.wtoggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.wtoggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); transition: transform 0.15s; }
 .wtoggle[aria-checked='true'] { background: var(--ink); }
-.wtoggle[aria-checked='true']::after { transform: translateX(18px); background: var(--accent); }
+.wtoggle[aria-checked='true']::after { transform: translateX(18px); background: var(--accent); color: var(--accent-ink); }
 .wbar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
 .wbar i { display: block; height: 100%; background: var(--ink); border-radius: 4px; }
-.wtoast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 80; padding: 12px 18px; border-radius: 999px; background: var(--dark); color: #fff; font-size: 14px; font-weight: 500; box-shadow: 0 12px 30px -10px rgba(14, 13, 57, 0.6); }
+.wtoast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 80; padding: 12px 18px; border-radius: 999px; background: var(--dark); color: #fff; font-size: 14px; font-weight: 500; box-shadow: 0 12px 30px -10px rgb(var(--shadow-rgb) / 0.6); }
 
 /* ---------- logged-in workspaces: fully themed ---------- */
 .ws { padding-top: 18px; }
@@ -111,8 +111,8 @@ button.kan__card:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .ws .ws__group button { color: var(--on-dark-2); min-height: 42px; padding: 0 12px; border-radius: 12px; }
 .ws .ws__group button:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
 .ws .ws__group button.is-on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
-.ws .ws__group button em { background: #fff; color: var(--navy); }
-.ws .ws__group button.is-on em { background: var(--navy); color: #fff; }
+.ws .ws__group button em { background: var(--surface); color: var(--ink); }
+.ws .ws__group button.is-on em { background: var(--dark); color: #fff; }
 .ws .ws__sidefoot { border-top-color: var(--on-dark-line); color: var(--on-dark-2); padding: 14px 8px 2px; }
 .ws .ws__sidefoot a:hover, .ws .ws__sidefoot button:hover { color: var(--accent-on-dark); }
 .ws .ws__side :focus-visible { outline-color: var(--accent-on-dark); }
@@ -143,8 +143,8 @@ button.kan__card:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .ws .wnote { border-radius: 14px; padding: 14px 16px; }
 .ws .kan__col { background: var(--grey); border-radius: 16px; padding: 12px; }
 .ws .tbl th { border-bottom-color: var(--ink); }
-.ws .pill--do { background: var(--navy); color: #fff; }
+.ws .pill--do { background: var(--dark); color: #fff; }
 .ws .pill--ok { background: var(--accent); color: var(--accent-ink); }
 .wrap .ws__signin { border-radius: var(--r-m); background: var(--accent); color: var(--accent-ink); padding: 12px 12px 12px 18px; }
-.wrap .ws__signin .btn { background: var(--navy); color: #fff; }
+.wrap .ws__signin .btn { background: var(--dark); color: #fff; }
 @media (max-width: 940px) { .ws .ws__grid { grid-template-columns: 1fr; gap: 14px; } }

@@ -35,14 +35,14 @@ export function generateStaticParams() {
 export const dynamicParams = false
 
 // Applies the saved theme / roadmap mode before paint, so there is no flash.
-const BOOT = `try{var d=document.documentElement,s=localStorage;d.dataset.theme=s.getItem('me.theme')||'lime';d.dataset.roadmap=s.getItem('me.roadmap')==='1'?'on':'off'}catch(e){}`
+const BOOT = `try{var d=document.documentElement,s=localStorage;d.dataset.theme=s.getItem('me.theme')||'lime';var m=new URLSearchParams(location.search).get('mode')||s.getItem('me.mode');d.dataset.mode=m==='dark'?'dark':'light';d.dataset.roadmap=s.getItem('me.roadmap')==='1'?'on':'off'}catch(e){}`
 
 export default async function RootLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params
   if (!(LOCALES as readonly string[]).includes(lang)) notFound()
   const dict = getDict(lang)
   return (
-    <html lang={lang} data-theme="lime" data-roadmap="off" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang={lang} data-theme="lime" data-mode="light" data-roadmap="off" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: BOOT }} /></head>
       <body>
         <AppStateProvider>

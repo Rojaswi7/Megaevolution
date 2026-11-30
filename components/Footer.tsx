@@ -30,7 +30,7 @@ export default function Footer({ lang, dict }: { lang: string; dict: Dict }) {
 
         <div className="ftr__grid">
           <div className="ftr__brand">
-            <img src="/logo-deck.png" alt="MegaEvolution" width={168} height={25} loading="lazy" />
+            <img className="logo--light" src="/logo-yellow.png" alt="MegaEvolution" width={168} height={25} loading="lazy" /><img className="logo--dark" src="/logo-yellow-dark.png" alt="" aria-hidden="true" width={168} height={25} loading="lazy" />
             <p>{dict.footerTag}</p>
             <span className="ftr__mail">{CONTACT_EMAIL}</span>
             <div className="ftr__soc">

@@ -1,7 +1,7 @@
 /* Tools hub (th-) */
 
 /* ---------- hero: headline + live demo ---------- */
-.th-hero { background: var(--navy); padding-block: clamp(28px, 3.4vw, 56px); margin-top: 8px; }
+.th-hero { background: var(--dark); padding-block: clamp(28px, 3.4vw, 56px); margin-top: 8px; }
 .th-hero__copy { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px clamp(32px, 4vw, 72px); align-items: end; margin-bottom: clamp(22px, 2.6vw, 36px); }
 .th-hero__copy .h1 { font-size: var(--fs-h1); margin-top: 14px; }
 .th-hero__side { display: grid; gap: 18px; justify-items: start; }
@@ -11,14 +11,14 @@
 
 /* ---------- tool cards ---------- */
 .th-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.th-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2.2vw, 28px); border-radius: 26px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--navy); min-width: 0; transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.th-card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1.5px var(--navy); }
+.th-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2.2vw, 28px); border-radius: 26px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); min-width: 0; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.th-card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .th-card__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .th-card__top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .th-card__top .tag { margin-left: auto; }
 .th-card__step { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 .th-card--lead .th-card__step { color: var(--accent-ink); }
-.th-card__ico { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--navy); color: var(--accent-on-dark); }
+.th-card__ico { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--dark); color: var(--accent-on-dark); }
 .th-card__job { color: var(--ink-2); font-size: 15px; }
 .th-card__feat { display: grid; gap: 6px; margin-block: 4px 8px; font-size: 14px; }
 .th-card__feat li { display: flex; align-items: flex-start; gap: 8px; }
@@ -37,17 +37,17 @@
 .th-card--lead .th-card__feat li { padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.5); }
 .th-card--lead .th-card__feat li span { display: grid; gap: 2px; font-size: 13.5px; }
 .th-card--lead .th-card__feat b { font-size: 14.5px; font-weight: 600; }
-.th-card--lead .th-card__foot { border-color: rgba(14, 13, 57, 0.2); }
+.th-card--lead .th-card__foot { border-color: rgb(var(--ink-rgb) / 0.2); }
 .th-card--lead .th-card__price { font-size: 1.15rem; }
 .th-card--lead .th-card__price small { color: var(--accent-ink); }
 .th-card--soon { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
-.th-card--soon .th-card__ico { background: var(--grey); color: var(--navy); }
+.th-card--soon .th-card__ico { background: var(--grey); color: var(--ink); }
 
 @media (max-width: 1000px) { .th-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .th-grid { grid-template-columns: 1fr; } .th-card--lead { grid-column: auto; } .th-card--lead .th-card__feat { grid-template-columns: 1fr; } }
 
 /* agency strip */
-.th-agency { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 14px; padding: 16px 20px; border-radius: 20px; background: var(--navy); }
+.th-agency { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 14px; padding: 16px 20px; border-radius: 20px; background: var(--dark); }
 .th-agency__ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--accent); color: var(--accent-ink); flex: none; }
 .th-agency p { flex: 1 1 320px; color: var(--on-dark-2); }
 .th-agency p b { color: #fff; font-weight: 600; }

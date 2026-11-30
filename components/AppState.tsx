@@ -13,6 +13,7 @@ type State = {
   role: Role; setRole: (r: Role) => void
   roadmap: boolean; setRoadmap: (v: boolean) => void
   theme: 'lime' | 'purple'; setTheme: (t: 'lime' | 'purple') => void
+  mode: 'light' | 'dark'; setMode: (m: 'light' | 'dark') => void
   saved: string[]; toggleSaved: (handle: string) => void
   ready: boolean
 }
@@ -41,6 +42,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [role, setRoleS] = useState<Role>('guest')
   const [roadmap, setRoadmapS] = useState(false)
   const [theme, setThemeS] = useState<'lime' | 'purple'>('lime')
+  const [mode, setModeS] = useState<'light' | 'dark'>('light')
   const [saved, setSaved] = useState<string[]>([])
   const [ready, setReady] = useState(false)
 
@@ -52,6 +54,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setRoadmapS(rm)
     const th = (q.get('theme') === 'purple' || q.get('theme') === 'lime' ? q.get('theme') : read('me.theme')) as 'lime' | 'purple' | null
     if (th) setThemeS(th)
+    const md = q.get('mode') === 'dark' || q.get('mode') === 'light' ? q.get('mode') : read('me.mode')
+    if (md === 'dark' || md === 'light') setModeS(md)
     try { setSaved(JSON.parse(read('me.saved') || '[]')) } catch {}
     setReady(true)
     captureUtm()
@@ -60,13 +64,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => { if (ready) { document.documentElement.dataset.roadmap = roadmap ? 'on' : 'off'; write('me.roadmap', roadmap ? '1' : '0') } }, [roadmap, ready])
   useEffect(() => { if (ready) { document.documentElement.dataset.theme = theme; write('me.theme', theme) } }, [theme, ready])
+  useEffect(() => { if (ready) { document.documentElement.dataset.mode = mode; write('me.mode', mode) } }, [mode, ready])
 
   const setCurrency = useCallback((c: Currency) => { setCur(c); write('me.currency', c); track('currency_changed', { currency: c }) }, [])
+  const setMode = useCallback((m: 'light' | 'dark') => { setModeS(m); track('mode_changed', { mode: m }) }, [])
   const setRole = useCallback((r: Role) => { setRoleS(r); write('me.role', r); track('preview_role_changed', { role: r }) }, [])
   const toggleSaved = useCallback((h: string) => setSaved((s) => { const n = s.includes(h) ? s.filter((x) => x !== h) : [...s, h]; write('me.saved', JSON.stringify(n)); return n }), [])
 
-  const value = useMemo(() => ({ currency, setCurrency, role, setRole, roadmap, setRoadmap: setRoadmapS, theme, setTheme: setThemeS, saved, toggleSaved, ready }),
-    [currency, setCurrency, role, setRole, roadmap, theme, saved, toggleSaved, ready])
+  const value = useMemo(() => ({ currency, setCurrency, role, setRole, roadmap, setRoadmap: setRoadmapS, theme, setTheme: setThemeS, mode, setMode, saved, toggleSaved, ready }),
+    [currency, setCurrency, role, setRole, roadmap, theme, mode, setMode, saved, toggleSaved, ready])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 

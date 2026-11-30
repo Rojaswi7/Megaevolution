@@ -9,7 +9,7 @@
 .ws .ws__main > div { gap: 16px; }
 
 /* sidebar: navy, structured as account switcher → nav → help → footer */
-.ws .ws__side { grid-template-columns: minmax(0, 1fr); overflow-x: hidden; top: calc(var(--hdr) + 16px); gap: 0; padding: 10px; background: var(--navy); color: #fff; border-radius: 22px; box-shadow: none; }
+.ws .ws__side { grid-template-columns: minmax(0, 1fr); overflow-x: hidden; top: calc(var(--hdr) + 16px); gap: 0; padding: 10px; background: var(--dark); color: #fff; border-radius: 22px; box-shadow: none; }
 .ws .ws__acct { gap: 10px; padding: 10px; border: 0; border-radius: 14px; background: var(--inner); }
 .ws .ws__acct .av { --s: 36px; box-shadow: 0 0 0 2px var(--accent); }
 .ws .ws__acct > div { flex: 1; min-width: 0; }
@@ -17,7 +17,7 @@
 .ws .ws__acct small { color: var(--on-dark-2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ws .ws__acct > svg { color: var(--on-dark-2); flex: none; }
 .ws__tag { display: flex; align-items: center; gap: 7px; padding: 8px 10px 4px; font-size: 11.5px; font-weight: 500; color: var(--on-dark-2); }
-.ws__tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: mm-blink 2.4s ease-in-out infinite; }
+.ws__tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: mm-blink 2.4s ease-in-out infinite; color: var(--accent-ink); }
 .ws .ws__side nav { display: grid; gap: 14px; padding: 12px 0 4px; }
 .ws .ws__group { gap: 2px; }
 .ws .ws__group + .ws__group { margin-top: 0; }
@@ -27,7 +27,7 @@
 .ws .ws__group button:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
 .ws .ws__group button:hover svg { color: #fff; }
 .ws .ws__group button.is-on { background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 600; }
-.ws .ws__group button.is-on::before { content: ''; position: absolute; left: -10px; top: 9px; bottom: 9px; width: 4px; border-radius: 0 4px 4px 0; background: var(--accent); }
+.ws .ws__group button.is-on::before { content: ''; position: absolute; left: -10px; top: 9px; bottom: 9px; width: 4px; border-radius: 0 4px 4px 0; background: var(--accent); color: var(--accent-ink); }
 .ws .ws__group button.is-on svg { color: var(--accent); }
 .ws .ws__group button em { min-width: 22px; height: 20px; padding: 0 7px; line-height: 20px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 11px; font-weight: 600; }
 .ws .ws__group button.is-on em { background: var(--accent); color: var(--accent-ink); }
