@@ -108,24 +108,24 @@
 .hm-chat__a li span { grid-column: 2; color: var(--text-subtle); }
 .hm-chat__a li em { grid-column: 3; grid-row: 1 / span 2; font-style: normal; font-weight: 600; color: var(--text); }
 
-/* ---------- start a campaign: three questions ---------- */
-.hm-brief { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
-.hm-brief__main { display: grid; gap: var(--p-space-4); }
-.hm-brief__main :is(.eyebrow, .h2) { margin: 0; }
-.hm-brief__form { display: grid; gap: var(--p-space-8); margin-top: var(--p-space-6); }
+/* ---------- start a campaign: pitch on the left, form card on the right, in one tinted panel ---------- */
+.hm-brief { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding: clamp(24px, 5vw, 72px); border-radius: var(--r-panel); background: var(--surface-raised); color: var(--text); }
+.hm-brief__intro { display: grid; gap: var(--p-space-5); justify-items: start; }
+.hm-brief__intro :is(.eyebrow, .h2, .lede) { margin: 0; }
+.hm-brief__intro .lede { color: var(--text-muted); }
+.hm-brief__steps { list-style: none; margin: var(--p-space-4) 0 0; padding: 0; display: grid; gap: var(--p-space-4); }
+.hm-brief__steps li { display: flex; align-items: center; gap: var(--p-space-3); font-size: var(--fs-lede); font-weight: 500; }
+.hm-brief__steps i { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-style: normal; font-size: var(--fs-small); font-weight: 700; }
+.hm-brief__ok { list-style: none; margin: var(--p-space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-small); color: var(--text-subtle); }
+.hm-brief__ok li { display: inline-flex; align-items: center; gap: 6px; }
+.hm-brief__card { display: grid; gap: var(--p-space-6); padding: clamp(20px, 3vw, 40px); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card); min-width: 0; }
 .hm-field { display: grid; gap: var(--p-space-3); margin: 0; padding: 0; border: 0; min-width: 0; }
-.hm-field :is(label, legend) { padding: 0; font-size: var(--fs-card); font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.hm-field :is(label, legend) { padding: 0; font-size: var(--fs-body); font-weight: 600; color: var(--text); }
 .hm-field legend { margin-bottom: var(--p-space-3); }
-.hm-field .input { width: 100%; max-width: 560px; }
-.hm-brief__chips { display: flex; flex-wrap: wrap; gap: var(--p-space-2); }
-.hm-brief__send { display: flex; align-items: center; gap: var(--p-space-5); flex-wrap: wrap; }
-.hm-brief__send p { margin: 0; font-size: var(--fs-small); color: var(--text-subtle); }
-.hm-brief__next { padding: var(--card-pad); border-radius: var(--r-card); background: var(--surface-raised); color: var(--text); display: grid; gap: var(--p-space-5); }
-.hm-brief__k { margin: 0; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-subtle); }
-.hm-brief__next ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--p-space-5); }
-.hm-brief__next li { display: flex; align-items: center; gap: var(--p-space-3); font-size: var(--fs-body); font-weight: 500; }
-.hm-brief__next i { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-style: normal; font-size: var(--fs-small); font-weight: 700; }
-.hm-brief__done { display: grid; gap: var(--p-space-3); justify-items: start; margin-top: var(--p-space-6); padding: var(--card-pad); border-radius: var(--r-card); background: var(--surface-raised); }
+.hm-field .input { width: 100%; }
+.hm-brief__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+html:not(#z) .hm-brief__chips .chip { min-height: 32px; height: 32px; padding: 0 11px; font-size: 13px; gap: 6px; }
+.hm-brief__done { justify-items: start; gap: var(--p-space-3); }
 .hm-brief__done :is(h3, p) { margin: 0; }
 .hm-brief__done p { color: var(--text-muted); }
 .hm-brief__tick { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--ok-bg); color: var(--ok-ink); }
@@ -150,7 +150,6 @@
   .hm-flow__rec { display: none; }
   .hm-flow__step p { font-size: 11px; }
   .hm-chat__q { max-width: 100%; }
-  .hm-brief__send .btn { width: 100%; }
 }
 
 /* ---------- small fixes ---------- */
@@ -161,4 +160,3 @@
 .split .split__card { min-height: 0; }
 .split .split__card .tlink { margin-top: auto; }
 .hm-rawed span { width: 60px; }
-#brief .bf__ok { margin-top: var(--p-space-10); }

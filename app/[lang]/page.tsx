@@ -217,7 +217,6 @@ export default async function Home({ params }: P) {
       {/* 12 — start a campaign: the brief form */}
       <section className="wrap sec" id="brief">
         <BriefForm lang={lang} />
-        <ul className="bf__ok">{PROOF.approvals.map((a) => <li key={a}><Icon name="check" size={15} />{a}</li>)}</ul>
       </section>
 
       <StickyCta lang={lang} to="/creators" cta="search_creators" label={CTA.search} />
