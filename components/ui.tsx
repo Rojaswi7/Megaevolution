@@ -67,7 +67,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
       <div className="faq">
         {items.map((f) => (
           <details key={f.q}>
-            <summary>{f.q}<Icon name="plus" size={20} /></summary>
+            <summary>{f.q}<span className="fq__pm" aria-hidden="true" /></summary>
             <p className="faq__a">{f.a}</p>
           </details>
         ))}

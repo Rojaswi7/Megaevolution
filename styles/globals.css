@@ -4,112 +4,7 @@
    Dark mode:  black + yellow (data-mode="dark" on <html>).
    Components use the semantic tokens only — never a raw colour.
    ============================================================ */
-:root,
-[data-theme='lime'] {
-  /* brand */
-  --navy: #0e0d39;
-  --yellow: #ffd12e;
-  --lime: var(--yellow); /* old name, kept so nothing breaks */
-  --page: #ffffff;
-  --inner: #1b1a50;
-  --grey: #f4f5f9;
-
-  /* semantic */
-  --bg: var(--page);
-  --surface: #ffffff;
-  --surface-2: var(--grey);
-  --dark: var(--navy);
-  --dark-2: var(--inner);
-  --ink: var(--navy);
-  --ink-2: #45446b; /* body copy on light — 8.6:1 on white */
-  --ink-3: #5f5e7e; /* captions on light — 5.6:1 on white */
-  --ink-rgb: 14 13 57;
-  --shadow-rgb: 14 13 57;
-  --line: rgb(14 13 57 / 0.12);
-  --line-strong: rgb(14 13 57 / 0.28);
-  --accent: var(--yellow);
-  --accent-ink: #0e0d39; /* text on yellow — 13:1 */
-  --accent-press: #f2c200;
-  --accent-text: #8a6500; /* yellow as text on white — 5.2:1 */
-  --on-dark: #ffffff;
-  --on-dark-2: rgba(255, 255, 255, 0.74);
-  --on-dark-line: rgba(255, 255, 255, 0.16);
-  --accent-on-dark: var(--yellow);
-  --ok: #17794a;
-  --warn: #9a5b00;
-  --bad: #b3261e;
-  --ok-bg: #dcf3e5; --warn-bg: #ffe9bd; --bad-bg: #fbdcd9; --info-bg: #e9e7fb;
-  --ok-ink: #0c5c36; --warn-ink: #6b4300; --bad-ink: #8c1d18; --info-ink: #3a2f8f;
-
-  /* media placeholder tones (flat, inside the palette) */
-  --t0: #0e0d39; --t0i: var(--yellow);
-  --t1: var(--yellow); --t1i: #0e0d39;
-  --t2: #f4f5f9; --t2i: var(--ink);
-  --t3: #e9eaf1; --t3i: var(--ink);
-  --t4: #ffffff; --t4i: var(--ink);
-  --t5: #1b1a50; --t5i: #ffffff;
-  --t6: #dfe1ea; --t6i: var(--ink);
-  --t7: #fff4c7; --t7i: #0e0d39;
-
-  --sans: var(--font-sans), 'Poppins', system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Hiragino Sans', 'Noto Sans KR', 'Noto Sans JP', sans-serif;
-  --serif: var(--font-serif), 'DM Serif Display', Georgia, 'Times New Roman', serif;
-
-  --r-s: 10px;
-  --r-m: 16px;
-  --r-l: 24px;
-  --r-xl: 32px;
-  --gutter: clamp(16px, 4vw, 40px);
-  --max: 1280px;
-  --hdr: 68px;
-  color-scheme: light;
-}
-
-/* black + yellow */
-[data-mode='dark'] {
-  --page: #000000;
-  --grey: #1b1b1f;
-  --surface: #0e0e10;
-  --surface-2: #1b1b1f;
-  --dark: #1b1b1f;
-  --dark-2: #27272c;
-  --inner: #27272c;
-  --ink: #ffffff;
-  --ink-2: #c4c4cc;
-  --ink-3: #a3a3ad;
-  --ink-rgb: 255 255 255;
-  --shadow-rgb: 0 0 0;
-  --line: rgb(255 255 255 / 0.14);
-  --line-strong: rgb(255 255 255 / 0.32);
-  --accent-ink: #0e0e10;
-  --accent-press: #ffdc5a;
-  --accent-text: var(--yellow);
-  --ok: #5fd39a;
-  --warn: #f0b955;
-  --bad: #ff8f85;
-  --ok-bg: #0f2e1f; --warn-bg: #3a2a06; --bad-bg: #3b1513; --info-bg: #1f1d3d;
-  --ok-ink: #7fe0ab; --warn-ink: #ffcf70; --bad-ink: #ffa39a; --info-ink: #b9b3ff;
-  --t0: #27272c; --t0i: var(--yellow);
-  --t1i: #0e0e10;
-  --t2: #1b1b1f; --t3: #27272c; --t4: #0e0e10; --t5: #32323a; --t6: #3a3a42;
-  --t7: #3a3000; --t7i: #ffffff;
-  color-scheme: dark;
-}
-
-[data-theme='purple'] {
-  --navy: #0d0d38;
-  --page: #fbf8fd;
-  --inner: #2e2a72;
-  --grey: #f1ecf7;
-  --accent: #7b5cf0;
-  --accent-ink: #ffffff;
-  --accent-press: #6a4be0;
-  --accent-on-dark: #c9bbff;
-  --line: rgba(13, 13, 56, 0.12);
-  --t0i: #c9bbff;
-  --t1: #7b5cf0; --t1i: #ffffff;
-  --t2: #e9ddf9;
-  --t7: #efe5fb;
-}
+/* Tokens live in styles/tokens.css (primitives + semantic). */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--hdr) + 20px); }
@@ -289,10 +184,10 @@ a.card:hover, .card--link:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .field { display: grid; gap: 6px; }
 .field > span, .label { font-size: 13px; font-weight: 600; color: var(--ink); }
 .field small { font-weight: 400; color: var(--ink-3); }
-.input, .select, .textarea { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); border: 0; font-size: 15px; }
+.input, .select, .textarea { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; background: var(--input-bg); color: var(--input-text); box-shadow: inset 0 0 0 1px var(--input-border); border: 0; font-size: 15px; }
 .textarea { padding: 12px 14px; min-height: 108px; resize: vertical; }
 .select { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.500l5 5 5-5' fill='none' stroke='%230e0d39' stroke-width='1.800' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
-.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--ink); }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--focus-ring); }
 .input::placeholder, .textarea::placeholder { color: var(--ink-3); }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
 .check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ink); flex: none; }

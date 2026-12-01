@@ -8,9 +8,7 @@ import { CATEGORIES, categoryBySlug } from '@/data/categories'
 import { MARKETS } from '@/data/markets'
 import ReelWall from '@/components/home/ReelWall'
 import ToolsShowcase from '@/components/home/ToolsShowcase'
-import SwipeCompare from '@/components/studio/SwipeCompare'
-import { STUDIO_CLIPS } from '@/components/studio/clips'
-import '@/styles/ve2.css'
+import EditorFlow from '@/components/home/EditorFlow'
 import BriefForm from '@/components/home/BriefForm'
 import FaqCards from '@/components/home/FaqCards'
 import CreatorStrip from '@/components/home/CreatorStrip'
@@ -47,11 +45,7 @@ const CHIPS = [
   { country: 'korea', category: 'fashion', label: 'Fashion · Korea' },
 ]
 
-const PROMPTS = [
-  'Find 10 beauty creators in Vietnam under $300 with 5%+ engagement.',
-  'Which of my open orders are waiting on a draft?',
-  'Draft a reply to @minh.beauty asking for one more revision.',
-]
+const AI_PROMPT = 'Find beauty creators in Vietnam with 5%+ engagement.'
 
 // Sample campaign media for the hero wall. Names are made up; the media is placeholder stock photography.
 const CAMPAIGN_WALL = [
@@ -79,6 +73,9 @@ export default async function Home({ params }: P) {
   // hero wall: sample campaign posts and reels (stock photos, to be replaced with real campaign media)
   const wall = CAMPAIGN_WALL.map((w, i) => ({ ...w, name: w.handle, caption: '', tone: i % 8, from: '', photo: `/sample/${w.img}.jpg` }))
 
+  // sample rows for the chat example: beauty creators in Vietnam from the sample catalogue
+  const aiRows = creatorsIn(undefined, 'beauty').filter((c) => c.market === 'vn' && c.er >= 5).slice(0, 3)
+
   return (
     <>
       <JsonLd data={[orgLd(), websiteLd()]} />
@@ -98,11 +95,6 @@ export default async function Home({ params }: P) {
           </div>
           <ReelWall items={wall} />
         </div>
-      </section>
-
-      {/* 2 — creator search results, directly below the hero */}
-      <section className="wrap sec--tight home-results" aria-labelledby="h-results">
-        <CreatorStrip lang={lang} creators={slice.slice(0, 12) as typeof CREATORS} total={CREATORS.length} />
       </section>
 
       {/* 3 — logo strip */}
@@ -135,46 +127,43 @@ export default async function Home({ params }: P) {
             <span className="split__k">Just the edit</span>
             <h3 className="h2">Get videos edited</h3>
             <p>Send raw footage, get ready-to-post videos back.</p>
-            <div className="split__bars" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></div>
+            <div className="hm-rawed" aria-hidden="true">
+              <span className="hm-rawed__raw"><img src="/sample/c6.jpg" alt="" loading="lazy" decoding="async" /><i>Raw</i></span>
+              <Arrow size={16} />
+              <span className="hm-rawed__ed"><img src="/sample/c6.jpg" alt="" loading="lazy" decoding="async" /><b>Made in 10 minutes</b><i>Edited</i></span>
+            </div>
             <span className="tlink">{CTA.video}<Arrow size={15} /></span>
           </Link>
         </div>
       </section>
 
+      {/* 4b — creators on the platform */}
+      <section className="wrap sec--tight home-results" aria-labelledby="h-results">
+        <CreatorStrip lang={lang} creators={slice.slice(0, 12) as typeof CREATORS} total={CREATORS.length} />
+      </section>
+
       {/* 5 — market map */}
       <section className="wrap sec" id="markets">
-        <SectionHead eyebrow="Markets" title="Every market differs.|We’re in each one.">Pick a country to see what people watch and buy.</SectionHead>
+        <SectionHead eyebrow="Markets" title="Every market differs.|We’re in each one.">Run many countries at once, through one point of contact.</SectionHead>
         <MarketMap lang={lang} />
       </section>
 
       {/* 6 — tools */}
       <section className="wrap sec" id="tools">
-        <SectionHead eyebrow="Tools" title="Our managers’ tools,|open to you.">Pay per job, or put them on a plan.</SectionHead>
+        <SectionHead eyebrow="Tools" title="Our managers’ tools,|open to you."><TLink lang={lang} to="/tools" cta="home_all_tools">See all tools</TLink></SectionHead>
         <ToolsShowcase lang={lang} />
       </section>
 
-      {/* 7 — Video Editing Studio */}
+      {/* 7 — Video Editing Studio: a person edits your footage */}
       <section className="wrap sec" id="studio">
-        <div className="slab studio2">
-          <div className="studio2__copy">
+        <div className="hm-studio">
+          <div className="hm-studio__copy">
             <p className="eyebrow">Video Editing Studio <RoadmapTag status="dev" /></p>
             <h2 className="h2">Raw footage in.<span className="it">Posts out.</span></h2>
-            <p className="lede">Human editors for TikTok, Reels and YouTube. Drag to compare.</p>
-            <ul className="studio2__prices">
-              {STUDIO.products.map((p) => <li key={p.id}><span>{p.name}</span><b><Money usd={p.price} from /></b><small>{p.spec}</small></li>)}
-              <li className="is-accent"><span>Bundle</span><b>{typeof STUDIO.bundles[0].percent === 'number' ? `${STUDIO.bundles[0].percent}% off` : 'TBD% off'}</b><small>{STUDIO.bundles[0].min}+ videos in one order</small></li>
-            </ul>
-            <div className="row">
-              <Cta lang={lang} to="/video-editing/checkout" cta="home_order_video" size="lg">{CTA.video}</Cta>
-              <TLink lang={lang} to="/video-editing" cta="home_studio_details">See samples and pricing</TLink>
-            </div>
-            <Trust row items={[
-              { icon: 'lock', text: 'Secure card checkout' },
-              { icon: 'refresh', text: `Revisions included (${STUDIO.freeRevisions})` },
-              { icon: 'clock', text: STUDIO.products[0].delivery },
-            ]} />
+            <p className="lede">A real editor cuts your footage into a ready-to-post video.</p>
+            <Cta lang={lang} to="/video-editing/checkout" cta="home_order_video" size="lg">{CTA.video}</Cta>
           </div>
-          <div className="ve2-hero__pair studio2__clips">{STUDIO_CLIPS.map((c, i) => <SwipeCompare key={c.img} s={c} auto delay={i * 1100} size={i === 0 ? 'lg' : 'md'} />)}</div>
+          <EditorFlow />
         </div>
       </section>
 
@@ -183,35 +172,40 @@ export default async function Home({ params }: P) {
         <SectionHead eyebrow="Proof" title="Real campaigns.|Real results.">
           <span className="proof__stats"><b className="num">{PROOF.views}</b> views · <b className="num">{PROOF.engagement}</b> avg. engagement, {PROOF.reports} reports.</span>
         </SectionHead>
-        <div className="grid-3">
+        <div className="hm-cases">
           {HOME_CASES.map((c) => <CaseCard key={c.slug} c={c} lang={lang} />)}
         </div>
-        <div className="row proof__cta">
-          <Cta lang={lang} to="/creators" cta="proof_search_creators">{CTA.search}</Cta>
-          <TLink lang={lang} to="/case-studies" cta="home_all_cases">See all case studies</TLink>
+        <div className="row hm-cases__cta">
+          <Cta lang={lang} to="/case-studies" cta="home_all_cases" variant="dark">See all case studies</Cta>
         </div>
       </section>
 
       {/* 8b — testimonials */}
-      <section className="tq-sec" aria-label="What clients say">
+      <section className="wrap sec" id="clients">
+        <SectionHead eyebrow="Clients" title="What clients say." />
         <Testimonials lang={lang} />
       </section>
 
-      {/* 9 — Connect your AI */}
+      {/* 9 — Connect your AI: one question, one answer */}
       <section className="wrap sec" id="ai">
-        <div className="band band--accent ai">
-          <div>
-            <p className="eyebrow">Connect your AI <span className="tag tag--dark">New</span> <RoadmapTag status="live" /></p>
+        <div className="hm-ai">
+          <div className="hm-ai__copy">
+            <p className="eyebrow">Connect your AI <RoadmapTag status="live" /></p>
             <h2 className="h2">MegaEvolution<span className="it">in Claude or ChatGPT.</span></h2>
-            <p className="ai__text">Add one connector, then search creators and check orders in chat.</p>
-            <div className="row">
-              <Cta lang={lang} to="/connect-ai" cta="home_connect_ai" variant="dark">Connect your AI</Cta>
-              <code className="ai__url">{MCP_URL}</code>
+            <p className="lede">Add one connector, then search creators and check orders in chat.</p>
+            <Cta lang={lang} to="/connect-ai" cta="home_connect_ai" variant="dark" size="lg">Connect your AI</Cta>
+          </div>
+          <div className="hm-chat" role="img" aria-label="Sample chat: a question about creators in Vietnam and the answer with a creator list">
+            <p className="hm-chat__q"><span>You</span>{AI_PROMPT}</p>
+            <div className="hm-chat__a">
+              <p className="hm-chat__from"><Icon name="sparkle" size={15} />MegaEvolution found {aiRows.length} sample matches</p>
+              <ul>
+                {aiRows.map((c) => (
+                  <li key={c.handle}><Avatar c={c} size={36} /><b>@{c.handle}</b><span>{compact(c.followers)} followers</span><em>{c.er}% engagement</em></li>
+                ))}
+              </ul>
             </div>
           </div>
-          <ul className="ai__prompts" aria-label="Example prompts">
-            {PROMPTS.map((p, i) => <li key={i} className={`ai__p ai__p--${i}`}><Icon name="sparkle" size={15} />{p}</li>)}
-          </ul>
         </div>
       </section>
 
@@ -222,7 +216,7 @@ export default async function Home({ params }: P) {
 
       {/* 12 — start a campaign: the brief form */}
       <section className="wrap sec" id="brief">
-        <BriefForm lang={lang} pool={CREATORS.map((c) => ({ handle: c.handle, name: c.name, tone: c.tone, market: c.market, category: c.category }))} />
+        <BriefForm lang={lang} />
         <ul className="bf__ok">{PROOF.approvals.map((a) => <li key={a}><Icon name="check" size={15} />{a}</li>)}</ul>
       </section>
 

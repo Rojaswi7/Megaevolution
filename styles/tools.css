@@ -46,7 +46,7 @@
 @media (max-width: 640px) { .tl-grid { grid-template-columns: 1fr; } .tl-card__foot { flex-direction: column; align-items: flex-start; } }
 
 /* ---------- plan table ---------- */
-.tl-plans { display: grid; gap: 18px; }
+.tl-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .tl-plans__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
 .tl-plans__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 .tl-plan { display: flex; flex-direction: column; gap: 10px; padding: clamp(18px, 2vw, 26px); border-radius: var(--r-l); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
