@@ -160,3 +160,15 @@ html:not(#z) .hm-brief__chips .chip { min-height: 32px; height: 32px; padding: 0
 .split .split__card { min-height: 0; }
 .split .split__card .tlink { margin-top: auto; }
 .hm-rawed span { width: 60px; }
+
+/* ---------- hero: an even grid of six posts, one small label each ---------- */
+.hw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--p-space-3); width: 100%; max-width: 620px; justify-self: end; }
+.hw__tile { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-card); overflow: hidden; background: var(--surface-raised); animation: hm-in 0.5s ease both; }
+.hw__tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hw__cap { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: var(--r-pill); background: var(--surface); color: var(--text); font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1020px) {
+  .hw { max-width: none; justify-self: stretch; margin-bottom: var(--p-space-6); }
+  .hw__tile:nth-child(n + 4) { display: none; }
+  .hw__tile { border-radius: var(--r-tile); }
+  .hw__cap { left: 6px; bottom: 6px; height: 22px; padding: 0 7px; font-size: 10px; }
+}

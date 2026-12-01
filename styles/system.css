@@ -389,3 +389,17 @@ html:not(#z) .hdr__cases-more { display: none; }
   html:not(#z) .hdr__nav .hdr__cases--acct { display: none; }
   html:not(#z) .hdr__cases-more--acct { display: flex; }
 }
+
+/* ---------- hero and header, tidied ---------- */
+html:not(#z) .hero3 { padding-block: clamp(24px, 4vw, 56px) var(--sec-gap); }
+html:not(#z) .hero3__grid { align-items: center; gap: clamp(32px, 5vw, 88px); }
+html:not(#z) .hero3 .hs__go svg { width: 18px; height: 18px; }
+html:not(#z) .hero3__alt { margin-top: var(--p-space-6); color: var(--text-subtle); }
+/* header tools: plain icon buttons, no rings */
+html:not(#z) :is(.hdr__search, .hdr__loc summary, .hdr__mode) { width: 40px; height: 40px; box-shadow: none; }
+html:not(#z) :is(.hdr__search:hover, .hdr__loc summary:hover, .hdr__loc[open] summary, .hdr__mode:hover) { background: var(--surface-raised); color: var(--text); }
+html:not(#z) .hdr__tools { gap: 2px; }
+html:not(#z) .hdr__tools > .btn { margin-left: var(--p-space-3); }
+html:not(#z) .hero3 .hs__go svg { flex: none; }
+@media (min-width: 761px) { html:not(#z) .hero3 .hs__go { padding: 0 16px; min-width: 52px; } }
+html:not(#z) .hp { box-shadow: none; background: transparent; }
