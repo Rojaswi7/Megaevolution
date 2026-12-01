@@ -92,11 +92,12 @@ export default function Header({ lang, dict }: { lang: string; dict: Dict }) {
             {nav.filter((n) => ['creators', 'tools', 'video', 'agency', 'markets'].includes(n.key)).map((n) => (
               <Link key={n.key} href={href(lang, n.path)} aria-current={isCurrent(n.path) ? 'page' : undefined} data-cta={`nav_${n.key}`}>{n.label}</Link>
             ))}
-            <Link href={href(lang, '/case-studies')} aria-current={isCurrent('/case-studies') ? 'page' : undefined} data-cta="nav_cases">Case studies</Link>
+            <Link className={account ? "hdr__cases hdr__cases--acct" : "hdr__cases"} href={href(lang, '/case-studies')} aria-current={isCurrent('/case-studies') ? 'page' : undefined} data-cta="nav_cases">Case studies</Link>
             <details className="hdr__morenav" ref={moreRef}>
               <summary>More<Icon name="chevron" size={14} /></summary>
               <div className="hdr__menu" onClick={closeMenus}>
                 <Link href={href(lang, '/connect-ai')} data-cta="nav_ai"><Icon name="plug" size={16} />{dict.nav.ai}<span className="tag tag--accent">{dict.new}</span></Link>
+                <Link className={account ? "hdr__cases-more hdr__cases-more--acct" : "hdr__cases-more"} href={href(lang, '/case-studies')} data-cta="nav_cases_more"><Icon name="chart" size={16} />Case studies</Link>
                 <Link href={href(lang, '/pricing')} data-cta="nav_pricing"><Icon name="card" size={16} />Pricing</Link>
                 <Link href={href(lang, '/blog')} data-cta="nav_blog"><Icon name="file" size={16} />{dict.nav.blog}</Link>
                 <Link href={href(lang, '/help')} data-cta="nav_help"><Icon name="message" size={16} />Help center</Link>

@@ -373,3 +373,19 @@ html:not(#z) summary:hover .fq__pm { color: var(--text); box-shadow: inset 0 0 0
 /* trust rows wrap instead of pushing the page wider at tablet width */
 html:not(#z) .trust--row { display: flex; flex-wrap: wrap; min-width: 0; }
 html:not(#z) .trust--row li { white-space: normal; min-width: 0; }
+
+/* header: the nav never runs under the tools; Case studies folds into More when space is short */
+html:not(#z) .hdr__nav { gap: 2px; min-width: 0; }
+html:not(#z) .hdr__cases-more { display: none; }
+@media (max-width: 1599px) {
+  html:not(#z) :is(.hdr__nav a, .hdr__morenav summary) { padding: 0 10px; }
+  html:not(#z) .hdr__tools { gap: 6px; }
+}
+@media (max-width: 1340px) {
+  html:not(#z) .hdr__nav .hdr__cases { display: none; }
+  html:not(#z) .hdr__cases-more { display: flex; }
+}
+@media (max-width: 1700px) {
+  html:not(#z) .hdr__nav .hdr__cases--acct { display: none; }
+  html:not(#z) .hdr__cases-more--acct { display: flex; }
+}
