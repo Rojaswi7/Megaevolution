@@ -1,29 +1,24 @@
-// Case-study card in the flexible format: case number, category, brand origin and
-// target market on top, then client goal → what they achieved → their feedback.
-// Any field can be empty; empty fields are simply left out.
+// Case-study card: what industry it is, one big result, who it was for, one line on what happened.
+// Only the public figures from data/cases.ts are shown.
 import Link from 'next/link'
 import { href } from '@/data/site'
 import type { CaseStudy } from '@/data/cases'
-import { Arrow } from './Icon'
+import { Arrow, Icon } from './Icon'
 
-export function CaseCard({ c, lang, wide = false }: { c: CaseStudy; lang: string; wide?: boolean }) {
-  const [lead, ...rest] = c.stats
+const CATEGORY_ICON: Record<string, string> = { 'F & B': 'food', Beauty: 'beauty', Fashion: 'fashion', Gaming: 'gaming', Tech: 'tech', Lifestyle: 'lifestyle' }
+
+export function CaseCard({ c, lang }: { c: CaseStudy; lang: string; wide?: boolean }) {
+  const lead = c.stats[0]
   return (
-    <article className={`case ${wide ? 'case--wide' : ''}`}>
-      <header className="case__meta">
-        <span className="case__no">Case {c.no}</span>
-        {c.category ? <span>{c.category}</span> : null}
-        {c.origin || c.target ? <span>{[c.origin, c.target].filter(Boolean).join(' → ')}</span> : null}
+    <article className="hm-case">
+      <header className="hm-case__top">
+        <span className="hm-case__cat"><Icon name={CATEGORY_ICON[c.category] || 'chart'} size={18} />{c.category === 'F & B' ? 'Food and beverage' : c.category}</span>
+        {c.target ? <span className="hm-case__where">{c.target}</span> : null}
       </header>
-      {lead ? <p className="case__big"><b className="num">{lead.value}</b><span>{lead.label}</span></p> : null}
-      <h3 className="h3"><Link href={href(lang, `/case-studies/${c.slug}`)} className="case__link" data-cta="case_card_open" prefetch={false}>{c.client}</Link></h3>
-      <dl className="case__body">
-        {c.goal ? <div><dt>Client goal</dt><dd>{c.goal}</dd></div> : null}
-        {c.achieved ? <div><dt>What they achieved</dt><dd>{c.achieved}</dd></div> : null}
-        {c.feedback ? <div><dt>Their feedback</dt><dd><q>{c.feedback}</q>{c.feedbackBy ? <cite> {c.feedbackBy}</cite> : null}</dd></div> : null}
-      </dl>
-      {rest.length ? <ul className="case__stats">{rest.map((s) => <li key={s.label}><b className="num">{s.value}</b>{s.label}</li>)}</ul> : null}
-      <span className="tlink case__more">Read the case<Arrow size={15} /></span>
+      {lead ? <p className="hm-case__big"><b className="num">{lead.value}</b><span>{lead.label}</span></p> : null}
+      <h3 className="hm-case__name"><Link href={href(lang, `/case-studies/${c.slug}`)} className="hm-case__link" data-cta="case_card_open" prefetch={false}>{c.client}</Link></h3>
+      <p className="hm-case__sum">{c.summary}</p>
+      <span className="tlink">Read the case<Arrow size={15} /></span>
     </article>
   )
 }

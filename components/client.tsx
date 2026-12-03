@@ -86,7 +86,7 @@ export function GatedButton({ lang, reason, children, title, text, icon = 'downl
 
 /** Mockup-only controls: theme, roadmap tags and "Preview as" (dummy accounts). Not part of the real site. */
 export function ReviewDock({ lang }: { lang: string }) {
-  const { theme, setTheme, roadmap, setRoadmap, role, setRole } = useApp()
+  const { roadmap, setRoadmap, role, setRole } = useApp()
   const [open, setOpen] = useState(false)
   const pick = (r: Role) => {
     setRole(r)
@@ -102,13 +102,6 @@ export function ReviewDock({ lang }: { lang: string }) {
             <div className="dock__seg">
               <button aria-pressed={role === 'guest'} onClick={() => pick('guest')}>Logged out</button>
               {ACCOUNTS.map((a) => <button key={a.role} aria-pressed={role === a.role} onClick={() => pick(a.role)}>{ROLE_LABEL[a.role]}</button>)}
-            </div>
-          </div>
-          <div>
-            <h2>Theme</h2>
-            <div className="dock__seg">
-              <button aria-pressed={theme === 'lime'} onClick={() => setTheme('lime')}>Lime (deck)</button>
-              <button aria-pressed={theme === 'purple'} onClick={() => setTheme('purple')}>Purple (brand)</button>
             </div>
           </div>
           <div>

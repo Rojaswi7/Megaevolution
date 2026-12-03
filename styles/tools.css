@@ -46,7 +46,7 @@
 @media (max-width: 640px) { .tl-grid { grid-template-columns: 1fr; } .tl-card__foot { flex-direction: column; align-items: flex-start; } }
 
 /* ---------- plan table ---------- */
-.tl-plans { display: grid; gap: 18px; }
+.tl-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .tl-plans__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
 .tl-plans__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 .tl-plan { display: flex; flex-direction: column; gap: 10px; padding: clamp(18px, 2vw, 26px); border-radius: var(--r-l); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
@@ -123,8 +123,8 @@
 .tl-who b { display: block; font-size: 14.5px; font-weight: 600; }
 .tl-who small { display: block; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
 .tl-verdict { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
-.tl-verdict--ok { background: #dcf3e5; color: #0c5c36; }
-.tl-verdict--no { background: #fbdcd9; color: #8c1d18; }
+.tl-verdict--ok { background: var(--ok-bg); color: var(--ok-ink); }
+.tl-verdict--no { background: var(--bad-bg); color: var(--bad-ink); }
 .tl-own { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
 @media (max-width: 760px) { .tl-cards { grid-template-columns: 1fr; } .tl-list li { grid-template-columns: 1fr auto; } .tl-list li p { grid-column: 1 / -1; grid-row: 2; } .tl-own { grid-template-columns: 1fr; } }
 
@@ -198,8 +198,8 @@
 .tl-checks li { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border-radius: 12px; font-size: 13.5px; }
 .tl-checks li b { display: block; font-weight: 600; }
 .tl-checks .ico { flex: none; margin-top: 2px; }
-.tl-checks .is-ok { background: #dcf3e5; color: #0c5c36; }
-.tl-checks .is-flag { background: #fbdcd9; color: #8c1d18; }
+.tl-checks .is-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.tl-checks .is-flag { background: var(--bad-bg); color: var(--bad-ink); }
 @media (max-width: 860px) { .tl-script { grid-template-columns: 1fr; } }
 @media (max-width: 460px) { .tl-script__row { grid-template-columns: 1fr; gap: 4px; } }
 

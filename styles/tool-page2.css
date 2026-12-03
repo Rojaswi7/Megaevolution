@@ -23,7 +23,7 @@
 .tp-steps { display: grid; }
 .tp-steps li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; }
 .tp-steps li:not(:last-child)::before { content: ''; position: absolute; left: 13.5px; top: 30px; bottom: 2px; width: 1px; background: var(--line-strong); }
-.tp-steps__n { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 600; }
+.tp-steps__n { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--dark); color: #fff; font-size: 12.5px; font-weight: 600; }
 .tp-steps h3, .tp-feats h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; }
 .tp-steps p, .tp-feats p { margin-top: 2px; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
 .tp-feats { display: grid; border-top: 1px solid var(--line); }
@@ -47,7 +47,7 @@
 .tp-more__list a > span:nth-child(2) { display: grid; gap: 1px; }
 .tp-more__list b { font-size: 14.5px; font-weight: 600; }
 .tp-more__list small { font-size: 12.5px; color: var(--ink-3); }
-.tp-more__list a:hover .tl2__ico { background: var(--accent); box-shadow: none; }
+.tp-more__list a:hover .tl2__ico { background: var(--accent); box-shadow: none; color: var(--accent-ink); }
 .tp-more__list a > svg:last-child { color: var(--ink-3); }
 
 @media (max-width: 860px) {

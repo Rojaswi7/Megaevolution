@@ -27,7 +27,8 @@ export default function FaqCards({ lang, items, title = 'Before you|ask us.' }: 
             <summary>
               <span className="fq__n">{String(i + 1).padStart(2, '0')}</span>
               <span className="fq__q">{f.q}</span>
-              <span className="fq__tg" aria-hidden="true"><Icon name="plus" size={18} /></span>
+              {/* a plus that becomes a minus when the answer is open (drawn in CSS) */}
+              <span className="fq__pm" aria-hidden="true" />
             </summary>
             <p className="fq__a">{f.a}</p>
           </details>

@@ -9,7 +9,7 @@
 .cp-hero { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start; }
 .cp-hero__ph { position: relative; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: var(--grey); }
 .cp-hero__ph img { width: 100%; height: 100%; object-fit: cover; }
-.cp-hero__plat { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; background: #fff; color: var(--navy); font-size: 11.5px; font-weight: 600; }
+.cp-hero__plat { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 11.5px; font-weight: 600; }
 .cp-hero__id { display: grid; gap: 10px; align-content: start; padding-top: 4px; }
 .cp-hero__h { display: flex; align-items: center; gap: 8px; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
 .cp-hero__h .verified { width: 20px; height: 20px; }
@@ -45,7 +45,7 @@
 .cp-tile { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--grey); }
 .cp-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
 .cp-tile:hover img { transform: scale(1.05); }
-.cp-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14, 13, 57, 0.55), rgba(14, 13, 57, 0) 45%); }
+.cp-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(var(--shadow-rgb) / 0.55), rgb(var(--shadow-rgb) / 0) 45%); }
 .cp-tile span { position: absolute; z-index: 1; left: 8px; right: 8px; bottom: 7px; display: flex; align-items: center; justify-content: space-between; color: #fff; font-size: 11.5px; font-weight: 600; }
 .cp-tile span i { display: inline-flex; align-items: center; gap: 4px; font-style: normal; }
 
@@ -56,10 +56,10 @@
 .cp .cr-aud__grid > div { padding: 16px; border-radius: 16px; background: var(--surface-2); box-shadow: none; }
 .cp .cr-aud__grid h3 { font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
 
-.cp .cr-aud .wbar { height: 5px; background: #fff; }
+.cp .cr-aud .wbar { height: 5px; background: var(--surface); }
 .cp .cr-split { height: 6px; }
 .cp .cr-legend b, .cp .cr-real b { font-family: inherit; font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
-.cp .cr-ints .chip { min-height: 26px; padding: 0 10px; font-size: 12px; background: #fff; }
+.cp .cr-ints .chip { min-height: 26px; padding: 0 10px; font-size: 12px; background: var(--surface); }
 
 /* cross-sell: two slim rows */
 .cp-cross { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -69,11 +69,11 @@
 .cp-cross b { font-size: 14px; font-weight: 600; }
 .cp-cross small { font-size: 12.5px; color: var(--ink-3); }
 .cp-cross small * { display: inline; }
-.cp-cross a.cp-cross--dark { background: var(--navy); box-shadow: none; color: #fff; }
+.cp-cross a.cp-cross--dark { background: var(--dark); box-shadow: none; color: #fff; }
 .cp-cross--dark small { color: var(--on-dark-2); }
 
 /* rate card: light, ruled */
-.cp .cr-rates { gap: 12px; padding: 18px; border-radius: 22px; box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px rgba(14, 13, 57, 0.06); }
+.cp .cr-rates { gap: 12px; padding: 18px; border-radius: 22px; box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px rgb(var(--ink-rgb) / 0.06); }
 .cp .cr-rates__head .h3 { font-size: 17px; }
 .cp .cr-rates__head .small { font-size: 12px; }
 .cp .cr-rates__list { gap: 0; }
@@ -82,7 +82,7 @@
 .cp .cr-pkg:hover { box-shadow: none; background: none; }
 .cp .cr-pkg.is-on { box-shadow: none; background: none; }
 .cp .cr-pkg__box { width: 18px; height: 18px; border-radius: 50%; }
-.cp .cr-pkg.is-on .cr-pkg__box { box-shadow: none; background: var(--navy); color: #fff; }
+.cp .cr-pkg.is-on .cr-pkg__box { box-shadow: none; background: var(--dark); color: #fff; }
 .cp .cr-pkg__t b { display: block; font-size: 13.5px; line-height: 1.35; }
 .cp .cr-pkg__t b svg { display: inline-block; margin-right: 6px; vertical-align: -2px; }
 .cp .cr-pkg__t b .tag { display: inline-flex; margin-left: 6px; vertical-align: 1px; }

@@ -45,7 +45,7 @@ export default function Header({ lang, dict }: { lang: string; dict: Dict }) {
   const locRef = useRef<HTMLDetailsElement>(null)
   const closeMenus = () => { moreRef.current?.removeAttribute('open'); locRef.current?.removeAttribute('open') }
   const [mac, setMac] = useState(true)
-  const { role, setRole, saved, currency } = useApp()
+  const { role, setRole, saved, currency, mode, setMode } = useApp()
   const account = useAccount()
 
   useEffect(() => {
@@ -85,18 +85,19 @@ export default function Header({ lang, dict }: { lang: string; dict: Dict }) {
       <header className={`hdr ${stuck ? 'is-stuck' : ''}`}>
         <div className="wrap hdr__row">
           <Link href={href(lang, '/')} className="hdr__logo" aria-label="MegaEvolution home" data-cta="logo_home">
-            <img src="/logo-deck.png" alt="MegaEvolution" width={164} height={24} />
+            <img className="logo--light" src="/logo-yellow.png" alt="MegaEvolution" width={164} height={24} /><img className="logo--dark" src="/logo-yellow-dark.png" alt="" aria-hidden="true" width={164} height={24} />
           </Link>
 
           <nav className="hdr__nav" aria-label="Main">
             {nav.filter((n) => ['creators', 'tools', 'video', 'agency', 'markets'].includes(n.key)).map((n) => (
               <Link key={n.key} href={href(lang, n.path)} aria-current={isCurrent(n.path) ? 'page' : undefined} data-cta={`nav_${n.key}`}>{n.label}</Link>
             ))}
+            <Link className={account ? "hdr__cases hdr__cases--acct" : "hdr__cases"} href={href(lang, '/case-studies')} aria-current={isCurrent('/case-studies') ? 'page' : undefined} data-cta="nav_cases">Case studies</Link>
             <details className="hdr__morenav" ref={moreRef}>
               <summary>More<Icon name="chevron" size={14} /></summary>
               <div className="hdr__menu" onClick={closeMenus}>
                 <Link href={href(lang, '/connect-ai')} data-cta="nav_ai"><Icon name="plug" size={16} />{dict.nav.ai}<span className="tag tag--accent">{dict.new}</span></Link>
-                <Link href={href(lang, '/case-studies')} data-cta="nav_cases"><Icon name="chart" size={16} />Case studies</Link>
+                <Link className={account ? "hdr__cases-more hdr__cases-more--acct" : "hdr__cases-more"} href={href(lang, '/case-studies')} data-cta="nav_cases_more"><Icon name="chart" size={16} />Case studies</Link>
                 <Link href={href(lang, '/pricing')} data-cta="nav_pricing"><Icon name="card" size={16} />Pricing</Link>
                 <Link href={href(lang, '/blog')} data-cta="nav_blog"><Icon name="file" size={16} />{dict.nav.blog}</Link>
                 <Link href={href(lang, '/help')} data-cta="nav_help"><Icon name="message" size={16} />Help center</Link>
@@ -114,6 +115,9 @@ export default function Header({ lang, dict }: { lang: string; dict: Dict }) {
               <summary aria-label={`${dict.language} / ${dict.currency}`} title={`${dict.language} · ${dict.currency}`}><Icon name="globe" size={18} /></summary>
               <div className="hdr__pop hdr__pop--lp"><LocalePicker lang={lang} labels={{ language: dict.language, currency: dict.currency }} /></div>
             </details>
+            <button className="hdr__mode" onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')} aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={mode === 'dark'} title={mode === 'dark' ? 'Light mode' : 'Dark mode'} data-cta="header_mode">
+              <Icon name={mode === 'dark' ? 'sun' : 'moon'} size={18} />
+            </button>
             {account ? (
               <>
                 <HeaderPanels lang={lang} role={role} saved={saved.length} />
@@ -129,6 +133,7 @@ export default function Header({ lang, dict }: { lang: string; dict: Dict }) {
 
           <div className="hdr__mob">
             <button className="hdr__icon" onClick={() => openSearch('mobile_icon')} aria-label={dict.searchCreators} data-cta="header_search_mobile"><Icon name="search" size={21} /></button>
+            <button className="hdr__icon" onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')} aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={mode === 'dark'} data-cta="mheader_mode"><Icon name={mode === 'dark' ? 'sun' : 'moon'} size={20} /></button>
             <button className="hdr__icon" onClick={() => setMenu(true)} aria-label={dict.menu} aria-expanded={menu}><Icon name="menu" size={22} /></button>
           </div>
         </div>
@@ -137,7 +142,7 @@ export default function Header({ lang, dict }: { lang: string; dict: Dict }) {
       {menu && (
         <div className="sheet" role="dialog" aria-modal="true" aria-label={dict.menu}>
           <div className="sheet__top">
-            <img src="/logo-black.png" alt="MegaEvolution" width={142} height={21} />
+            <img className="logo--light" src="/logo-yellow.png" alt="MegaEvolution" width={142} height={21} /><img className="logo--dark" src="/logo-yellow-dark.png" alt="" aria-hidden="true" width={142} height={21} />
             <button className="hdr__icon" onClick={() => setMenu(false)} aria-label={dict.close}><Icon name="close" size={22} /></button>
           </div>
           <nav className="sheet__nav" aria-label="Main" onClick={() => setMenu(false)}>

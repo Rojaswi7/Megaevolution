@@ -4,40 +4,16 @@
    which load after the layout's CSS. Change a size, colour or box here, not per page.
 
    Type      title (h1) · section (h2) · card (h3) · label (small caps) · lede · body
-   Buttons   one shape; sizes sm 36 · md 44 · lg 50; looks: lime · navy · outline · white
-   Boxes     card (white, hairline) · tint (grey) · panel (navy or lime, large blocks only)
+   Buttons   one shape; sizes sm 36 · md 44 · lg 50; looks: yellow · dark · outline · white
+   Boxes     card (hairline) · tint (grey) · panel (yellow band for the closing call to action)
    Radius    tile 14 · card 20 · panel 28
-   Spacing   page header 8 / 32 · sections --sec-gap apart
-   Palette   navy · inner navy · lime · grey · white (+ ok / warn / bad for status only)
+   Spacing   like Wise: one idea per section, sections --sec-gap apart (112px on desktop)
+   Palette   light: white + yellow, navy as ink · dark: black + yellow (tokens in tokens.css)
    ===================================================================================== */
-
-:root {
-  --fs-title: clamp(30px, 3.4vw, 44px);
-  --fs-section: clamp(22px, 2.1vw, 28px);
-  --fs-card: 17px;
-  --fs-label: 11px;
-  --fs-lede: 16px;
-  --fs-body: 15px;
-  --r-tile: 14px;
-  --r-card: 20px;
-  --r-panel: 28px;
-  --sec-gap: clamp(28px, 3vw, 44px);
-  --hdr-gap: clamp(20px, 2.4vw, 32px);
-  /* placeholder tones stay inside the palette: navy, lime, greys, lime tint */
-  --t2: #edeff5; --t3: #e2e4ee; --t4: #ffffff; --t6: #d9dce8; --t7: #e7f6bd;
-  /* the old type tokens point at the same roles */
-  --fs-h1: var(--fs-title);
-  --fs-h2: var(--fs-section);
-  --fs-h3l: 20px;
-  --fs-h3: var(--fs-card);
-  --fs-h4: var(--fs-card);
-  --fs-k: var(--fs-label);
-  --fs-lede: 16px;
-}
 
 /* ---------- type roles ---------- */
 html:not(#z) :is(main h1:not(.sr):not(.wa-h1), .h1:not(h2):not(h3), .cs2h__h, .th2-hero__h, .tp-hero__h, .ve2-hero__h, .cp-hero__h) {
-  font-family: var(--sans); font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; max-width: none;
+  font-family: var(--sans); font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; max-width: none;
 }
 html:not(#z) :is(.h2, h2.h1, .shead__title, .th2-h, .tl2-h, .ve2-h, .cp-h, .cr-h, h2.h3) {
   font-family: var(--sans); font-size: var(--fs-section); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15;
@@ -49,24 +25,24 @@ html:not(#z) :is(.h3:not(h2), .cs2c__h, .tp-steps h3, .tp-feats h3, .ve2-steps h
 /* the italic second half of a heading: same size, serif, inline */
 html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 html:not(#z) .eyebrow { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
-html:not(#z) .lede { font-size: var(--fs-lede); line-height: 1.55; }
+html:not(#z) .lede { font-size: var(--fs-lede); line-height: 1.55; max-width: 56ch; }
 
 /* ---------- buttons ---------- */
 html:not(#z) .btn {
   --h: 44px;
   min-height: var(--h); height: var(--h); padding: 0 20px; gap: 8px;
   border-radius: 999px; font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: -0.005em; line-height: 1;
-  background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--ink);
+  background: var(--btn-primary-bg); color: var(--btn-primary-text); box-shadow: none;
 }
-html:not(#z) .btn:hover { background: var(--accent-press); }
+html:not(#z) .btn:hover { background: var(--btn-primary-hover); }
 html:not(#z) .btn--sm { --h: 36px; padding: 0 14px; font-size: 13px; gap: 6px; }
 html:not(#z) .btn--lg { --h: 50px; padding: 0 26px; font-size: 15px; }
 html:not(#z) .btn--block { width: 100%; }
-html:not(#z) .btn--dark { background: var(--dark); color: #fff; box-shadow: none; }
-html:not(#z) .btn--dark:hover { background: var(--dark-2); }
+html:not(#z) .btn--dark { background: var(--btn-secondary-bg); color: var(--btn-secondary-text); box-shadow: none; }
+html:not(#z) .btn--dark:hover { background: var(--btn-secondary-hover); }
 html:not(#z) .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
 html:not(#z) .btn--ghost:hover { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); }
-html:not(#z) .btn--white { background: #fff; color: var(--navy); box-shadow: none; }
+html:not(#z) .btn--white { background: var(--surface); color: var(--ink); box-shadow: none; }
 html:not(#z) :is(.on-dark, .slab) .btn:not(.btn--ghost):not(.btn--white):not(.btn--dark) { box-shadow: none; }
 html:not(#z) :is(.on-dark, .slab) .btn--ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4); }
 html:not(#z) :is(.on-dark, .slab) .btn--ghost:hover { background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1.5px #fff; }
@@ -91,20 +67,20 @@ html:not(#z) .cp-hero__ph { border-radius: var(--r-card); }
 /* ---------- checkboxes and radios ---------- */
 html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr):not([hidden]) {
   appearance: none; -webkit-appearance: none; flex: none; display: inline-grid; place-content: center;
-  width: 18px; height: 18px; margin: 0; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  width: 18px; height: 18px; margin: 0; border-radius: 5px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-strong);
   cursor: pointer; transition: background 0.12s, box-shadow 0.12s; vertical-align: -3px;
 }
 html:not(#z) input[type='radio']:not(.sr) { border-radius: 50%; }
 html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr):hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
-html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr):checked { background: var(--navy); box-shadow: none; }
-html:not(#z) input[type='checkbox']:not(.sr)::before { content: ''; width: 10px; height: 10px; background: #fff; clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); transform: scale(0); transition: transform 0.12s; }
+html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr):checked { background: var(--dark); box-shadow: none; }
+html:not(#z) input[type='checkbox']:not(.sr)::before { content: ''; width: 10px; height: 10px; background: var(--surface); clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); transform: scale(0); transition: transform 0.12s; }
 html:not(#z) input[type='checkbox']:not(.sr):checked::before { transform: scale(1); }
-html:not(#z) input[type='radio']:not(.sr)::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform 0.12s; }
+html:not(#z) input[type='radio']:not(.sr)::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--surface); transform: scale(0); transition: transform 0.12s; }
 html:not(#z) input[type='radio']:not(.sr):checked::before { transform: scale(1); }
 html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr):focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; }
 /* the rate card's drawn checkbox matches */
 html:not(#z) .cr-pkg__box { width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
-html:not(#z) .cr-pkg.is-on .cr-pkg__box { background: var(--navy); color: #fff; box-shadow: none; }
+html:not(#z) .cr-pkg.is-on .cr-pkg__box { background: var(--dark); color: #fff; box-shadow: none; }
 
 /* ---------- page headers: light, no box, on every page ---------- */
 html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat, .phero) {
@@ -115,10 +91,10 @@ html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .
 html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) :is(.crumbs [aria-current], .chip) { color: var(--ink); }
 html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) .chip { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) .btn--ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
-html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) .btn:not(.btn--ghost):not(.btn--white):not(.btn--dark) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) .btn:not(.btn--ghost):not(.btn--white):not(.btn--dark) { box-shadow: none; }
 /* dark pieces inside a light header (visual mocks) keep their own light-on-dark colours */
 html:not(#z) :is(.mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, header.cs-sec .cs-feat) :is(.inner, .card--inner, .pr-glance, .cai-chat, .hc-answer, [class*='--dark'], .on-dark, .slab, .mh-stats > div:not(:first-child), .ag-mgr, .ct-ai, .ct-builder__hero, .cs-feat__stats li:not(:first-child)) {
-  --on-dark: #fff; --on-dark-2: rgba(255, 255, 255, 0.74); --accent-on-dark: var(--lime); --on-dark-line: rgba(255, 255, 255, 0.16); color: #fff;
+  --on-dark: #fff; --on-dark-2: rgba(255, 255, 255, 0.74); --accent-on-dark: var(--accent); --on-dark-line: rgba(255, 255, 255, 0.16); color: #fff;
 }
 
 /* ---------- section rhythm ---------- */
@@ -179,14 +155,14 @@ html:not(#z) :is(.slab.studio2, .tq.on-dark, .band.ai) {
   background: transparent; color: var(--ink); border-radius: 0; padding-inline: 0; box-shadow: none;
 }
 html:not(#z) :is(.slab.studio2, .tq.on-dark, .band.ai) .btn--ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
-html:not(#z) :is(.slab.studio2, .tq.on-dark, .band.ai) .btn:not(.btn--ghost):not(.btn--white):not(.btn--dark) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+html:not(#z) :is(.slab.studio2, .tq.on-dark, .band.ai) .btn:not(.btn--ghost):not(.btn--white):not(.btn--dark) { box-shadow: none; }
 html:not(#z) :is(.slab.studio2, .tq.on-dark, .band.ai) .tlink { color: var(--ink); }
-html:not(#z) :is(.slab.studio2, .band.ai) :is(.ba, .ba__frame, .inner, [class*='--dark'], .ai__chat, .ai__q) { --on-dark: #fff; --on-dark-2: rgba(255, 255, 255, 0.74); --accent-on-dark: var(--lime); }
+html:not(#z) :is(.slab.studio2, .band.ai) :is(.ba, .ba__frame, .inner, [class*='--dark'], .ai__chat, .ai__q) { --on-dark: #fff; --on-dark-2: rgba(255, 255, 255, 0.74); --accent-on-dark: var(--accent); }
 
 /* closing panels: one compact size */
 html:not(#z) :is(.slab.final, .slab.ag-talk, .slab.cr-help, .slab.ct-news, .mh-more, .pr-ent, .cs2-next) { padding: clamp(22px, 2.6vw, 32px) clamp(22px, 3vw, 40px); }
 html:not(#z) .slab.final :is(h2, .h1, .h2) { font-size: var(--fs-section); }
-html:not(#z) .studio2__prices li:not(:last-child), html:not(#z) .tq .tq__cat { --on-dark: #fff; --on-dark-2: rgba(255, 255, 255, 0.74); --accent-on-dark: var(--lime); color: #fff; }
+html:not(#z) .studio2__prices li:not(:last-child), html:not(#z) .tq .tq__cat { --on-dark: #fff; --on-dark-2: rgba(255, 255, 255, 0.74); --accent-on-dark: var(--accent); color: #fff; }
 html:not(#z) .hc-topic .hc-topic__ico { background: var(--surface-2); color: var(--ink); }
 /* every heading inside a card is a card title */
 html:not(#z) :is(.card, .wcard, .ct-card, .ed-job, .tl-plan, .ve2-card, .bh-kpi, .hc-ch, .ct-feat, .ag-fact, .ct-win, .pr-sub, .cs-tile, .hc-topic, .case) :is(h3, h4) {
@@ -218,7 +194,7 @@ html:not(#z) .ws__main h3:not([class$='-k']):not(:is(.mc2-stage, .wb-prev, .mc2-
 html:not(#z) :is(.wb2-seg, .bw-seg, .pf-seg, .ag-viewseg, .ag-stagepick, .bo-filter) button {
   height: 34px; min-height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
 }
-html:not(#z) :is(.wb2-seg, .bw-seg, .pf-seg, .ag-viewseg, .ag-stagepick, .bo-filter) button:is([aria-pressed='true'], .is-on, [aria-selected='true']) { background: var(--navy); color: #fff; }
+html:not(#z) :is(.wb2-seg, .bw-seg, .pf-seg, .ag-viewseg, .ag-stagepick, .bo-filter) button:is([aria-pressed='true'], .is-on, [aria-selected='true']) { background: var(--dark); color: #fff; }
 /* choice chips */
 html:not(#z) :is(.pf-chips, .cr2-chips) button { height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 500; }
 /* form fields: 44px, 12px corners; compact inline selects 34px */
@@ -247,10 +223,10 @@ html:not(#z) .ws .ws__group button svg { color: var(--ink-3); }
 html:not(#z) .ws .ws__group button:hover { background: var(--surface-2); color: var(--ink); }
 html:not(#z) .ws .ws__group button:hover svg { color: var(--ink); }
 html:not(#z) .ws .ws__group button.is-on { background: var(--surface-2); color: var(--ink); }
-html:not(#z) .ws .ws__group button.is-on::before { background: var(--navy); }
+html:not(#z) .ws .ws__group button.is-on::before { background: var(--dark); }
 html:not(#z) .ws .ws__group button.is-on svg { color: var(--ink); }
 html:not(#z) .ws .ws__group button em { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-html:not(#z) .ws .ws__group button.is-on em { background: var(--navy); color: #fff; box-shadow: none; }
+html:not(#z) .ws .ws__group button.is-on em { background: var(--dark); color: #fff; box-shadow: none; }
 html:not(#z) .ws .ws__help a { color: var(--ink); }
 html:not(#z) .ws .ws__sidefoot, html:not(#z) .ws .ws__sidefoot :is(a, button) { color: var(--ink-3); }
 html:not(#z) .ws .ws__sidefoot :is(a, button):hover { color: var(--ink); }
@@ -264,14 +240,14 @@ html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) {
 html:not(#z) .ws .bh-hero::after { display: none; }
 html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) :is(h2, h3, b, strong, dd) { color: var(--ink); }
 html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) .it { color: var(--ink); }
-html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) .btn:not(.btn--ghost):not(.btn--dark):not(.btn--white) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) .btn:not(.btn--ghost):not(.btn--dark):not(.btn--white) { box-shadow: none; }
 html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) .btn--ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
 html:not(#z) .ws :is(.bh-hero, .bw-head, .bo-head, .wb2-band, .pf-hero) .tlink { color: var(--ink); }
 /* the head's number tiles become white cards; the one that needs you gets a lime tint */
 html:not(#z) .ws :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats) > div { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-tile); }
 html:not(#z) .ws :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats) > div :is(dd, b) { font-family: var(--sans); font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
 html:not(#z) .ws :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats) > div :is(dt, small, span:not(.money):not(.money *)) { color: var(--ink-3); }
-html:not(#z) .ws :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats, .mc2-portal__kpis, .mc2-share) > .is-hot { background: var(--t7); box-shadow: inset 0 0 0 1px rgba(14, 13, 57, 0.08); }
+html:not(#z) .ws :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats, .mc2-portal__kpis, .mc2-share) > .is-hot { background: var(--t7); box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.08); }
 /* home quick actions: white cards */
 html:not(#z) .ws .bh-quick > * { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 html:not(#z) .ws .bh-quick > * small { color: var(--ink-3); }
@@ -284,11 +260,175 @@ html:not(#z) .ws .pf-hero__done { background: var(--surface); box-shadow: inset 
 html:not(#z) .ws .bh-kpi--spend { --on-dark: var(--ink); --on-dark-2: var(--ink-3); --accent-on-dark: var(--ink); background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 html:not(#z) .ws .bh-kpi--spend :is(b, strong, .num) { color: var(--ink); }
 html:not(#z) .ws .bh-kpi--spend .bh-kpi__bar { background: var(--grey); }
-html:not(#z) .ws .bh-kpi--spend .bh-kpi__bar i { background: var(--navy); }
-html:not(#z) .ws .bh-kpi--spend .bh-kpi__bar i:nth-child(2) { background: var(--accent); }
+html:not(#z) .ws .bh-kpi--spend .bh-kpi__bar i { background: var(--dark); }
+html:not(#z) .ws .bh-kpi--spend .bh-kpi__bar i:nth-child(2) { background: var(--accent); color: var(--accent-ink); }
 html:not(#z) .ws .bh-kpi--spend .bh-kpi__bar i:nth-child(3) { background: var(--ink-3); }
 /* preview notice: a quiet card, not a lime bar */
 html:not(#z) .ws__signin { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-card); }
 html:not(#z) .ws .pf-ring { background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--grey) 0); }
 html:not(#z) .ws .pf-ring b { background: var(--surface); color: var(--ink); }
 html:not(#z) .ws :is(.wb2-band, .bw-head, .bo-head, .pf-hero)::after, html:not(#z) .ws :is(.wb2-band, .bw-head, .bo-head, .pf-hero)::before { display: none; }
+
+/* =====================================================================================
+   Theme, 28 Nov 2026: white + yellow (light) · black + yellow (dark). Structure like Wise:
+   a light header and footer, one idea per section, the same generous gap between sections.
+   ===================================================================================== */
+/* no frame: the page itself is white */
+:root { --frame: 0px; }
+html:not(#z)::after { display: none; }
+html:not(#z) body { background: var(--page); color: var(--ink); }
+
+/* logos follow the mode */
+html:not(#z) .logo--dark { display: none; }
+html:not(#z)[data-mode='dark'] .logo--light { display: none; }
+html:not(#z)[data-mode='dark'] .logo--dark { display: block; }
+
+/* header: light, text in ink */
+html:not(#z) .hdr {
+  --on-dark: var(--ink); --on-dark-2: var(--ink-2); --accent-on-dark: var(--ink); --on-dark-line: var(--line);
+  background: var(--page); color: var(--ink); padding-top: 0;
+}
+html:not(#z) .hdr :focus-visible { outline-color: var(--ink); }
+html:not(#z) :is(.hdr__nav a, .hdr__morenav summary) { color: var(--ink-2); }
+html:not(#z) :is(.hdr__nav a:hover, .hdr__morenav summary:hover, .hdr__morenav[open] summary) { color: var(--ink); background: var(--surface-2); }
+html:not(#z) .hdr__nav a[aria-current='page'] { color: var(--ink); background: var(--surface-2); box-shadow: none; }
+html:not(#z) :is(.hdr__search, .hdr__loc summary, .hdr__mode) { width: 42px; height: 42px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); cursor: pointer; }
+html:not(#z) :is(.hdr__search:hover, .hdr__loc summary:hover, .hdr__loc[open] summary, .hdr__mode:hover) { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+html:not(#z) :is(.hdr__tool, .hdr__icon, .hdr__login) { color: var(--ink); }
+html:not(#z) :is(.hdr__tool:hover, .hdr__icon:hover, .hdr .sel select:hover) { background: var(--surface-2); }
+html:not(#z) .hdr .sel select { color: var(--ink); }
+html:not(#z) .hdr .kbd { background: var(--surface-2); color: var(--ink); }
+html:not(#z) .hdr__icon i { box-shadow: 0 0 0 1.5px var(--page); }
+html:not(#z) .hdr .btn:hover { background: var(--accent-press); }
+
+/* footer: a light tinted band */
+html:not(#z) .ftr {
+  --on-dark: var(--ink); --on-dark-2: var(--ink-2); --accent-on-dark: var(--ink-3); --on-dark-line: var(--line);
+  background: var(--surface-2); color: var(--ink); margin-top: var(--sec-gap);
+}
+html:not(#z) .ftr a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+html:not(#z) .ftr :is(input, .input) { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+html:not(#z) .ftr :is(input, .input)::placeholder { color: var(--ink-3); }
+
+/* section rhythm, like Wise: every section is --sec-gap from the next */
+html:not(#z) :is(.sec, .sec--tight) { padding-block: calc(var(--sec-gap) / 2); }
+html:not(#z) .sec + .sec { padding-top: calc(var(--sec-gap) / 2); }
+html:not(#z) :is(.shead, .ag3-head, .ve2-head, .th2-head, .tp-head, .cp-sechead) { margin-bottom: clamp(22px, 2.8vw, 40px); }
+html:not(#z) .eyebrow { color: var(--ink-3); }
+
+/* closing call to action: one yellow band */
+html:not(#z) :is(.slab.final, .slab.ag-talk, .slab.cr-help, .slab.ct-news, .mh-more, .pr-ent, .cs2-next, .ag3-contact__copy) {
+  --on-dark: var(--accent-ink); --on-dark-2: color-mix(in srgb, var(--accent-ink) 78%, transparent); --accent-on-dark: var(--accent-ink); --on-dark-line: color-mix(in srgb, var(--accent-ink) 18%, transparent);
+  background: var(--accent); color: var(--accent-ink);
+}
+html:not(#z) :is(.slab.final, .slab.ag-talk, .slab.cr-help, .slab.ct-news, .mh-more, .pr-ent, .cs2-next, .ag3-contact__copy) :is(h2, h3, b, strong, .it, .eyebrow, .tlink, li > b, [class$='__k']) { color: var(--accent-ink); }
+html:not(#z) :is(.slab.final, .slab.ag-talk, .slab.cr-help, .slab.ct-news, .mh-more, .pr-ent, .cs2-next, .ag3-contact__copy) :is(p, small, li, li > span, .lede) { color: color-mix(in srgb, var(--accent-ink) 78%, transparent); }
+html:not(#z) :is(.slab.final, .slab.ag-talk, .slab.cr-help, .slab.ct-news, .mh-more, .pr-ent, .cs2-next) .btn:not(.btn--ghost) { background: var(--accent-ink); color: #fff; }
+html:not(#z) :is(.slab.final, .slab.ag-talk, .slab.cr-help, .slab.ct-news, .mh-more, .pr-ent, .cs2-next) .btn--ghost { color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent-ink) 45%, transparent); }
+html:not(#z) :is(.slab.final, .slab.ag-talk, .slab.cr-help, .slab.ct-news, .mh-more, .pr-ent, .cs2-next) [class*='ico']:not(.tlink *):not(.btn *) { background: var(--accent-ink); color: var(--accent); }
+
+/* small selected states invert with the mode: ink fill, page-coloured text */
+html:not(#z) :is(.wb2-seg, .bw-seg, .pf-seg, .ag-viewseg, .ag-stagepick, .bo-filter) button:is([aria-pressed='true'], .is-on, [aria-selected='true']) { background: var(--ink); color: var(--page); }
+html:not(#z) .ws .ws__group button.is-on::before { background: var(--ink); }
+html:not(#z) .ws .ws__group button.is-on em { background: var(--ink); color: var(--page); }
+html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr):checked { background: var(--ink); }
+html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr)::before { background: var(--page); }
+html:not(#z) :is(input[type='checkbox'], input[type='radio']):not(.sr) { background: var(--surface); }
+html:not(#z) .cr-pkg.is-on .cr-pkg__box { background: var(--ink); color: var(--page); }
+
+/* ---------- dark mode only ---------- */
+html:not(#z)[data-mode='dark'] .btn--white { background: #fff; color: #0e0e10; }
+/* highlighted cards read as highlighted on black */
+html:not(#z)[data-mode='dark'] :is(.tl-plan--rec, .ve2-card--dark, .ag3-vs__col--us, .bo-plan, .cr2-aicard, .ct-feat--dark, .pr-glance) { box-shadow: inset 0 0 0 1.5px var(--accent); }
+/* logo strips drawn dark on light become light on dark */
+html:not(#z)[data-mode='dark'] .ag3-logos img { filter: brightness(0) invert(1); opacity: 0.7; }
+html:not(#z) .ftr :is(.ftr__line span, .ftr__line b, h2, h3, b, strong) { color: var(--ink); }
+html:not(#z) .ftr h3 { color: var(--ink-3); }
+html:not(#z) :is(.slab, .on-dark, [class*='--dark'], .tq__card):not(.hero3, .mh-hero, .pr-hero, .cai-hero, .hc-hero, .ct-hero, .ag-mhero, .ct-mcn__head, .studio2, .tq, .ai) .eyebrow { color: var(--accent-on-dark); }
+
+/* anything filled with the accent carries on-accent text, in both modes */
+html:not(#z) :is(.cai-app, .is-url, .hc-ch--lime, .band--accent:not(.ai), .ct-feat--accent, .cs-tile--accent, .pr-glance__free, .split__card--accent, .bo-req, .cr2-improve, .is-accent, .bf__match) {
+  --ink: var(--accent-ink); --ink-2: color-mix(in srgb, var(--accent-ink) 82%, transparent); --ink-3: color-mix(in srgb, var(--accent-ink) 70%, transparent);
+  --line: color-mix(in srgb, var(--accent-ink) 16%, transparent); --line-strong: color-mix(in srgb, var(--accent-ink) 36%, transparent);
+  color: var(--accent-ink);
+}
+/* selected chips invert with the mode */
+html:not(#z) .chip:is(.is-on, [aria-pressed='true'], [aria-current='true']) { background: var(--ink); color: var(--page); box-shadow: none; }
+html:not(#z) .cs-story--result :is(.cs-story__k, p) { color: var(--ink-2); }
+/* "needs you" tints keep readable text in both modes */
+html:not(#z) :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats, .mc2-portal__kpis, .mc2-share) > .is-hot, html:not(#z) :is(.bw-li, .bw-co__row).is-hot { color: var(--ink); }
+html:not(#z) :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats, .mc2-portal__kpis, .mc2-share) > .is-hot :is(b, dd, .num, strong) { color: var(--ink); }
+html:not(#z) :is(.bo-head__stats, .bw-head__stats, .wb2-band__stats, .mc2-portal__kpis, .mc2-share) > .is-hot :is(small, span, dt) { color: var(--ink-2); }
+html:not(#z) :is(.bw-li, .bw-co__row).is-hot :is(a, b, .num, .money, .bw-li__opt) { color: var(--ink); }
+html:not(#z) :is(.bw-li, .bw-co__row).is-hot small { color: var(--ink-2); }
+html:not(#z) :is(.bw-li, .bw-co__row).is-hot .btn--ghost { color: var(--ink); }
+
+/* ---------- FAQ toggle: a plus that becomes a minus, in a neutral colour ---------- */
+html:not(#z) .fq__pm { position: relative; flex: none; width: 28px; height: 28px; margin-left: auto; border-radius: 50%; background: transparent; color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--border-strong); }
+html:not(#z) .fq__pm::before, html:not(#z) .fq__pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; border-radius: 1px; background: currentColor; transform: translate(-50%, -50%); transition: transform 0.2s ease; }
+html:not(#z) .fq__pm::after { transform: translate(-50%, -50%) rotate(90deg); }
+html:not(#z) details[open] > summary .fq__pm::after { transform: translate(-50%, -50%) rotate(0deg); }
+html:not(#z) summary:hover .fq__pm { color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+
+/* trust rows wrap instead of pushing the page wider at tablet width */
+html:not(#z) .trust--row { display: flex; flex-wrap: wrap; min-width: 0; }
+html:not(#z) .trust--row li { white-space: normal; min-width: 0; }
+
+/* header: the nav never runs under the tools; Case studies folds into More when space is short */
+html:not(#z) .hdr__nav { gap: 2px; min-width: 0; }
+html:not(#z) .hdr__cases-more { display: none; }
+@media (max-width: 1599px) {
+  html:not(#z) :is(.hdr__nav a, .hdr__morenav summary) { padding: 0 10px; }
+  html:not(#z) .hdr__tools { gap: 6px; }
+}
+@media (max-width: 1340px) {
+  html:not(#z) .hdr__nav .hdr__cases { display: none; }
+  html:not(#z) .hdr__cases-more { display: flex; }
+}
+@media (max-width: 1700px) {
+  html:not(#z) .hdr__nav .hdr__cases--acct { display: none; }
+  html:not(#z) .hdr__cases-more--acct { display: flex; }
+}
+
+/* ---------- hero and header, tidied ---------- */
+html:not(#z) .hero3 { padding-block: clamp(24px, 4vw, 56px) var(--sec-gap); }
+html:not(#z) .hero3__grid { align-items: center; gap: clamp(32px, 5vw, 88px); }
+html:not(#z) .hero3 .hs__go svg { width: 18px; height: 18px; }
+html:not(#z) .hero3__alt { margin-top: var(--p-space-6); color: var(--text-subtle); }
+/* header tools: plain icon buttons, no rings */
+html:not(#z) :is(.hdr__search, .hdr__loc summary, .hdr__mode) { width: 40px; height: 40px; box-shadow: none; }
+html:not(#z) :is(.hdr__search:hover, .hdr__loc summary:hover, .hdr__loc[open] summary, .hdr__mode:hover) { background: var(--surface-raised); color: var(--text); }
+html:not(#z) .hdr__tools { gap: 2px; }
+html:not(#z) .hdr__tools > .btn { margin-left: var(--p-space-3); }
+html:not(#z) .hero3 .hs__go svg { flex: none; }
+@media (min-width: 761px) { html:not(#z) .hero3 .hs__go { padding: 0 16px; min-width: 52px; } }
+html:not(#z) .hp { box-shadow: none; background: transparent; }
+
+/* ---------- reading comfort and rhythm, benchmarked against Wise, Stripe, Linear and Notion ----------
+   Body copy 16px or more, lead 17–20px, lines of about 50–60 characters, section titles up to 48px,
+   primary button label 15–16px, title-to-content gap from one token. */
+html:not(#z) :is(main h1:not(.sr):not(.wa-h1):not(.wk-title), .h1:not(h2):not(h3)) { line-height: 1.03; }
+html:not(#z) :is(.h2, h2.h1, .shead__title) { line-height: 1.1; letter-spacing: -0.03em; }
+html:not(#z) .shead { margin-bottom: var(--hdr-gap); gap: 12px 40px; }
+html:not(#z) .shead__title { margin-top: 12px; }
+html:not(#z) .shead__note { font-size: var(--fs-body); line-height: 1.55; max-width: 40ch; color: var(--text-muted); }
+html:not(#z) .lede { line-height: 1.5; max-width: 52ch; color: var(--text-muted); }
+html:not(#z) :is(.split__card p, .fq__a, .faq__a, .hm-case__sum, .card p, .wcard p) { font-size: var(--fs-body); line-height: 1.55; }
+html:not(#z) .fq__q { font-size: var(--fs-body); }
+html:not(#z) .btn { font-size: 15px; padding: 0 22px; }
+html:not(#z) .btn--lg { font-size: 16px; padding: 0 28px; }
+html:not(#z) .btn--sm { font-size: 13.5px; padding: 0 16px; }
+html:not(#z) .tlink { font-size: 15px; }
+@media (min-width: 761px) { html:not(#z) .hero3 .hs__go { padding: 0 16px; } }
+html:not(#z) .hero3 { padding-block: clamp(24px, 4vw, 56px) var(--hdr-gap); }
+html:not(#z) .hero3 .h1 { font-size: clamp(36px, 4.2vw, 56px); }
+html:not(#z) .hero3 .h1 .it { display: block; }
+@media (min-width: 1021px) { html:not(#z) .hero3__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); } }
+html:not(#z) :is(.hm-studio__copy, .hm-ai__copy) .h2 .it { display: block; }
+
+/* the header is as wide as the content (1248px at most), so the nav is sized for that, not for the viewport */
+html:not(#z) :is(.hdr__nav a, .hdr__morenav summary) { padding: 0 9px; font-size: 14.5px; }
+html:not(#z) .hdr__tools > .btn { padding: 0 16px; font-size: 14px; margin-left: var(--p-space-2); }
+html:not(#z) .hdr__nav .hdr__cases--acct { display: none; }
+html:not(#z) .hdr__cases-more--acct { display: flex; }
+html:not(#z) .hdr__nav .hdr__ao { display: none; }

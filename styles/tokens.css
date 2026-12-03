@@ -1,0 +1,257 @@
+/* =====================================================================================
+   MegaEvolution design tokens — the only file that holds raw values.
+
+   Layer 1  primitives   raw colours, spacing, type sizes, radii, shadows   (--p-*)
+   Layer 2  semantic     what a value is for: surface, text, border, accent  (no prefix)
+
+   Components read semantic tokens only. Primitives are for rare exceptions.
+   Light mode is the default; dark mode is `data-mode="dark"` on <html> (or on any
+   element, which is how /theme shows both side by side).
+   The set is fixed: one primary button, one secondary button, one input, one card
+   shadow, one modal shadow. Do not add one-off colours or shadows in page CSS.
+   Every token and component is shown on /theme.
+   ===================================================================================== */
+
+/* ---------- layer 1: primitives ---------- */
+:root {
+  /* yellow */
+  --p-yellow-100: #fff4c7;
+  --p-yellow-400: #ffdc5a;
+  --p-yellow-500: #ffd12e; /* the brand yellow */
+  --p-yellow-600: #f2c200;
+  --p-yellow-800: #8a6500;
+  --p-yellow-900: #3a3000;
+  /* navy (light-mode ink) */
+  --p-navy-900: #0e0d39;
+  --p-navy-800: #1b1a50;
+  --p-navy-600: #45446b;
+  --p-navy-500: #5f5e7e;
+  /* neutrals, light */
+  --p-white: #ffffff;
+  --p-grey-50: #f4f5f9;
+  --p-grey-100: #e9eaf1;
+  --p-grey-200: #dfe1ea;
+  /* neutrals, dark */
+  --p-black: #000000;
+  --p-ink-950: #0e0e10;
+  --p-ink-900: #1b1b1f;
+  --p-ink-800: #27272c;
+  --p-ink-700: #32323a;
+  --p-ink-600: #3a3a42;
+  --p-ink-300: #a3a3ad;
+  --p-ink-200: #c4c4cc;
+  /* status */
+  --p-green-700: #17794a; --p-green-800: #0c5c36; --p-green-100: #dcf3e5; --p-green-300: #5fd39a; --p-green-200: #7fe0ab; --p-green-950: #0f2e1f;
+  --p-amber-700: #9a5b00; --p-amber-800: #6b4300; --p-amber-100: #ffe9bd; --p-amber-300: #f0b955; --p-amber-200: #ffcf70; --p-amber-950: #3a2a06;
+  --p-red-700: #b3261e; --p-red-800: #8c1d18; --p-red-100: #fbdcd9; --p-red-300: #ff8f85; --p-red-200: #ffa39a; --p-red-950: #3b1513;
+  --p-violet-800: #3a2f8f; --p-violet-100: #e9e7fb; --p-violet-200: #b9b3ff; --p-violet-950: #1f1d3d;
+
+  /* spacing scale (4px base) */
+  --p-space-1: 4px;
+  --p-space-2: 8px;
+  --p-space-3: 12px;
+  --p-space-4: 16px;
+  --p-space-5: 20px;
+  --p-space-6: 24px;
+  --p-space-8: 32px;
+  --p-space-10: 40px;
+  --p-space-14: 56px;
+  --p-space-20: 80px;
+  --p-space-28: 112px;
+  --p-space-36: 144px;
+
+  /* type sizes */
+  --p-text-11: 11px;
+  --p-text-13: 13px;
+  --p-text-14: 14px;
+  --p-text-15: 15px;
+  --p-text-16: 16px;
+  --p-text-18: 18px;
+  --p-text-20: 20px;
+  --p-text-26: 26px;
+  --p-text-34: 34px;
+  --p-text-40: 40px;
+  --p-text-48: 48px;
+  --p-text-60: 60px;
+  --p-text-64: 64px;
+
+  /* radii */
+  --p-radius-6: 6px;
+  --p-radius-10: 10px;
+  --p-radius-14: 14px;
+  --p-radius-20: 20px;
+  --p-radius-28: 28px;
+  --p-radius-pill: 999px;
+
+  /* shadows */
+  --p-shadow-1: 0 1px 2px rgb(14 13 57 / 0.06), 0 8px 24px rgb(14 13 57 / 0.08);
+  --p-shadow-2: 0 24px 64px rgb(14 13 57 / 0.24);
+  --p-shadow-1-dark: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.5);
+  --p-shadow-2-dark: 0 24px 64px rgb(0 0 0 / 0.7);
+
+  /* fonts and layout */
+  --sans: var(--font-sans), 'Poppins', system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Hiragino Sans', 'Noto Sans KR', 'Noto Sans JP', sans-serif;
+  --serif: var(--font-serif), 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --gutter: clamp(16px, 4vw, 40px);
+  --max: 1280px;
+  --hdr: 68px;
+}
+
+/* ---------- layer 2: semantic, light mode (white + yellow, navy as ink) ---------- */
+:root,
+[data-mode='light'] {
+  --bg: var(--p-white);                 /* the page */
+  --surface: var(--p-white);            /* sections and cards */
+  --surface-raised: var(--p-grey-50);   /* tinted blocks, footer, table heads */
+  --text: var(--p-navy-900);
+  --text-muted: var(--p-navy-600);      /* body copy — 8.6:1 on white */
+  --text-subtle: var(--p-navy-500);     /* captions — 5.6:1 on white */
+  --border: rgb(14 13 57 / 0.12);
+  --border-strong: rgb(14 13 57 / 0.28);
+  --accent: var(--p-yellow-500);
+  --accent-hover: var(--p-yellow-600);
+  --accent-soft: var(--p-yellow-100);
+  --on-accent: var(--p-navy-900);       /* text on yellow — 13:1 */
+  --accent-text: var(--p-yellow-800);   /* only where an accent must be text on white — 5.2:1 */
+
+  --btn-primary-bg: var(--accent);
+  --btn-primary-text: var(--on-accent);
+  --btn-primary-hover: var(--accent-hover);
+  --btn-secondary-bg: var(--p-navy-900);
+  --btn-secondary-text: var(--p-white);
+  --btn-secondary-hover: var(--p-navy-800);
+
+  --input-bg: var(--p-white);
+  --input-border: var(--border-strong);
+  --input-text: var(--text);
+  --focus-ring: var(--p-navy-900);
+
+  --shadow-card: var(--p-shadow-1);
+  --shadow-modal: var(--p-shadow-2);
+
+  --ok: var(--p-green-700);   --ok-bg: var(--p-green-100);   --ok-ink: var(--p-green-800);
+  --warn: var(--p-amber-700); --warn-bg: var(--p-amber-100); --warn-ink: var(--p-amber-800);
+  --bad: var(--p-red-700);    --bad-bg: var(--p-red-100);    --bad-ink: var(--p-red-800);
+  --info-bg: var(--p-violet-100); --info-ink: var(--p-violet-800);
+
+  /* the one highlighted block allowed per page (navy in light mode) */
+  --highlight-bg: var(--p-navy-900);
+  --highlight-bg-2: var(--p-navy-800);
+
+  /* channels for translucent tints and scrims */
+  --ink-rgb: 14 13 57;
+  --shadow-rgb: 14 13 57;
+
+  /* flat tones for media placeholders */
+  --t0: var(--p-navy-900); --t0i: var(--p-yellow-500);
+  --t1: var(--p-yellow-500); --t1i: var(--p-navy-900);
+  --t2: var(--p-grey-50); --t2i: var(--text);
+  --t3: var(--p-grey-100); --t3i: var(--text);
+  --t4: var(--p-white); --t4i: var(--text);
+  --t5: var(--p-navy-800); --t5i: var(--p-white);
+  --t6: var(--p-grey-200); --t6i: var(--text);
+  --t7: var(--p-yellow-100); --t7i: var(--p-navy-900);
+  color-scheme: light;
+}
+
+/* ---------- layer 2: semantic, dark mode (black + yellow) ---------- */
+[data-mode='dark'] {
+  --bg: var(--p-black);
+  --surface: var(--p-ink-950);
+  --surface-raised: var(--p-ink-900);
+  --text: var(--p-white);
+  --text-muted: var(--p-ink-200);
+  --text-subtle: var(--p-ink-300);
+  --border: rgb(255 255 255 / 0.14);
+  --border-strong: rgb(255 255 255 / 0.32);
+  --accent-hover: var(--p-yellow-400);
+  --accent-soft: var(--p-yellow-900);
+  --on-accent: var(--p-ink-950);
+  --accent-text: var(--p-yellow-500);
+
+  --btn-secondary-bg: var(--p-white);
+  --btn-secondary-text: var(--p-ink-950);
+  --btn-secondary-hover: var(--p-ink-200);
+
+  --input-bg: var(--p-ink-950);
+  --focus-ring: var(--p-yellow-500);
+
+  --shadow-card: var(--p-shadow-1-dark);
+  --shadow-modal: var(--p-shadow-2-dark);
+
+  --ok: var(--p-green-300);   --ok-bg: var(--p-green-950);   --ok-ink: var(--p-green-200);
+  --warn: var(--p-amber-300); --warn-bg: var(--p-amber-950); --warn-ink: var(--p-amber-200);
+  --bad: var(--p-red-300);    --bad-bg: var(--p-red-950);    --bad-ink: var(--p-red-200);
+  --info-bg: var(--p-violet-950); --info-ink: var(--p-violet-200);
+
+  --highlight-bg: var(--p-ink-900);
+  --highlight-bg-2: var(--p-ink-800);
+
+  --ink-rgb: 255 255 255;
+  --shadow-rgb: 0 0 0;
+
+  --t0: var(--p-ink-800); --t0i: var(--p-yellow-500);
+  --t1i: var(--p-ink-950);
+  --t2: var(--p-ink-900); --t3: var(--p-ink-800); --t4: var(--p-ink-950); --t5: var(--p-ink-700); --t6: var(--p-ink-600);
+  --t7: var(--p-yellow-900); --t7i: var(--p-white);
+  color-scheme: dark;
+}
+
+/* ---------- layer 2: type, radius and spacing roles (same in both modes) ---------- */
+:root {
+  --fs-title: clamp(36px, 4.8vw, var(--p-text-64));
+  --fs-section: clamp(28px, 3.4vw, var(--p-text-48));
+  --fs-card-lg: var(--p-text-20);
+  --fs-card: var(--p-text-18);
+  --fs-lede: clamp(17px, 1.4vw, var(--p-text-20));
+  --fs-body: var(--p-text-16);
+  --fs-small: var(--p-text-14);
+  --fs-label: var(--p-text-11);
+
+  --r-control: var(--p-radius-10);  /* inputs, table cells, small tiles */
+  --r-tile: var(--p-radius-14);
+  --r-card: var(--p-radius-20);
+  --r-panel: var(--p-radius-28);
+  --r-pill: var(--p-radius-pill);
+
+  --sec-gap: clamp(64px, 9vw, var(--p-space-36)); /* between sections */
+  --hdr-gap: clamp(var(--p-space-8), 4.4vw, 64px);    /* section title to content */
+  --card-pad: clamp(var(--p-space-6), 2.4vw, var(--p-space-8));  /* inside cards */
+  --stack: var(--p-space-4);                                     /* between items in a card */
+}
+
+/* ---------- old names, kept so the existing stylesheets keep working ----------
+   New code must not use these. Each one points at a semantic token. */
+:root,
+[data-mode] {
+  --navy: var(--p-navy-900);
+  --yellow: var(--p-yellow-500);
+  --lime: var(--accent);
+  --page: var(--bg);
+  --grey: var(--surface-raised);
+  --surface-2: var(--surface-raised);
+  --dark: var(--highlight-bg);
+  --dark-2: var(--highlight-bg-2);
+  --inner: var(--highlight-bg-2);
+  --ink: var(--text);
+  --ink-2: var(--text-muted);
+  --ink-3: var(--text-subtle);
+  --line: var(--border);
+  --line-strong: var(--border-strong);
+  --accent-ink: var(--on-accent);
+  --accent-press: var(--accent-hover);
+  --on-dark: #ffffff;
+  --on-dark-2: rgba(255, 255, 255, 0.74);
+  --on-dark-line: rgba(255, 255, 255, 0.16);
+  --accent-on-dark: var(--accent);
+  --fs-h1: var(--fs-title);
+  --fs-h2: var(--fs-section);
+  --fs-h3l: var(--fs-card-lg);
+  --fs-h3: var(--fs-card);
+  --fs-h4: var(--fs-card);
+  --fs-k: var(--fs-label);
+  --r-s: var(--p-radius-10);
+  --r-m: 16px;
+  --r-l: 24px;
+  --r-xl: 32px;
+}
