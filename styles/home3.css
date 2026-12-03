@@ -172,3 +172,7 @@ html:not(#z) .hm-brief__chips .chip { min-height: 32px; height: 32px; padding: 0
   .hw__tile { border-radius: var(--r-tile); }
   .hw__cap { left: 6px; bottom: 6px; height: 22px; padding: 0 7px; font-size: 10px; }
 }
+
+/* ---------- merged blocks: logos sit in the hero, client quotes sit under the cases ---------- */
+.hero3__logos { margin-top: var(--hdr-gap); }
+.hm-sub { margin: var(--hdr-gap) 0 var(--p-space-6); font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-subtle); }

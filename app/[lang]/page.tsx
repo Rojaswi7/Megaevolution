@@ -95,14 +95,12 @@ export default async function Home({ params }: P) {
           </div>
           <ReelWall items={wall} />
         </div>
-      </section>
-
-      {/* 3 — logo strip */}
-      <section className="wrap logos" aria-label="Brands we have worked with">
-        <p className="eyebrow eyebrow--plain">Brands we’ve worked with</p>
-        <ul>
-          {CLIENT_LOGOS.map((l) => <li key={l} title={`${l} logo — TODO: real logo file`}>{l}</li>)}
-        </ul>
+        <div className="wrap logos hero3__logos" aria-label="Brands we have worked with">
+          <p className="eyebrow eyebrow--plain">Brands we’ve worked with</p>
+          <ul>
+            {CLIENT_LOGOS.map((l) => <li key={l} title={`${l} logo — TODO: real logo file`}>{l}</li>)}
+          </ul>
+        </div>
       </section>
 
       {/* 4 — how can we help */}
@@ -178,11 +176,7 @@ export default async function Home({ params }: P) {
         <div className="row hm-cases__cta">
           <Cta lang={lang} to="/case-studies" cta="home_all_cases" variant="dark">See all case studies</Cta>
         </div>
-      </section>
-
-      {/* 8b — testimonials */}
-      <section className="wrap sec" id="clients">
-        <SectionHead eyebrow="Clients" title="What clients say." />
+        <h3 className="hm-sub">What clients say</h3>
         <Testimonials lang={lang} />
       </section>
 
