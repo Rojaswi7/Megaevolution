@@ -6,8 +6,8 @@
    Loaded after globals.css and blocks.css, so it wins.
    ============================================================ */
 :root, [data-theme='lime'], [data-theme='purple'] {
-  --max: 1920px;
-  --gutter: clamp(16px, 3.6vw, 72px);
+  --max: 1344px;
+  --gutter: clamp(16px, 3.6vw, 48px);
 }
 
 /* ---------- header: navy, edge to edge ---------- */

@@ -403,3 +403,32 @@ html:not(#z) .hdr__tools > .btn { margin-left: var(--p-space-3); }
 html:not(#z) .hero3 .hs__go svg { flex: none; }
 @media (min-width: 761px) { html:not(#z) .hero3 .hs__go { padding: 0 16px; min-width: 52px; } }
 html:not(#z) .hp { box-shadow: none; background: transparent; }
+
+/* ---------- reading comfort and rhythm, benchmarked against Wise, Stripe, Linear and Notion ----------
+   Body copy 16px or more, lead 17–20px, lines of about 50–60 characters, section titles up to 48px,
+   primary button label 15–16px, title-to-content gap from one token. */
+html:not(#z) :is(main h1:not(.sr):not(.wa-h1):not(.wk-title), .h1:not(h2):not(h3)) { line-height: 1.03; }
+html:not(#z) :is(.h2, h2.h1, .shead__title) { line-height: 1.1; letter-spacing: -0.03em; }
+html:not(#z) .shead { margin-bottom: var(--hdr-gap); gap: 12px 40px; }
+html:not(#z) .shead__title { margin-top: 12px; }
+html:not(#z) .shead__note { font-size: var(--fs-body); line-height: 1.55; max-width: 40ch; color: var(--text-muted); }
+html:not(#z) .lede { line-height: 1.5; max-width: 52ch; color: var(--text-muted); }
+html:not(#z) :is(.split__card p, .fq__a, .faq__a, .hm-case__sum, .card p, .wcard p) { font-size: var(--fs-body); line-height: 1.55; }
+html:not(#z) .fq__q { font-size: var(--fs-body); }
+html:not(#z) .btn { font-size: 15px; padding: 0 22px; }
+html:not(#z) .btn--lg { font-size: 16px; padding: 0 28px; }
+html:not(#z) .btn--sm { font-size: 13.5px; padding: 0 16px; }
+html:not(#z) .tlink { font-size: 15px; }
+@media (min-width: 761px) { html:not(#z) .hero3 .hs__go { padding: 0 16px; } }
+html:not(#z) .hero3 { padding-block: clamp(24px, 4vw, 56px) var(--hdr-gap); }
+html:not(#z) .hero3 .h1 { font-size: clamp(36px, 4.2vw, 56px); }
+html:not(#z) .hero3 .h1 .it { display: block; }
+@media (min-width: 1021px) { html:not(#z) .hero3__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); } }
+html:not(#z) :is(.hm-studio__copy, .hm-ai__copy) .h2 .it { display: block; }
+
+/* the header is as wide as the content (1248px at most), so the nav is sized for that, not for the viewport */
+html:not(#z) :is(.hdr__nav a, .hdr__morenav summary) { padding: 0 9px; font-size: 14.5px; }
+html:not(#z) .hdr__tools > .btn { padding: 0 16px; font-size: 14px; margin-left: var(--p-space-2); }
+html:not(#z) .hdr__nav .hdr__cases--acct { display: none; }
+html:not(#z) .hdr__cases-more--acct { display: flex; }
+html:not(#z) .hdr__nav .hdr__ao { display: none; }

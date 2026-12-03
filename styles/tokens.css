@@ -58,6 +58,7 @@
   --p-space-14: 56px;
   --p-space-20: 80px;
   --p-space-28: 112px;
+  --p-space-36: 144px;
 
   /* type sizes */
   --p-text-11: 11px;
@@ -70,7 +71,9 @@
   --p-text-26: 26px;
   --p-text-34: 34px;
   --p-text-40: 40px;
+  --p-text-48: 48px;
   --p-text-60: 60px;
+  --p-text-64: 64px;
 
   /* radii */
   --p-radius-6: 6px;
@@ -196,13 +199,13 @@
 
 /* ---------- layer 2: type, radius and spacing roles (same in both modes) ---------- */
 :root {
-  --fs-title: clamp(var(--p-text-34), 4.6vw, var(--p-text-60));
-  --fs-section: clamp(var(--p-text-26), 3vw, var(--p-text-40));
+  --fs-title: clamp(36px, 4.8vw, var(--p-text-64));
+  --fs-section: clamp(28px, 3.4vw, var(--p-text-48));
   --fs-card-lg: var(--p-text-20);
   --fs-card: var(--p-text-18);
-  --fs-lede: clamp(var(--p-text-16), 1.3vw, var(--p-text-18));
-  --fs-body: var(--p-text-15);
-  --fs-small: var(--p-text-13);
+  --fs-lede: clamp(17px, 1.4vw, var(--p-text-20));
+  --fs-body: var(--p-text-16);
+  --fs-small: var(--p-text-14);
   --fs-label: var(--p-text-11);
 
   --r-control: var(--p-radius-10);  /* inputs, table cells, small tiles */
@@ -211,8 +214,8 @@
   --r-panel: var(--p-radius-28);
   --r-pill: var(--p-radius-pill);
 
-  --sec-gap: clamp(var(--p-space-14), 7.6vw, var(--p-space-28)); /* between sections */
-  --hdr-gap: clamp(var(--p-space-8), 4vw, var(--p-space-14));    /* section title to content */
+  --sec-gap: clamp(64px, 9vw, var(--p-space-36)); /* between sections */
+  --hdr-gap: clamp(var(--p-space-8), 4.4vw, 64px);    /* section title to content */
   --card-pad: clamp(var(--p-space-6), 2.4vw, var(--p-space-8));  /* inside cards */
   --stack: var(--p-space-4);                                     /* between items in a card */
 }
