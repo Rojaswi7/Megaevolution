@@ -129,6 +129,25 @@
   --shadow-card: var(--p-shadow-1);
   --shadow-modal: var(--p-shadow-2);
 
+  /* liquid glass: the material for the layer that floats above content (nav, menus, search, chips, badges).
+     Never for body copy or content cards. Recipe: translucent fill + backdrop blur and saturation +
+     a bright top edge, a faint bottom edge, a hairline ring and a soft lift. */
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-bg-strong: rgb(255 255 255 / 0.8);
+  --glass-solid: var(--p-white);                 /* used when transparency is reduced or unsupported */
+  --glass-tint: rgb(14 13 57 / 0.84);            /* dark glass: selected chips, dark buttons */
+  --glass-tint-text: var(--p-white);
+  --glass-filter: blur(28px) saturate(1.8);
+  --glass-filter-soft: blur(14px) saturate(1.6);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(14 13 57 / 0.06), 0 0 0 1px rgb(14 13 57 / 0.08);
+  --glass-tint-edge: inset 0 1px 0 rgb(255 255 255 / 0.24), inset 0 -1px 0 rgb(0 0 0 / 0.4);
+  --glass-lift: 0 24px 60px -24px rgb(14 13 57 / 0.36);
+  --glass-lift-soft: 0 10px 26px -14px rgb(14 13 57 / 0.32);
+  --glass-rim: linear-gradient(135deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.12) 32%, rgb(255 255 255 / 0.12) 68%, rgb(255 255 255 / 0.75));
+  --ambient-1: rgb(255 209 46 / 0.42);
+  --ambient-2: rgb(233 231 251 / 0.9);
+  --ambient-3: rgb(255 244 199 / 0.9);
+
   --ok: var(--p-green-700);   --ok-bg: var(--p-green-100);   --ok-ink: var(--p-green-800);
   --warn: var(--p-amber-700); --warn-bg: var(--p-amber-100); --warn-ink: var(--p-amber-800);
   --bad: var(--p-red-700);    --bad-bg: var(--p-red-100);    --bad-ink: var(--p-red-800);
@@ -178,6 +197,20 @@
 
   --shadow-card: var(--p-shadow-1-dark);
   --shadow-modal: var(--p-shadow-2-dark);
+
+  --glass-bg: rgb(34 34 40 / 0.56);
+  --glass-bg-strong: rgb(27 27 31 / 0.78);
+  --glass-solid: var(--p-ink-900);
+  --glass-tint: rgb(255 255 255 / 0.92);
+  --glass-tint-text: var(--p-ink-950);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.1);
+  --glass-tint-edge: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(0 0 0 / 0.18);
+  --glass-lift: 0 24px 60px -24px rgb(0 0 0 / 0.8);
+  --glass-lift-soft: 0 10px 26px -14px rgb(0 0 0 / 0.7);
+  --glass-rim: linear-gradient(135deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.04) 32%, rgb(255 255 255 / 0.04) 68%, rgb(255 255 255 / 0.26));
+  --ambient-1: rgb(255 209 46 / 0.2);
+  --ambient-2: rgb(58 47 143 / 0.34);
+  --ambient-3: rgb(58 48 0 / 0.6);
 
   --ok: var(--p-green-300);   --ok-bg: var(--p-green-950);   --ok-ink: var(--p-green-200);
   --warn: var(--p-amber-300); --warn-bg: var(--p-amber-950); --warn-ink: var(--p-amber-200);

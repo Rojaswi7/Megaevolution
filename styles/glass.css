@@ -1,0 +1,108 @@
+/* =====================================================================================
+   Liquid glass layer. Loaded last.
+
+   Rule (from Apple's guidance and the liquidglassdesign.com explainer): glass is the material
+   for what FLOATS ABOVE content — navigation, menus, search, filter chips, badges on media,
+   sticky bars, dialogs. Content itself (cards, copy, tables) stays solid. One or two glass
+   layers per screen; never glass on glass.
+
+   Each glass surface = translucent fill + backdrop blur and saturation + a bright top edge,
+   a faint bottom edge, a hairline ring and a soft lift. Values are tokens in tokens.css.
+   Honours "reduce transparency" and browsers without backdrop-filter (falls back to solid).
+   ===================================================================================== */
+
+:root { --hdr: 78px; }
+
+/* ---------- navigation: a floating glass bar; content scrolls beneath it ---------- */
+html:not(#z) body .hdr { position: sticky; top: 0; z-index: 60; height: var(--hdr); padding: 10px var(--gutter) 0; background: transparent; box-shadow: none; pointer-events: none; }
+html:not(#z) body .hdr__row {
+  position: relative; pointer-events: auto; height: 58px; max-width: calc(var(--max) - var(--gutter) * 2); padding: 0 10px 0 22px; border-radius: var(--r-pill);
+  background: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-edge), var(--glass-lift);
+}
+/* the rim: a thin gradient edge that reads as light catching the glass */
+html:not(#z) body :is(.hdr__row, .hs, .sticky)::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; border-radius: inherit; padding: 1.5px; background: var(--glass-rim); pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+html:not(#z) body .hdr__row > * { position: relative; z-index: 1; }
+html:not(#z) body :is(.hdr__nav a:hover, .hdr__morenav summary:hover, .hdr__morenav[open] summary, .hdr__nav a[aria-current='page']) { background: rgb(var(--ink-rgb) / 0.07); }
+html:not(#z) body :is(.hdr__search:hover, .hdr__loc summary:hover, .hdr__loc[open] summary, .hdr__mode:hover, .hdr__icon:hover, .hdr__tool:hover) { background: rgb(var(--ink-rgb) / 0.07); color: var(--text); }
+@media (max-width: 1020px) { html:not(#z) body .hdr__row { padding: 0 8px 0 18px; } }
+
+/* ---------- menus, popovers and dialogs ---------- */
+html:not(#z) body :is(.hdr__menu, .hdr__pop, .hp__panel, .cmdk__box) {
+  background: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter);
+  border-radius: 22px; box-shadow: var(--glass-edge), var(--glass-lift); color: var(--text);
+}
+html:not(#z) body .hdr .hdr__menu a:hover, html:not(#z) body .cmdk__item:is(.is-on, :hover) { background: rgb(var(--ink-rgb) / 0.07); }
+html:not(#z) body .cmdk { background: rgb(var(--shadow-rgb) / 0.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html:not(#z) body .sheet { background: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); }
+
+/* ---------- phone: the sticky action bar is glass too ---------- */
+@media (max-width: 760px) {
+  html:not(#z) body .sticky { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 8px; border-radius: var(--r-pill); background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge), var(--glass-lift); }
+  html:not(#z) body .sticky > * { position: relative; z-index: 1; }
+}
+
+/* ---------- hero: soft colour behind, so the glass has something to pick up ---------- */
+html:not(#z) body .hero3 { position: relative; isolation: isolate; margin-top: calc(var(--hdr) * -1); padding-top: calc(var(--hdr) + clamp(28px, 4.4vw, 64px)); overflow: hidden; }
+html:not(#z) body .hero3::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 62% at 88% 8%, var(--ambient-1), transparent 70%),
+    radial-gradient(34% 56% at 4% 96%, var(--ambient-2), transparent 72%),
+    radial-gradient(30% 44% at 52% 104%, var(--ambient-3), transparent 70%);
+}
+/* the search bar: the one glass control in the hero */
+html:not(#z) body .hero3 .hs { position: relative; background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge), var(--glass-lift-soft); }
+html:not(#z) body .hero3 .hs > * { position: relative; z-index: 1; }
+html:not(#z) body .hero3 .hs:focus-within { box-shadow: var(--glass-edge), 0 0 0 3px rgb(var(--ink-rgb) / 0.16), var(--glass-lift-soft); }
+
+/* ---------- chips: small glass capsules; the selected one is dark glass ---------- */
+html:not(#z) body .chip { background: var(--glass-bg-strong); box-shadow: var(--glass-edge); transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease; }
+html:not(#z) body .chip:hover { box-shadow: var(--glass-edge), var(--glass-lift-soft); }
+html:not(#z) body .chip:active { transform: scale(0.97); }
+html:not(#z) body .chip:is(.is-on, [aria-pressed='true'], [aria-current='true']) { background: var(--glass-tint); color: var(--glass-tint-text); box-shadow: var(--glass-tint-edge), var(--glass-lift-soft); }
+
+/* ---------- buttons: a lit top edge and a soft lift, like a glass pill ---------- */
+html:not(#z) body .btn { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -1px 0 rgb(14 13 57 / 0.14), 0 10px 22px -14px rgb(14 13 57 / 0.5); transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease; }
+html:not(#z) body .btn:active { transform: scale(0.98); }
+html:not(#z) body .btn--dark { background: var(--glass-tint); color: var(--glass-tint-text); box-shadow: var(--glass-tint-edge), var(--glass-lift-soft); }
+html:not(#z) body .btn--dark:hover { background: var(--glass-tint); filter: brightness(1.12); }
+html:not(#z) body :is(.btn--ghost, .btn--white) { background: var(--glass-bg-strong); color: var(--text); box-shadow: var(--glass-edge); }
+
+/* ---------- badges that sit on photos and video ---------- */
+html:not(#z) body :is(.hw__cap, .cs6__plat, .sw__tag, .sw__plat, .hm-rawed i, .cs2c__tag, .cp-tile__tag) {
+  background: var(--glass-bg-strong); color: var(--text); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); box-shadow: var(--glass-edge);
+}
+html:not(#z) body :is(.hm-flow__rec, .sw__rec, .dock__btn) { background: var(--glass-tint); color: var(--glass-tint-text); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); box-shadow: var(--glass-tint-edge); }
+
+/* ---------- accessibility and fallbacks ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  html:not(#z) body :is(.hdr__row, .hdr__menu, .hdr__pop, .hp__panel, .cmdk__box, .sheet, .sticky, .hs, .chip, .hw__cap, .cs6__plat, .sw__tag, .sw__plat) { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html:not(#z) body .hero3::before { display: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html:not(#z) body :is(.hdr__row, .hdr__menu, .hdr__pop, .hp__panel, .cmdk__box, .sheet, .sticky, .hero3 .hs) { background: var(--glass-solid); }
+}
+@media (prefers-contrast: more) {
+  html:not(#z) body :is(.hdr__row, .hdr__menu, .hdr__pop, .hp__panel, .cmdk__box, .hs, .chip) { background: var(--glass-solid); box-shadow: 0 0 0 1.5px var(--text); }
+}
+
+/* menus that open from the glass bar are nearly solid: a browser cannot blur the page through
+   a panel nested inside another glass surface, and glass on glass is hard to read anyway */
+html:not(#z) body .hdr :is(.hdr__menu, .hdr__pop, .hp__panel) { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:not(#z) body .hero3::before { -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+html:not(#z) body .hw__cap { font-size: 10.5px; gap: 4px; padding: 0 8px; left: 8px; bottom: 8px; max-width: calc(100% - 16px); }
+@media (max-width: 1300px) {
+  html:not(#z) body :is(.hdr__nav a, .hdr__morenav summary) { padding: 0 7px; font-size: 14px; }
+  html:not(#z) body .hdr__row { gap: 8px; padding-left: 18px; }
+  html:not(#z) body .hdr__tools { gap: 0; }
+  html:not(#z) body .hdr__nav .hdr__cases { display: none; }
+  html:not(#z) body .hdr__cases-more { display: flex; }
+}
+/* on the yellow closing bands, the quiet button is clear glass with dark text in both modes */
+html:not(#z) body :is(.slab.final, .slab.ag-talk, .slab.cr-help, .slab.ct-news, .mh-more, .pr-ent, .cs2-next, .ag3-contact__copy, .band--accent) :is(.btn--ghost, .btn--white) { background: rgb(255 255 255 / 0.6); color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(14 13 57 / 0.1); }
+/* quiet buttons on dark or coloured blocks: clear glass that keeps the block's own text colour */
+html:not(#z) body :is(.bo-plan__act, .on-dark:not(.hero3):not(.tq), [class*='--dark']:not(.btn)) :is(.btn--ghost, .btn--white) { background: rgb(255 255 255 / 0.14); color: inherit; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 0 0 1px rgb(255 255 255 / 0.22); }
