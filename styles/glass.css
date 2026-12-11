@@ -106,32 +106,3 @@ html:not(#z) body .hw__cap { font-size: 10.5px; gap: 4px; padding: 0 8px; left: 
 html:not(#z) body :is(.slab.final, .slab.ag-talk, .slab.cr-help, .slab.ct-news, .mh-more, .pr-ent, .cs2-next, .ag3-contact__copy, .band--accent) :is(.btn--ghost, .btn--white) { background: rgb(255 255 255 / 0.6); color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(14 13 57 / 0.1); }
 /* quiet buttons on dark or coloured blocks: clear glass that keeps the block's own text colour */
 html:not(#z) body :is(.bo-plan__act, .on-dark:not(.hero3):not(.tq), [class*='--dark']:not(.btn)) :is(.btn--ghost, .btn--white) { background: rgb(255 255 255 / 0.14); color: inherit; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 0 0 1px rgb(255 255 255 / 0.22); }
-
-/* ---------- stronger pass: colour behind the whole page, so the glass is visible everywhere ---------- */
-/* a fixed, soft colour field behind every page; sections sit on it, glass picks it up */
-html:not(#z) body { background: var(--bg); }
-html:not(#z) body::before {
-  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(42% 46% at 92% 6%, var(--ambient-1), transparent 70%),
-    radial-gradient(40% 50% at 2% 38%, var(--ambient-2), transparent 72%),
-    radial-gradient(36% 40% at 78% 96%, var(--ambient-3), transparent 70%),
-    radial-gradient(30% 36% at 30% 100%, var(--ambient-1), transparent 72%);
-}
-html:not(#z) body .hero3::before { display: none; }
-html:not(#z) body :is(main, .ftr) { position: relative; }
-
-/* content panels become frosted glass panes over the colour: three-ways cards, sample panels, quotes, the brief panel */
-html:not(#z) body :is(.split__card:not(.split__card--dark):not(.split__card--accent), .hm-vis, .hm-quote, .hm-chat, .hm-brief, .hm-case, .mm__map, .fq__ask) {
-  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-edge), var(--glass-lift-soft);
-}
-html:not(#z) body .hm-brief__card { background: var(--glass-bg-strong); box-shadow: var(--glass-edge), var(--glass-lift-soft); }
-html:not(#z) body :is(.hm-vis__rows li, .hm-vis__hooks li, .hm-vis__kpis div, .hm-vis__frames div:not(:first-child), .hm-chat__a) { background: var(--glass-bg-strong); box-shadow: var(--glass-edge); }
-/* the footer is a pane of glass too */
-html:not(#z) body .ftr { background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7); }
-/* yellow buttons: a glossy top half, like a glass pill */
-html:not(#z) body .btn:not(.btn--dark):not(.btn--ghost):not(.btn--white) { background-image: linear-gradient(180deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0) 52%); }
-@media (prefers-reduced-transparency: reduce) {
-  html:not(#z) body::before { display: none; }
-  html:not(#z) body :is(.split__card, .hm-vis, .hm-quote, .hm-chat, .hm-brief, .hm-case, .mm__map, .fq__ask, .ftr) { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
-}
