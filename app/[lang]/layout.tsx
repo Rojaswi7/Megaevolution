@@ -20,6 +20,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { AppStateProvider } from '@/components/AppState'
 import { TrackClicks, ReviewDock } from '@/components/client'
+import LiquidGlass from '@/components/LiquidGlass'
 
 // Self-hosted at build time, latin subset, font-display: swap.
 const sans = Poppins({ subsets: ['latin'], weight: ['400', '500', '600'], display: 'swap', variable: '--font-sans' })
@@ -54,6 +55,7 @@ export default async function RootLayout({ children, params }: { children: React
           <Footer lang={lang} dict={dict} />
           <ReviewDock lang={lang} />
           <TrackClicks />
+          <LiquidGlass />
         </AppStateProvider>
       </body>
     </html>

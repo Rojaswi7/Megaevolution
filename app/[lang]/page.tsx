@@ -6,7 +6,7 @@ import { href, CLIENT_LOGOS, PROOF, CTA, MCP_URL } from '@/data/site'
 import { CREATORS, FEATURED, creatorsIn } from '@/data/creators'
 import { CATEGORIES, categoryBySlug } from '@/data/categories'
 import { MARKETS } from '@/data/markets'
-import ReelWall from '@/components/home/ReelWall'
+import HeroWall from '@/components/home/HeroWall'
 import ToolsShowcase from '@/components/home/ToolsShowcase'
 import EditorFlow from '@/components/home/EditorFlow'
 import BriefForm from '@/components/home/BriefForm'
@@ -81,9 +81,10 @@ export default async function Home({ params }: P) {
       <JsonLd data={[orgLd(), websiteLd()]} />
 
       {/* 1 — hero: headline and search on the left, an ordered wall of creator posts on the right */}
-      <section className="hero3 on-dark">
-        <div className="wrap hero3__grid">
-          <div className="hero3__copy">
+      <section className="hero3 lgh on-dark">
+        <HeroWall />
+        <div className="wrap lgh__in">
+          <div className="hero3__copy lgh__panel" data-lg data-lg-rim="40" data-lg-bend="110" data-lg-blur="1.4">
             <p className="eyebrow">Creator marketing · 11 markets</p>
             <h1 className="h1">Find creators<span className="it">your customers watch.</span></h1>
             <p className="lede">Local TikTok, Instagram and YouTube creators, with rates up front.</p>
@@ -93,14 +94,13 @@ export default async function Home({ params }: P) {
               <span>Just the edit: <TLink lang={lang} to="/video-editing" cta="hero_to_video">Video Editing</TLink></span>
             </p>
           </div>
-          <ReelWall items={wall} />
         </div>
-        <div className="wrap logos hero3__logos" aria-label="Brands we have worked with">
+      </section>
+      <section className="wrap logos" aria-label="Brands we have worked with">
           <p className="eyebrow eyebrow--plain">Brands we’ve worked with</p>
           <ul>
             {CLIENT_LOGOS.map((l) => <li key={l} title={`${l} logo — TODO: real logo file`}>{l}</li>)}
           </ul>
-        </div>
       </section>
 
       {/* 4 — how can we help */}
@@ -209,8 +209,9 @@ export default async function Home({ params }: P) {
       </section>
 
       {/* 12 — start a campaign: the brief form */}
-      <section className="wrap sec" id="brief">
-        <BriefForm lang={lang} />
+      <section className="lgb" id="brief">
+        <HeroWall />
+        <div className="wrap"><BriefForm lang={lang} /></div>
       </section>
 
       <StickyCta lang={lang} to="/creators" cta="search_creators" label={CTA.search} />
