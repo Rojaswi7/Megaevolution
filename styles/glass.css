@@ -231,3 +231,22 @@ html:not(#z) body .hm-flow__desk { box-shadow: 0 0 0 3px var(--accent), var(--gl
 html:not(#z) body .ftr { background: var(--gloss-card); box-shadow: inset 0 2px 0 -0.5px rgb(255 255 255 / 0.9), 0 -1px 0 rgb(var(--ink-rgb) / 0.06); }
 /* logo strip and FAQ rows sit on the page tone, not on white */
 html:not(#z) body .tq.on-dark { background: transparent; }
+
+/* the chat example keeps inside its box on the narrowest phones */
+html:not(#z) body :is(.hm-ai > *, .hm-chat, .hm-chat__a) { min-width: 0; max-width: 100%; }
+html:not(#z) body .hm-chat__a li { grid-template-columns: auto minmax(0, 1fr) auto; }
+html:not(#z) body .hm-chat__a li b { overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  html:not(#z) body .hm-chat { padding: 14px; }
+  html:not(#z) body .hm-chat__a li em { grid-column: 2; grid-row: 3; }
+  html:not(#z) body .hm-chat__a li > :first-child { grid-row: 1 / span 3; }
+}
+
+/* ---------- the join between the photo sections and the light page ----------
+   The photo wall fades out into the page tone at the edge of its section, so the dark hero
+   flows into the light page (and the brief section flows in and out) instead of cutting off. */
+html:not(#z) body .hero3.lgh { background: linear-gradient(180deg, var(--p-navy-900) 0%, var(--p-navy-900) 62%, var(--page-tone) 100%); padding-bottom: clamp(96px, 12vw, 176px); }
+html:not(#z) body .hero3.lgh .lgw { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 96%); mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 96%); }
+html:not(#z) body .hero3.lgh + .logos { margin-top: calc(clamp(40px, 5vw, 72px) * -1); position: relative; z-index: 1; border-block: 0; }
+html:not(#z) body .lgb { background: linear-gradient(180deg, var(--page-tone) 0%, var(--p-navy-900) 24%, var(--p-navy-900) 76%, var(--page-tone) 100%); padding-block: clamp(96px, 12vw, 168px); }
+html:not(#z) body .lgb .lgw { -webkit-mask-image: linear-gradient(180deg, transparent 2%, #000 26%, #000 74%, transparent 98%); mask-image: linear-gradient(180deg, transparent 2%, #000 26%, #000 74%, transparent 98%); }

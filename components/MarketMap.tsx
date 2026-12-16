@@ -80,7 +80,7 @@ export default function MarketMap({ lang, initial = 'vn' }: { lang: string; init
           </div>
           <div className="mm__mgr">
             <span className="mm__photo" role="img" aria-label="TODO: real photo of the local manager"><Icon name="user" size={18} /></span>
-            <div><b>{m.manager.role}</b><small>Local manager · photo TODO: real photo</small></div>
+            <div><b>{m.manager.role}</b><small>Local manager</small></div>
           </div>
           <div className="mm__cta">
             <Link className="btn btn--block" href={href(lang, `/creators/${m.slug}`)} data-cta="map_search_creators_in_country" prefetch={false}>Search creators in {m.short}<Arrow /></Link>
