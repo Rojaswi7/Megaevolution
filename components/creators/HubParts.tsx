@@ -22,7 +22,7 @@ export function MarketFacts({ m, lang }: { m: Market; lang: string }) {
       </div>
       <div>
         <h3>Local manager</h3>
-        <p className="cr-mgr"><span role="img" aria-label="Local manager"><Icon name="user" size={17} /></span><span><b>{m.manager.role}</b><small>{m.city}</small></span></p>
+        <p className="cr-mgr"><span role="img" aria-label="TODO: real photo"><Icon name="user" size={17} /></span><span><b>{m.manager.role}</b><small>{m.city} · photo TODO: real photo</small></span></p>
         <Link className="tlink" href={href(lang, `/about-agency?market=${m.slug}#inquiry`)} data-cta="hub_talk_to_manager" prefetch={false}>Talk to our {m.short} manager<Arrow size={15} /></Link>
       </div>
     </div>

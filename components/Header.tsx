@@ -83,7 +83,7 @@ export default function Header({ lang, dict }: { lang: string; dict: Dict }) {
     <>
       <a className="skip" href="#main">{dict.skip}</a>
       <header className={`hdr ${stuck ? 'is-stuck' : ''}`}>
-        <div className="wrap hdr__row" data-lg data-lg-rim="16" data-lg-bend="44" data-lg-blur="9">
+        <div className="wrap hdr__row">
           <Link href={href(lang, '/')} className="hdr__logo" aria-label="MegaEvolution home" data-cta="logo_home">
             <img className="logo--light" src="/logo-yellow.png" alt="MegaEvolution" width={164} height={24} /><img className="logo--dark" src="/logo-yellow-dark.png" alt="" aria-hidden="true" width={164} height={24} />
           </Link>

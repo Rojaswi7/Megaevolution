@@ -25,7 +25,7 @@ export default function BriefForm({ lang }: { lang: string }) {
   }
 
   return (
-    <div className="hm-brief" data-lg data-lg-rim="40" data-lg-bend="110" data-lg-blur="1.4">
+    <div className="hm-brief">
       <div className="hm-brief__intro">
         <p className="eyebrow">Start a campaign</p>
         <h2 className="h2">Tell us about <span className="it it--inline">your launch.</span></h2>
