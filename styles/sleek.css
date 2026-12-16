@@ -274,7 +274,7 @@ main .sec .h2 .it::before, main .shead__title .it::before { content: ' '; }
 .fq__item summary { padding: 18px 6px 18px 4px; gap: 16px; border-radius: 12px; transition: background 0.15s; }
 .fq__item summary:hover { background: rgb(var(--ink-rgb) / 0.035); }
 .fq__item summary:hover .fq__q { text-decoration: none; }
-.fq__n { display: block; width: 26px; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink-3); opacity: 0.8; }
+.fq__n { display: block; width: 26px; font-family: var(--serif); font-style: normal; font-size: 1.05rem; color: var(--ink-3); opacity: 0.8; }
 .fq__q { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
 .fq__item[open] .fq__q { font-weight: 600; }
 .fq__tg { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-2); transition: transform 0.25s ease, background 0.15s, color 0.15s, box-shadow 0.15s; }

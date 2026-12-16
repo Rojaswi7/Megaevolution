@@ -41,7 +41,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; 
 .h2 { font-size: clamp(1.85rem, 3.6vw, 3rem); }
 .h3 { font-size: clamp(1.2rem, 1.7vw, 1.45rem); letter-spacing: -0.025em; line-height: 1.2; }
 /* the italic second line of a headline */
-.it { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.015em; font-size: 1.04em; line-height: 1.02; }
+.it { display: block; font-family: var(--serif); font-style: normal; font-weight: 400; letter-spacing: -0.015em; font-size: 1.04em; line-height: 1.02; }
 .it--inline { display: inline; }
 .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: center; gap: 10px; }
 .eyebrow::before { content: ''; width: 18px; height: 2px; background: currentColor; flex: none; }
@@ -142,7 +142,7 @@ a.card:hover, .card--link:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .plats { display: inline-flex; align-items: center; gap: 7px; }
 
 /* ---------- avatar + media placeholders ---------- */
-.av { display: grid; place-items: center; flex: none; width: var(--s, 44px); height: var(--s, 44px); border-radius: 50%; font-family: var(--serif); font-style: italic; font-size: calc(var(--s, 44px) * 0.46); line-height: 1; background: var(--tb); color: var(--ti); }
+.av { display: grid; place-items: center; flex: none; width: var(--s, 44px); height: var(--s, 44px); border-radius: 50%; font-family: var(--serif); font-style: normal; font-size: calc(var(--s, 44px) * 0.46); line-height: 1; background: var(--tb); color: var(--ti); }
 .tone-0 { --tb: var(--t0); --ti: var(--t0i); } .tone-1 { --tb: var(--t1); --ti: var(--t1i); }
 .tone-2 { --tb: var(--t2); --ti: var(--t2i); } .tone-3 { --tb: var(--t3); --ti: var(--t3i); }
 .tone-4 { --tb: var(--t4); --ti: var(--t4i); } .tone-5 { --tb: var(--t5); --ti: var(--t5i); }

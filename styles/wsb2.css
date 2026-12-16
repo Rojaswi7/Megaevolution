@@ -21,7 +21,7 @@
 .wb2-k { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
 .wb2-ico { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--grey); flex: none; }
 .wb2-ico--lime { background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
-.wb2-av { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--grey); font-family: var(--serif); font-style: italic; font-size: 15px; flex: none; }
+.wb2-av { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--grey); font-family: var(--serif); font-style: normal; font-size: 15px; flex: none; }
 
 .wb2-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); justify-self: start; }
 .wb2-seg button { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }

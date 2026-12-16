@@ -9,7 +9,7 @@ import type { Creator } from '@/data/creators'
 import { MARKETS, marketById } from '@/data/markets'
 import { CATEGORIES, categoryBySlug } from '@/data/categories'
 import { SEARCH_GATE } from '@/data/pricing'
-import { CreatorCard, CreatorRow, Avatar, Verified, postStats } from './CreatorCard'
+import { CreatorCard, CreatorRow, Avatar, Verified, postStats, samplePhoto } from './CreatorCard'
 import { PostFrame } from './PostFrame'
 import { Money } from './Money'
 import { SaveButton } from './client'
@@ -19,12 +19,13 @@ import { GateDialog } from './client'
 import { useApp } from './AppState'
 import { track } from '@/lib/track'
 
-export type Filters = { q: string; country: string; category: string; platform: string; followers: string; er: string; posts: string; language: string; sort: string }
-const EMPTY: Filters = { q: '', country: '', category: '', platform: '', followers: '', er: '', posts: '', language: '', sort: 'followers' }
+export type Filters = { q: string; country: string; category: string; platform: string; followers: string; er: string; posts: string; language: string; rate: string; verified: string; sort: string }
+const EMPTY: Filters = { q: '', country: '', category: '', platform: '', followers: '', er: '', posts: '', language: '', rate: '', verified: '', sort: 'followers' }
 const BANDS: Record<string, [number, number, string]> = {
   nano: [0, 50_000, 'Under 50K'], micro: [50_000, 250_000, '50K – 250K'], mid: [250_000, 1_000_000, '250K – 1M'], macro: [1_000_000, Infinity, '1M and up'],
 }
 const PLATFORMS = ['Instagram', 'TikTok', 'YouTube']
+const RATES: [string, string][] = [['100', 'Up to $100'], ['300', 'Up to $300'], ['1000', 'Up to $1,000'], ['3000', 'Up to $3,000']]
 
 function apply(list: Creator[], f: Filters) {
   const q = f.q.trim().toLowerCase()
@@ -36,6 +37,8 @@ function apply(list: Creator[], f: Filters) {
     if (f.er && c.er < Number(f.er)) return false
     if (f.posts && c.posts < Number(f.posts)) return false
     if (f.language && !c.langs.includes(f.language)) return false
+    if (f.rate && c.rateUsd > Number(f.rate)) return false
+    if (f.verified && !c.verified) return false
     if (q) {
       const m = marketById[c.market]
       const hay = `${c.handle} ${c.name} ${c.city} ${m.name} ${m.short} ${m.adjective} ${categoryBySlug[c.category].label} ${c.category} ${c.platforms.map((p) => p.platform).join(' ')}`.toLowerCase()
@@ -67,6 +70,13 @@ export default function CreatorExplorer({ lang, creators, initial = {}, pageSize
   const [gate, setGate] = useState<null | 'filters' | 'results'>(null)
   const [gateSeen, setGateSeen] = useState(false)
   const [open, setOpen] = useState(false)
+  const [view, setView] = useState<'table' | 'cards'>('table')
+  useEffect(() => {
+    const saved = window.localStorage.getItem('me.view')
+    if (window.innerWidth < 900) setView('cards')
+    else if (saved === 'cards' || saved === 'table') setView(saved)
+  }, [])
+  const pickView = (v: 'table' | 'cards') => { setView(v); window.localStorage.setItem('me.view', v); track('cta_click', { cta: 'creators_view', view: v }) }
   const top = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0) // spotlight index (home)
   const [page, setPage] = useState(0)
@@ -92,7 +102,7 @@ export default function CreatorExplorer({ lang, creators, initial = {}, pageSize
 
   const results = useMemo(() => apply(creators, f), [creators, f])
   const languages = useMemo(() => Array.from(new Set(creators.flatMap((c) => c.langs))).sort(), [creators])
-  const activeCount = (['country', 'category', 'platform', 'followers', 'er', 'posts', 'language'] as const).filter((k) => f[k] && !lock.includes(k as any)).length
+  const activeCount = (['country', 'category', 'platform', 'followers', 'er', 'rate', 'posts', 'language', 'verified'] as const).filter((k) => f[k] && !lock.includes(k as any)).length
 
   const set = (k: keyof Filters, v: string) => {
     setF((x) => ({ ...x, [k]: v })); setShown(pageSize)
@@ -146,12 +156,17 @@ export default function CreatorExplorer({ lang, creators, initial = {}, pageSize
         </div>
       ) : null}
 
-      <div className="ct">
+      <div className={`ct ${mode === 'full' ? 'ct--bar' : ''}`}>
         <label className="ct__q">
           <Icon name="search" size={17} />
           <span className="sr">Search creators by name, handle or keyword</span>
           <input value={f.q} onChange={(e) => set('q', e.target.value)} placeholder="Search creators" />
         </label>
+        {!lock.includes('country') && (
+          <label className={`ct__sel ${f.country ? 'is-set' : ''}`}><span className="sr">Country</span>
+            <select value={f.country} onChange={(e) => set('country', e.target.value)}><option value="">Any country</option>{MARKETS.map((m) => <option key={m.id} value={m.slug}>{m.name}</option>)}</select>
+          </label>
+        )}
         {!lock.includes('category') && (
           <div className="ct__cats scroller" role="group" aria-label="Category">
             <button className={!f.category ? 'is-on' : ''} aria-pressed={!f.category} onClick={() => set('category', '')}>All</button>
@@ -163,28 +178,29 @@ export default function CreatorExplorer({ lang, creators, initial = {}, pageSize
             <button key={p} aria-pressed={f.platform === p} aria-label={p} title={p} onClick={() => set('platform', f.platform === p ? '' : p)}><PlatformIcon name={p} size={16} /></button>
           ))}
         </div>
+        <label className={`ct__sel ${f.followers ? 'is-set' : ''}`}><span className="sr">Followers</span>
+          <select value={f.followers} onChange={(e) => set('followers', e.target.value)}><option value="">Any followers</option>{Object.entries(BANDS).map(([k, v]) => <option key={k} value={k}>{v[2]}</option>)}</select>
+        </label>
+        <label className={`ct__sel ${f.er ? 'is-set' : ''}`}><span className="sr">Engagement</span>
+          <select value={f.er} onChange={(e) => set('er', e.target.value)}><option value="">Any engagement</option><option value="3">3% and up</option><option value="5">5% and up</option><option value="7">7% and up</option></select>
+        </label>
+        <label className={`ct__sel ${f.rate ? 'is-set' : ''}`}><span className="sr">Starting rate</span>
+          <select value={f.rate} onChange={(e) => set('rate', e.target.value)}><option value="">Any rate</option>{RATES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+        </label>
         <div className="ct__pop">
-          <button className={`ct__more ${open ? 'is-open' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open}><Icon name="filter" size={16} />Filters{activeCount ? <i>{activeCount}</i> : null}</button>
+          <button className={`ct__more ${open ? 'is-open' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open}><Icon name="filter" size={16} />More{activeCount ? <i>{activeCount}</i> : null}</button>
           {open ? (
             <div className="ct__panel" role="dialog" aria-label="Filters">
               <div className="ct__grid">
-                {!lock.includes('country') && (
-                  <label className={`ct__f ${f.country ? 'is-set' : ''}`}><span>Country</span>
-                <select value={f.country} onChange={(e) => set('country', e.target.value)}><option value="">Any</option>{MARKETS.map((m) => <option key={m.id} value={m.slug}>{m.name}</option>)}</select>
-              </label>
-                )}
-                <label className={`ct__f ${f.followers ? 'is-set' : ''}`}><span>Followers</span>
-                <select value={f.followers} onChange={(e) => set('followers', e.target.value)}><option value="">Any</option>{Object.entries(BANDS).map(([k, v]) => <option key={k} value={k}>{v[2]}</option>)}</select>
-              </label>
-                <label className={`ct__f ${f.er ? 'is-set' : ''}`}><span>Engagement</span>
-                <select value={f.er} onChange={(e) => set('er', e.target.value)}><option value="">Any</option><option value="3">3% and up</option><option value="5">5% and up</option><option value="7">7% and up</option></select>
-              </label>
                 <label className={`ct__f ${f.posts ? 'is-set' : ''}`}><span>Minimum posts</span>
                 <select value={f.posts} onChange={(e) => set('posts', e.target.value)}><option value="">Any</option><option value="50">50+</option><option value="150">150+</option><option value="400">400+</option></select>
               </label>
                 <label className={`ct__f ${f.language ? 'is-set' : ''}`}><span>Language</span>
                 <select value={f.language} onChange={(e) => set('language', e.target.value)}><option value="">Any</option>{languages.map((l) => <option key={l}>{l}</option>)}</select>
               </label>
+                <label className={`ct__f ct__f--check ${f.verified ? 'is-set' : ''}`}><span>Verified</span>
+                  <span className="ct__check"><input type="checkbox" checked={!!f.verified} onChange={(e) => set('verified', e.target.checked ? '1' : '')} /> Verified only</span>
+                </label>
                 <span className="ct__f ct__f--soon" aria-disabled="true" title="Coming soon: TikTok Shop sales per creator"><span>Sales (GMV)</span><em><Icon name="lock" size={12} />Coming soon</em></span>
               </div>
               <div className="ct__panelfoot">
@@ -194,25 +210,35 @@ export default function CreatorExplorer({ lang, creators, initial = {}, pageSize
             </div>
           ) : null}
         </div>
-        <label className="ct__sort"><span className="sr">Sort</span>
-          <select aria-label="Sort creators" value={f.sort} onChange={(e) => set('sort', e.target.value)}>
-            {mode === 'home' ? <option value="featured">Featured</option> : null}<option value="followers">Most followers</option><option value="views">Most views</option><option value="er">Highest engagement</option><option value="rate">Lowest starting rate</option>
-            <option value="gmv" disabled>TikTok Shop sales (soon)</option>
-          </select>
-        </label>
       </div>
 
       {activeCount || f.q ? (
         <div className="ct__chips">
           {f.q ? <button onClick={() => set('q', '')}>“{f.q}”<Icon name="close" size={12} /></button> : null}
-          {(['country', 'platform', 'followers', 'er', 'posts', 'language'] as const).filter((k) => f[k] && !lock.includes(k as any)).map((k) => (
+          {(['country', 'platform', 'followers', 'er', 'rate', 'posts', 'language', 'verified'] as const).filter((k) => f[k] && !lock.includes(k as any)).map((k) => (
             <button key={k} onClick={() => set(k, '')}>
-              {k === 'country' ? MARKETS.find((m) => m.slug === f.country)?.name : k === 'followers' ? BANDS[f.followers]?.[2] : k === 'er' ? `${f.er}%+ engagement` : k === 'posts' ? `${f.posts}+ posts` : f[k]}
+              {k === 'country' ? MARKETS.find((m) => m.slug === f.country)?.name : k === 'followers' ? BANDS[f.followers]?.[2] : k === 'er' ? `${f.er}%+ engagement` : k === 'posts' ? `${f.posts}+ posts` : k === 'rate' ? RATES.find((r) => r[0] === f.rate)?.[1] : k === 'verified' ? 'Verified' : f[k]}
               <Icon name="close" size={12} />
             </button>
           ))}
           <button className="ct__clear" onClick={reset}>Clear all</button>
           {!heading ? <span className="ct__n"><b>{results.length}</b> creators</span> : null}
+        </div>
+      ) : null}
+
+      {mode === 'full' ? (
+        <div className="cx__bar">
+          <p className="cx__count" aria-live="polite"><b>{results.length}</b> {results.length === 1 ? 'creator' : 'creators'}</p>
+          <label className="ct__sort"><span className="sr">Sort</span>
+            <select aria-label="Sort creators" value={f.sort} onChange={(e) => set('sort', e.target.value)}>
+              <option value="followers">Most followers</option><option value="views">Most views</option><option value="er">Highest engagement</option><option value="rate">Lowest starting rate</option>
+              <option value="gmv" disabled>TikTok Shop sales (soon)</option>
+            </select>
+          </label>
+          <div className="cx__view" role="group" aria-label="View">
+            <button aria-pressed={view === 'table'} onClick={() => pickView('table')}><Icon name="list" size={15} />Table</button>
+            <button aria-pressed={view === 'cards'} onClick={() => pickView('cards')}><Icon name="layout" size={15} />Cards</button>
+          </div>
         </div>
       ) : null}
 
@@ -233,6 +259,45 @@ export default function CreatorExplorer({ lang, creators, initial = {}, pageSize
               </div>
             ) : null}
           </div>
+        </div>
+      ) : list.length && mode === 'full' && view === 'table' ? (
+        <div className="ctab__wrap" tabIndex={0} role="region" aria-label="Creators table">
+          <table className="ctab">
+            <thead>
+              <tr>
+                <th scope="col">Creator</th><th scope="col">Country</th><th scope="col">Category</th><th scope="col">Platforms</th>
+                {([['followers', 'Followers'], ['views', 'Avg views'], ['er', 'Engagement'], ['rate', 'From']] as const).map(([k, l]) => (
+                  <th key={k} scope="col" className="is-num" aria-sort={f.sort === k ? (k === 'rate' ? 'ascending' : 'descending') : 'none'}>
+                    <button onClick={() => set('sort', k)} className={f.sort === k ? 'is-on' : ''}>{l}<Icon name="chevron" size={12} /></button>
+                  </th>
+                ))}
+                <th scope="col"><span className="sr">Save</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((c) => {
+                const m = marketById[c.market]
+                return (
+                  <tr key={c.handle}>
+                    <td>
+                      <Link className="ctab__who" href={href(lang, `/@${c.handle}`)} data-cta="creator_row_view_profile" prefetch={false}>
+                        <img src={samplePhoto(c.handle)} alt="" loading="lazy" decoding="async" />
+                        <span><b>@{c.handle}{c.verified ? <Verified /> : null}</b><small>{c.city}</small></span>
+                      </Link>
+                    </td>
+                    <td><span className="ctab__flag"><Flag market={c.market} title={m.name} />{m.short}</span></td>
+                    <td>{categoryBySlug[c.category].label}</td>
+                    <td><span className="ctab__plats">{c.platforms.map((p) => <span key={p.platform} title={`${p.platform}: ${compact(p.followers)}`}>{PLATFORMS.includes(p.platform) ? <PlatformIcon name={p.platform} size={15} /> : <small>{p.platform}</small>}</span>)}</span></td>
+                    <td className="is-num">{compact(c.followers)}</td>
+                    <td className="is-num">{compact(c.avgViews)}</td>
+                    <td className="is-num">{c.er}%</td>
+                    <td className="is-num"><b>{localMoney(c.rateLocal, c.currency)}</b></td>
+                    <td className="ctab__save"><SaveButton handle={c.handle} /></td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
         </div>
       ) : list.length ? (
         <div className="cgrid">{list.map((c) => <CreatorCard key={c.handle} c={c} lang={lang} />)}</div>

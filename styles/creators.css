@@ -54,7 +54,7 @@
 .cr-head__id { display: grid; gap: 8px; min-width: 0; justify-items: start; }
 .cr-head__h { display: flex; align-items: center; gap: 8px; font-size: clamp(1.7rem, 3.4vw, 2.6rem); letter-spacing: -0.04em; overflow-wrap: anywhere; }
 .cr-head__h .verified { width: 24px; height: 24px; }
-.cr-head__name { font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.2; }
+.cr-head__name { font-family: var(--serif); font-style: normal; font-size: 1.25rem; line-height: 1.2; }
 .cr-head__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px; color: var(--ink-2); }
 .cr-head__meta a:first-child { display: inline-flex; align-items: center; gap: 7px; }
 .cr-head__meta a:first-child:hover { text-decoration: underline; }

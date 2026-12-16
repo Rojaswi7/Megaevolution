@@ -78,7 +78,7 @@
 .ph2-empty { padding: 20px 0; text-align: center; color: var(--ink-3); font-size: 12.5px; }
 .ph2-row { display: flex; align-items: center; gap: 10px; padding: 7px 9px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); text-align: left; }
 .ph2-row.is-on { box-shadow: inset 0 0 0 1.5px var(--ink); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
-.ph2-av { position: relative; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--dark); color: #fff; font-family: var(--serif); font-style: italic; font-size: 16px; flex: none; }
+.ph2-av { position: relative; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--dark); color: #fff; font-family: var(--serif); font-style: normal; font-size: 16px; flex: none; }
 .ph2-av--s { width: 28px; height: 28px; font-size: 13px; }
 .ph2-av__flag { position: absolute; right: -4px; bottom: -2px; }
 .ph2-av__flag .flag { width: 14px; border-radius: 2px; box-shadow: 0 0 0 1.5px #fff; }
@@ -154,7 +154,7 @@
 .fan__item { position: relative; flex: 1 1 0; min-width: 0; height: var(--h); transition: flex-grow 0.7s cubic-bezier(0.65, 0, 0.35, 1), height 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
 .fan__tile { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 100%; height: 100%; padding: clamp(12px, 1.6vw, 26px); border-radius: clamp(14px, 1.4vw, 24px); background: var(--tb); color: var(--ti); overflow: hidden; }
 .fan__tile.tone-0 { --ti: var(--accent-on-dark); }
-.fan__n { font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 3vw, 3.4rem); line-height: 1; }
+.fan__n { font-family: var(--serif); font-style: normal; font-size: clamp(1.4rem, 3vw, 3.4rem); line-height: 1; }
 .fan__label { position: absolute; left: 0; top: calc(100% + 12px); display: flex; align-items: center; gap: 8px; font-size: clamp(10px, 0.95vw, 13.5px); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
 .fan__item.is-on .fan__label { left: 50%; transform: translateX(-50%); color: var(--ink); }
 .fan__item.is-on .fan__label::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1.5px var(--ink); color: var(--accent-ink); }

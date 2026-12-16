@@ -228,7 +228,7 @@
 .case__body { display: grid; gap: 12px; font-size: 14.5px; }
 .case__body dt { font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
 .case__body dd { color: var(--ink-2); }
-.case__body q { font-family: var(--serif); font-style: italic; font-size: 1.08rem; line-height: 1.35; color: var(--ink); quotes: '“' '”'; }
+.case__body q { font-family: var(--serif); font-style: normal; font-size: 1.08rem; line-height: 1.35; color: var(--ink); quotes: '“' '”'; }
 .case__body cite { display: block; margin-top: 6px; font-style: normal; font-size: 12.5px; color: var(--ink-3); }
 .case__body cite::before { content: '— '; }
 .case__stats { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); }

@@ -3,7 +3,7 @@
 .bh-hero::after { content: ''; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%; border: 40px solid color-mix(in srgb, var(--accent) 6%, transparent); pointer-events: none; }
 .bh-hero__date { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-on-dark); }
 .bh-hero h2 { margin-top: 8px; font-size: clamp(1.9rem, 3vw, 2.7rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; }
-.bh-hero h2 .it { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent-on-dark); }
+.bh-hero h2 .it { font-family: var(--serif); font-style: normal; font-weight: 400; color: var(--accent-on-dark); }
 .bh-hero__copy > p:last-child { margin-top: 12px; color: var(--on-dark-2); font-size: 15px; max-width: 42ch; }
 .bh-hero__copy b { color: #fff; font-weight: 600; }
 .bh-quick { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
