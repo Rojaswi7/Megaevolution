@@ -6,6 +6,7 @@ import type { Creator } from '@/data/creators'
 import { categoryBySlug } from '@/data/categories'
 import { compact, localMoney } from '@/lib/format'
 import { Flag, PlatformIcon, Arrow } from '../Icon'
+import { SaveButton } from '../client'
 
 export default function CreatorStrip({ lang, creators, total }: { lang: string; creators: Creator[]; total: number }) {
   return (
@@ -29,6 +30,7 @@ export default function CreatorStrip({ lang, creators, total }: { lang: string; 
                 <em>from {localMoney(c.rateLocal, c.currency)}</em>
               </span>
             </Link>
+            {i < 12 ? <span className="cs6__save"><SaveButton handle={c.handle} /></span> : null}
           </li>
         ))}
       </ul>

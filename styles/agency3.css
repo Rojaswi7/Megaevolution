@@ -3,10 +3,10 @@
 .ag3-hero__copy { display: grid; gap: 14px; justify-items: start; }
 .ag3-hero__h { min-height: 2.2em; }
 .ag3-rot { display: inline-block; }
-.ag3-rot > span { display: inline-block; font-family: var(--serif); font-style: italic; font-weight: 400; animation: ag3-in 0.45s ease both; }
+.ag3-rot > span { display: inline-block; font-family: var(--serif); font-style: normal; font-weight: 400; animation: ag3-in 0.45s ease both; }
 @keyframes ag3-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .ag3-usp { display: grid; gap: 2px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
-.ag3-usp .it { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 20px; }
+.ag3-usp .it { font-family: var(--serif); font-style: normal; font-weight: 400; font-size: 20px; }
 .ag3-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 4px; }
 
 .ag3-stage { position: relative; display: grid; grid-template-columns: 1fr 1.25fr; grid-template-rows: auto auto; gap: 12px; }

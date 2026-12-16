@@ -42,7 +42,7 @@
 .ai-more { font-size: 13.5px; color: var(--ink-2); }
 .ai-draft { display: grid; gap: 8px; padding: 14px 16px; border-radius: 16px; background: var(--grey); }
 .ai-draft small { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
-.ai-draft p { font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.4; }
+.ai-draft p { font-family: var(--serif); font-style: normal; font-size: 1.1rem; line-height: 1.4; }
 .ai-wait { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 5px 10px; border-radius: 8px; background: var(--dark); color: #fff; font-size: 12.5px; font-weight: 600; }
 .ai-thinking { display: flex; gap: 5px; padding: 8px 4px; }
 .ai-thinking i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); animation: ai-dot 1s ease-in-out infinite; }

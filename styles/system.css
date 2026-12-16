@@ -23,7 +23,7 @@ html:not(#z) :is(.h3:not(h2), .cs2c__h, .tp-steps h3, .tp-feats h3, .ve2-steps h
   font-family: var(--sans); font-size: var(--fs-card); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3;
 }
 /* the italic second half of a heading: same size, serif, inline */
-html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it { font-family: var(--serif); font-style: normal; font-weight: 400; letter-spacing: -0.01em; }
 html:not(#z) .eyebrow { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 html:not(#z) .lede { font-size: var(--fs-lede); line-height: 1.55; max-width: 56ch; }
 
@@ -432,3 +432,74 @@ html:not(#z) .hdr__tools > .btn { padding: 0 16px; font-size: 14px; margin-left:
 html:not(#z) .hdr__nav .hdr__cases--acct { display: none; }
 html:not(#z) .hdr__cases-more--acct { display: flex; }
 html:not(#z) .hdr__nav .hdr__ao { display: none; }
+
+/* ---------- emphasis without italics (team feedback: upright text is easier to read) ----------
+   The second half of a heading used to be italic serif. It is now upright, in the same face as the
+   rest, with a yellow underline that draws itself in once. */
+html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it { font-family: var(--sans); font-style: normal; font-weight: inherit; letter-spacing: inherit; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 92% / 100% 0.14em; padding-bottom: 0.04em; animation: it-draw 0.7s 0.15s ease both; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it:not(.it--inline) { display: table; }
+@keyframes it-draw { from { background-size: 0 0.14em; } }
+@media (prefers-reduced-motion: reduce) { html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it { animation: none; } }
+html:not(#z) :is(em, i, cite, q, blockquote):not([class]) { font-style: normal; }
+/* fewer words everywhere: a section note that is only a sentence (no link, no figure) is dropped */
+html:not(#z) .shead__note:not(:has(a, b, button)) { display: none; }
+html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it:not(.it--inline) { display: inline; }
+html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it:not(.it--inline)::before { content: '\A'; white-space: pre; }
+html:not(#z) .hero3 .h1 { font-size: clamp(34px, 3.9vw, 52px); }
+html:not(#z) :is(.hm-studio__copy, .hm-ai__copy) .h2 .it, html:not(#z) .hero3 .h1 .it { display: inline; }
+html:not(#z) main .hero3 h1.h1:not(.sr) { font-size: clamp(34px, 4.2vw, 58px); }
+html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it { background-size: 100% 0.1em; background-position: 0 96%; }
+@keyframes it-draw { from { background-size: 0 0.1em; } }
+
+/* ---------- creators: filters in one clear bar, a count / sort / view row, and a table view ---------- */
+html:not(#z) .ct--bar { flex-wrap: wrap; gap: 8px; padding: 10px; border-radius: var(--r-card); }
+html:not(#z) .ct--bar .ct__q { flex: 1 1 220px; height: 44px; }
+html:not(#z) .ct__sel select { height: 44px; padding: 0 34px 0 14px; border: 0; border-radius: var(--r-pill); background-color: var(--surface-raised); color: var(--text); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; max-width: 190px; }
+html:not(#z) .ct__sel.is-set select { background-color: var(--btn-secondary-bg); color: var(--btn-secondary-text); }
+html:not(#z) .ct--bar .ct__cats { order: 20; flex: 1 1 100%; padding-top: 8px; border-top: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+html:not(#z) .ct--bar .ct__cats button { height: 38px; flex: none; }
+html:not(#z) .ct--bar :is(.ct__plat button, .ct__more) { height: 44px; }
+html:not(#z) .ct__check { display: flex; align-items: center; gap: 8px; height: 44px; font-size: 14px; color: var(--text); }
+.cx__bar { display: flex; align-items: center; gap: var(--p-space-3); flex-wrap: wrap; margin: var(--p-space-5) 0 var(--p-space-3); }
+.cx__count { margin: 0 auto 0 0; font-size: var(--fs-body); color: var(--text-muted); }
+.cx__count b { font-size: var(--fs-card-lg); font-weight: 600; color: var(--text); margin-right: 4px; }
+html:not(#z) .cx__bar .ct__sort select { height: 40px; padding: 0 34px 0 14px; border: 0; border-radius: var(--r-pill); background-color: var(--surface-raised); color: var(--text); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.cx__view { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: var(--surface-raised); }
+.cx__view button { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: var(--r-pill); font-size: 13.5px; font-weight: 600; color: var(--text-muted); }
+.cx__view button[aria-pressed='true'] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(var(--shadow-rgb) / 0.12), 0 0 0 1px var(--border); }
+@media (max-width: 899px) { .cx__view { display: none; } }
+
+.ctab__wrap { overflow-x: auto; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--border); background: var(--surface); }
+.ctab { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--text); }
+.ctab th { position: sticky; top: 0; padding: 12px 16px; text-align: left; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); background: var(--surface-raised); white-space: nowrap; }
+.ctab th button { display: inline-flex; align-items: center; gap: 4px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.ctab th button:hover, .ctab th button.is-on { color: var(--text); }
+.ctab th button:not(.is-on) svg { opacity: 0.35; }
+.ctab td { padding: 10px 16px; border-top: 1px solid var(--border); white-space: nowrap; color: var(--text-muted); vertical-align: middle; }
+.ctab .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+.ctab td b { font-weight: 600; color: var(--text); }
+.ctab tbody tr { transition: background 0.12s ease; }
+.ctab tbody tr:hover td { background: var(--surface-raised); }
+.ctab__who { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.ctab__who img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
+.ctab__who b { display: flex; align-items: center; gap: 4px; font-size: 14.5px; }
+.ctab__who small { display: block; font-size: 12.5px; color: var(--text-subtle); }
+.ctab__who:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.ctab__flag, .ctab__plats { display: inline-flex; align-items: center; gap: 8px; }
+html:not(#z) .ctab__save .cc__save { position: static; width: auto; height: 32px; padding: 0 12px; gap: 6px; display: inline-flex; align-items: center; border-radius: var(--r-pill); background: transparent; box-shadow: inset 0 0 0 1px var(--border-strong); opacity: 0; transition: opacity 0.15s ease; }
+html:not(#z) .ctab__save .cc__save::after { content: 'Save'; font-size: 13px; font-weight: 600; }
+html:not(#z) .ctab__save .cc__save[aria-pressed='true'] { opacity: 1; background: var(--accent); color: var(--on-accent); box-shadow: none; }
+html:not(#z) .ctab__save .cc__save[aria-pressed='true']::after { content: 'Saved'; }
+html:not(#z) .ctab tr:is(:hover, :focus-within) .cc__save { opacity: 1; }
+
+/* ---------- save appears on hover (and on keyboard focus; always shown on touch screens) ---------- */
+html:not(#z) :is(.pc2__save, .cs6__save) { position: absolute; z-index: 3; right: 8px; top: 8px; opacity: 0; transform: translateY(-4px); transition: opacity 0.18s ease, transform 0.18s ease; }
+html:not(#z) :is(.pc2__save, .cs6__save) .cc__save { position: static; width: auto; height: 32px; padding: 0 12px; gap: 6px; display: inline-flex; align-items: center; border-radius: var(--r-pill); background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(var(--shadow-rgb) / 0.2); }
+html:not(#z) :is(.pc2__save, .cs6__save) .cc__save::after { content: 'Save'; font-size: 13px; font-weight: 600; }
+html:not(#z) :is(.pc2__save, .cs6__save) .cc__save[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+html:not(#z) :is(.pc2__save, .cs6__save) .cc__save[aria-pressed='true']::after { content: 'Saved'; }
+html:not(#z) :is(.pc2, .cs6__track li, .cs6__row li):is(:hover, :focus-within) :is(.pc2__save, .cs6__save), html:not(#z) :is(.pc2__save, .cs6__save):has([aria-pressed='true']) { opacity: 1; transform: none; }
+html:not(#z) :is(.cs6__track li, .cs6__row li) { position: relative; }
+@media (hover: none) { html:not(#z) :is(.pc2__save, .cs6__save), html:not(#z) .ctab__save .cc__save { opacity: 1; transform: none; } }
+html:not(#z) .cx__bar { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.ctab__plats small { font-size: 12px; color: var(--text-subtle); }

@@ -17,7 +17,6 @@ export function CaseCard({ c, lang }: { c: CaseStudy; lang: string; wide?: boole
       </header>
       {lead ? <p className="hm-case__big"><b className="num">{lead.value}</b><span>{lead.label}</span></p> : null}
       <h3 className="hm-case__name"><Link href={href(lang, `/case-studies/${c.slug}`)} className="hm-case__link" data-cta="case_card_open" prefetch={false}>{c.client}</Link></h3>
-      <p className="hm-case__sum">{c.summary}</p>
       <span className="tlink">Read the case<Arrow size={15} /></span>
     </article>
   )

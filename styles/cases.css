@@ -46,7 +46,7 @@
 .cs-tile__who p { color: var(--ink-2); font-size: 14.5px; }
 .cs-tile__quote { position: relative; padding: 14px 16px 14px 40px; border-radius: 16px; background: var(--grey); }
 .cs-tile__quote::before { content: '“'; position: absolute; left: 12px; top: 2px; font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--ink-3); }
-.cs-tile__quote q { font-family: var(--serif); font-style: italic; font-size: 1.05rem; line-height: 1.35; quotes: none; }
+.cs-tile__quote q { font-family: var(--serif); font-style: normal; font-size: 1.05rem; line-height: 1.35; quotes: none; }
 .cs-tile__quote cite { display: block; margin-top: 6px; font-style: normal; font-size: 12.5px; color: var(--ink-3); }
 .cs-tile__stats { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12.5px; color: var(--ink-3); }
 .cs-tile__stats li { display: grid; }
@@ -78,7 +78,7 @@
 
 /* next case CTA */
 .cs-next { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px 36px; padding: clamp(22px, 2.8vw, 40px); border-radius: 30px; background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--ink); overflow: hidden; }
-.cs-next__no { font-family: var(--serif); font-style: italic; font-size: clamp(4.5rem, 9vw, 8.5rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.cs-next__no { font-family: var(--serif); font-style: normal; font-size: clamp(4.5rem, 9vw, 8.5rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
 .cs-next p:not(.cs-next__no) { max-width: 56ch; margin-top: 8px; }
 .cs-next__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 @media (max-width: 960px) { .cs-next { grid-template-columns: 1fr; } .cs-next__no { font-size: 4.5rem; } }
@@ -89,7 +89,7 @@
 .cs-feat__stats--one b { font-size: clamp(4rem, 7vw, 6.5rem); }
 .cs-story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .cs-story li { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(20px, 2.2vw, 28px); border-radius: 26px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); }
-.cs-story__n { font-family: var(--serif); font-style: italic; font-size: 2.4rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--ink); }
+.cs-story__n { font-family: var(--serif); font-style: normal; font-size: 2.4rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--ink); }
 .cs-story--quote .cs-story__n { -webkit-text-stroke-color: var(--accent-on-dark); }
 .cs-story__k { font-size: var(--fs-k); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
 .cs-story li > p { font-size: 1.08rem; line-height: 1.5; }
@@ -97,7 +97,7 @@
 .cs-story .cs-story--result .cs-story__k { color: var(--accent-ink); }
 .cs-story .cs-story--quote { background: var(--dark); color: #fff; box-shadow: none; }
 .cs-story--quote .cs-story__k, .cs-story--quote cite, .cs-story--quote > p { color: var(--on-dark-2); }
-.cs-story--quote blockquote q { font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.35; }
+.cs-story--quote blockquote q { font-family: var(--serif); font-style: normal; font-size: 1.35rem; line-height: 1.35; }
 .cs-story--quote cite { font-style: normal; font-size: 13px; }
 .cs-story--quote .btn { margin-top: auto; }
 @media (max-width: 960px) { .cs-story { grid-template-columns: 1fr; } }

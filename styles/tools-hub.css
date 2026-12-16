@@ -32,7 +32,7 @@
 
 .th-card--lead { grid-column: span 2; background: var(--accent); color: var(--accent-ink); }
 .th-card--lead .h3 { font-size: var(--fs-h3l); }
-.th-card--lead .th-card__job { color: var(--accent-ink); font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.25; }
+.th-card--lead .th-card__job { color: var(--accent-ink); font-family: var(--serif); font-style: normal; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.25; }
 .th-card--lead .th-card__feat { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
 .th-card--lead .th-card__feat li { padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.5); }
 .th-card--lead .th-card__feat li span { display: grid; gap: 2px; font-size: 13.5px; }

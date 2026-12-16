@@ -94,7 +94,7 @@
 .bo-cc__no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; letter-spacing: 0.08em; }
 .bo-cc__row { display: flex; align-items: flex-end; justify-content: space-between; }
 .bo-cc__row small { font-size: 11.5px; color: var(--on-dark-2); }
-.bo-cc__row b { font-size: 17px; font-weight: 700; font-style: italic; letter-spacing: 0.04em; }
+.bo-cc__row b { font-size: 17px; font-weight: 700; font-style: normal; letter-spacing: 0.04em; }
 
 .bo-use { display: grid; gap: 12px; align-content: start; }
 .bo-use .wcard__h { margin-bottom: 0; }

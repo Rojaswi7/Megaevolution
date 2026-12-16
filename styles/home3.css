@@ -176,3 +176,26 @@ html:not(#z) .hm-brief__chips .chip { min-height: 32px; height: 32px; padding: 0
 /* ---------- merged blocks: logos sit in the hero, client quotes sit under the cases ---------- */
 .hero3__logos { margin-top: var(--hdr-gap); }
 .hm-sub { margin: var(--hdr-gap) 0 var(--p-space-6); font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-subtle); }
+
+/* ---------- image areas, gently alive (team feedback: more dynamic, but not too much) ---------- */
+.hw__tile { animation: none; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.hw__tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+.hw__face { position: absolute; inset: 0; animation: hw-fade 0.7s ease both; }
+.hw__face img { animation: hw-drift 14s ease-in-out infinite alternate; animation-delay: inherit; transform-origin: 50% 40%; }
+@keyframes hw-fade { from { opacity: 0; transform: scale(1.03); } }
+@keyframes hw-drift { from { transform: scale(1); } to { transform: scale(1.08); } }
+/* photos on cards zoom a touch on hover */
+:is(.pc2__ph, .cs6__ph, .cs2c__ph, .cp-tile) { overflow: hidden; }
+:is(.pc2__ph, .cs6__ph, .cs2c__ph, .cp-tile) img { transition: transform 0.5s ease; }
+:is(.pc2, .cs6__card, .cs2c, .cp-tile):hover :is(.pc2__ph, .cs6__ph, .cs2c__ph) img, .cp-tile:hover img { transform: scale(1.05); }
+/* sections rise in once as they enter the page */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section:not(:first-child) { animation: sec-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 28%; }
+    @keyframes sec-rise { from { opacity: 0.35; transform: translateY(16px); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .hw__face, .hw__face img { animation: none; } }
+
+/* ---------- fewer words: short phrases with an icon ---------- */
+.split .split__card p { display: flex; align-items: center; gap: 8px; font-weight: 500; }
