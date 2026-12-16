@@ -81,8 +81,9 @@ export default async function Home({ params }: P) {
       <JsonLd data={[orgLd(), websiteLd()]} />
 
       {/* 1 — hero: headline and search on the left, an ordered wall of creator posts on the right */}
+      <div className="lgp" data-mode="dark">
+      <HeroWall />
       <section className="hero3 lgh on-dark">
-        <HeroWall />
         <div className="wrap lgh__in">
           <div className="hero3__copy lgh__panel" data-lg data-lg-rim="40" data-lg-bend="110" data-lg-blur="1.4">
             <p className="eyebrow">Creator marketing · 11 markets</p>
@@ -96,7 +97,7 @@ export default async function Home({ params }: P) {
           </div>
         </div>
       </section>
-      <section className="wrap logos" aria-label="Brands we have worked with">
+      <section className="wrap logos lgs lgs--thin" data-lg data-lg-rim="30" data-lg-bend="80" data-lg-blur="7" aria-label="Brands we have worked with">
           <p className="eyebrow eyebrow--plain">Brands we’ve worked with</p>
           <ul>
             {CLIENT_LOGOS.map((l) => <li key={l} title={`${l} logo — TODO: real logo file`}>{l}</li>)}
@@ -104,7 +105,7 @@ export default async function Home({ params }: P) {
       </section>
 
       {/* 4 — how can we help */}
-      <section className="wrap sec" id="help">
+      <section className="wrap sec lgs" data-lg data-lg-rim="30" data-lg-bend="80" data-lg-blur="7" id="help">
         <SectionHead eyebrow="How can we help?" title="Three ways in.|Pick one.">Switch any time.</SectionHead>
         <div className="split">
           <Link className="split__card" href={href(lang, '/creators')} data-cta="splitter_find_creators" prefetch={false}>
@@ -136,24 +137,24 @@ export default async function Home({ params }: P) {
       </section>
 
       {/* 4b — creators on the platform */}
-      <section className="wrap sec--tight home-results" aria-labelledby="h-results">
+      <section className="wrap sec--tight home-results lgs" data-lg data-lg-rim="30" data-lg-bend="80" data-lg-blur="7" aria-labelledby="h-results">
         <CreatorStrip lang={lang} creators={slice.slice(0, 12) as typeof CREATORS} total={CREATORS.length} />
       </section>
 
       {/* 5 — market map */}
-      <section className="wrap sec" id="markets">
+      <section className="wrap sec lgs" data-lg data-lg-rim="30" data-lg-bend="80" data-lg-blur="7" id="markets">
         <SectionHead eyebrow="Markets" title="Every market differs.|We’re in each one.">Run many countries at once, through one point of contact.</SectionHead>
         <MarketMap lang={lang} />
       </section>
 
       {/* 6 — tools */}
-      <section className="wrap sec" id="tools">
+      <section className="wrap sec lgs" data-lg data-lg-rim="30" data-lg-bend="80" data-lg-blur="7" id="tools">
         <SectionHead eyebrow="Tools" title="Our managers’ tools,|open to you."><TLink lang={lang} to="/tools" cta="home_all_tools">See all tools</TLink></SectionHead>
         <ToolsShowcase lang={lang} />
       </section>
 
       {/* 7 — Video Editing Studio: a person edits your footage */}
-      <section className="wrap sec" id="studio">
+      <section className="wrap sec lgs" data-lg data-lg-rim="30" data-lg-bend="80" data-lg-blur="7" id="studio">
         <div className="hm-studio">
           <div className="hm-studio__copy">
             <p className="eyebrow">Video Editing Studio <RoadmapTag status="dev" /></p>
@@ -166,7 +167,7 @@ export default async function Home({ params }: P) {
       </section>
 
       {/* 8 — proof */}
-      <section className="wrap sec" id="proof">
+      <section className="wrap sec lgs" data-lg data-lg-rim="30" data-lg-bend="80" data-lg-blur="7" id="proof">
         <SectionHead eyebrow="Proof" title="Real campaigns.|Real results.">
           <span className="proof__stats"><b className="num">{PROOF.views}</b> views · <b className="num">{PROOF.engagement}</b> avg. engagement, {PROOF.reports} reports.</span>
         </SectionHead>
@@ -181,7 +182,7 @@ export default async function Home({ params }: P) {
       </section>
 
       {/* 9 — Connect your AI: one question, one answer */}
-      <section className="wrap sec" id="ai">
+      <section className="wrap sec lgs" data-lg data-lg-rim="30" data-lg-bend="80" data-lg-blur="7" id="ai">
         <div className="hm-ai">
           <div className="hm-ai__copy">
             <p className="eyebrow">Connect your AI <RoadmapTag status="live" /></p>
@@ -204,15 +205,16 @@ export default async function Home({ params }: P) {
       </section>
 
       {/* 11 — FAQ */}
-      <section className="wrap sec" id="faq">
+      <section className="wrap sec lgs" data-lg data-lg-rim="30" data-lg-bend="80" data-lg-blur="7" id="faq">
         <FaqCards lang={lang} items={HOME_FAQ} />
       </section>
 
       {/* 12 — start a campaign: the brief form */}
       <section className="lgb" id="brief">
-        <HeroWall />
         <div className="wrap"><BriefForm lang={lang} /></div>
       </section>
+
+      </div>
 
       <StickyCta lang={lang} to="/creators" cta="search_creators" label={CTA.search} />
     </>
