@@ -34,11 +34,11 @@ export function GateDialog({ lang, reason, title, text, onClose }: { lang: strin
   }, [reason, onClose])
   return (
     <div className="cmdk" role="dialog" aria-modal="true" aria-label={title} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="cmdk__box" style={{ padding: 28, gap: 14, maxWidth: 440, height: 'auto' }}>
+      <div className="cmdk__box" style={{ padding: 'var(--space-28)', gap: 'var(--space-14)', maxWidth: 440, height: 'auto' }}>
         <span className="tag tag--accent" style={{ alignSelf: 'flex-start' }}>Free account</span>
         <h2 className="h3">{title}</h2>
         <p style={{ color: 'var(--ink-2)' }}>{text}</p>
-        <div className="row" style={{ marginTop: 6 }}>
+        <div className="row" style={{ marginTop: 'var(--space-6)' }}>
           <Link className="btn" href={href(lang, `/signup?from=${reason}`)} data-cta={`gate_signup_${reason}`} onClick={() => track('gate_converted', { gate: reason, to: 'signup' })}>Sign up free<Arrow /></Link>
           <Link className="btn btn--ghost" href={href(lang, '/login')} data-cta={`gate_login_${reason}`} onClick={() => track('gate_converted', { gate: reason, to: 'login' })}>Log in</Link>
         </div>

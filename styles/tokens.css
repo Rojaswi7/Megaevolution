@@ -79,6 +79,7 @@
   --p-radius-6: 6px;
   --p-radius-10: 10px;
   --p-radius-14: 14px;
+  --p-radius-16: 16px;
   --p-radius-20: 20px;
   --p-radius-28: 28px;
   --p-radius-pill: 999px;
@@ -199,20 +200,40 @@
 
 /* ---------- layer 2: type, radius and spacing roles (same in both modes) ---------- */
 :root {
-  --fs-title: clamp(36px, 4.8vw, var(--p-text-64));
-  --fs-section: clamp(28px, 3.4vw, var(--p-text-48));
-  --fs-card-lg: var(--p-text-20);
-  --fs-card: var(--p-text-18);
-  --fs-lede: clamp(17px, 1.4vw, var(--p-text-20));
-  --fs-body: var(--p-text-16);
-  --fs-small: var(--p-text-14);
-  --fs-label: var(--p-text-11);
+  /* type ladder: the only font sizes on the site */
+  --fs-title: clamp(36px, 4.8vw, var(--p-text-64));     /* page title */
+  --fs-section: clamp(28px, 3.4vw, var(--p-text-48));   /* section title */
+  --fs-head: clamp(24px, 2.6vw, 32px);                  /* large heading inside a section */
+  --fs-head-sm: clamp(20px, 2vw, 24px);                 /* small heading, big figure */
+  --fs-card-lg: var(--p-text-20);                       /* large card title */
+  --fs-card: var(--p-text-18);                          /* card title */
+  --fs-lede: clamp(17px, 1.4vw, var(--p-text-20));      /* lead paragraph */
+  --fs-body: var(--p-text-16);                          /* body copy */
+  --fs-small: var(--p-text-14);                         /* secondary copy, buttons, table cells */
+  --fs-note: var(--p-text-13);                          /* helper text, chips */
+  --fs-caption: 12px;                                   /* captions, meta */
+  --fs-label: var(--p-text-11);                         /* small caps labels */
+  --fs-micro: 10px;                                     /* badges on media */
 
-  --r-control: var(--p-radius-10);  /* inputs, table cells, small tiles */
-  --r-tile: var(--p-radius-14);
-  --r-card: var(--p-radius-20);
-  --r-panel: var(--p-radius-28);
-  --r-pill: var(--p-radius-pill);
+  /* radius ladder: boxes share ONE radius */
+  --r-hair: 3px;                    /* bars, ticks */
+  --r-xs: var(--p-radius-6);        /* tags, small badges */
+  --r-control: var(--p-radius-10);  /* inputs, small tiles */
+  --r-box: var(--p-radius-16);      /* every card, panel, photo tile and block */
+  --r-tile: var(--r-box);
+  --r-card: var(--r-box);
+  --r-panel: var(--r-box);
+  --r-pill: var(--p-radius-pill);   /* buttons, chips */
+
+  /* spacing scale: the only paddings, margins and gaps on the site */
+  --space-2: 2px; --space-4: 4px; --space-6: 6px; --space-8: 8px; --space-10: 10px; --space-12: 12px; --space-14: 14px; --space-16: 16px;
+  --space-20: 20px; --space-24: 24px; --space-28: 28px; --space-32: 32px; --space-40: 40px; --space-48: 48px; --space-56: 56px; --space-64: 64px;
+  --space-80: 80px; --space-96: 96px; --space-112: 112px; --space-144: 144px;
+
+  /* colour channels for see-through tints */
+  --white-rgb: 255 255 255;
+  --black-rgb: 0 0 0;
+  --navy-rgb: 14 13 57;
 
   --sec-gap: clamp(64px, 9vw, var(--p-space-36)); /* between sections */
   --hdr-gap: clamp(var(--p-space-8), 4.4vw, 64px);    /* section title to content */
@@ -250,8 +271,11 @@
   --fs-h3: var(--fs-card);
   --fs-h4: var(--fs-card);
   --fs-k: var(--fs-label);
-  --r-s: var(--p-radius-10);
-  --r-m: 16px;
-  --r-l: 24px;
-  --r-xl: 32px;
+  --r-s: var(--r-control);
+  --r-m: var(--r-box);
+  --r-l: var(--r-box);
+  --r-xl: var(--r-box);
 }
+
+/* page top: the same distance from the breadcrumbs to the page header on every page */
+:root { --page-top: var(--space-8); --title-gap: var(--space-12); }

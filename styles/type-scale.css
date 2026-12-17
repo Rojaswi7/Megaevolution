@@ -18,4 +18,4 @@
 /* a page-title class used on a section heading (final CTA slabs, spotlight cards) stays section-sized */
 .cs-feat__copy h2.h1, .slab.final h2.h1 { font-size: var(--fs-h2); }
 /* secondary paragraph under an intro */
-.body-2 { font-size: 1rem; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+.body-2 { font-size: var(--fs-body); line-height: 1.6; color: var(--ink-2); max-width: 62ch; }

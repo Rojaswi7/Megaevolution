@@ -32,7 +32,7 @@ export default async function BlogPage({ params }: P) {
           </div>
           <NewsletterForm source="blog" />
         </div>
-        <div className="row" style={{ marginTop: 28 }}>
+        <div className="row" style={{ marginTop: 'var(--space-28)' }}>
           <Cta lang={lang} to="/creators" cta="blog_search_creators">Search creators</Cta>
           <TLink lang={lang} to="/markets" cta="blog_to_markets">See every market</TLink>
         </div>

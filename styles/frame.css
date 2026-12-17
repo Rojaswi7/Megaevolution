@@ -3,7 +3,7 @@
 :root { --frame: 12px; --frame-r: 26px; }
 html::after {
   content: ''; position: fixed; inset: var(--frame); z-index: 85; pointer-events: none;
-  border-radius: var(--frame-r); box-shadow: 0 0 0 calc(var(--frame) + 40px) #fff;
+  border-radius: var(--frame-r); box-shadow: 0 0 0 calc(var(--frame) + 40px) var(--p-white);
 }
 /* keep the page's own edge content clear of the frame */
 .dock { left: calc(var(--frame) + 12px); bottom: calc(var(--frame) + 12px); }

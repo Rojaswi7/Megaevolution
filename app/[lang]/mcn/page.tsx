@@ -72,7 +72,7 @@ export default async function McnPage({ params }: P) {
             </article>
           ))}
         </div>
-        <div className="row" style={{ marginTop: 28 }}>
+        <div className="row" style={{ marginTop: 'var(--space-28)' }}>
           <Cta lang={lang} to="/signup?as=mcn" cta="mcn_apply_after_features">Apply as an MCN</Cta>
         </div>
       </section>

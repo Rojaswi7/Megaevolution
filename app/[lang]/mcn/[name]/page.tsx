@@ -34,7 +34,7 @@ export default async function McnPublicPage({ params }: P) {
           <span className="ct-mcn__logo" aria-hidden="true">{m.initials}</span>
           <div>
             <p className="eyebrow">MCN · Template: {m.template} <RoadmapTag status="planned" /></p>
-            <h1 className="h1" style={{ marginTop: 12 }}>{m.name}</h1>
+            <h1 className="h1" style={{ marginTop: 'var(--space-12)' }}>{m.name}</h1>
             <p><Flag market={m.market} title={market.name} />{m.city}, {market.name} · {m.tagline}</p>
           </div>
           <div className="ct-mcn__stats">{m.stats.map((s) => <Stat key={s.label} value={s.value} label={s.label} />)}</div>
@@ -46,7 +46,7 @@ export default async function McnPublicPage({ params }: P) {
           <div className="card card--pad stack">
             <p className="eyebrow eyebrow--plain">About</p>
             <p className="lede" style={{ maxWidth: 'none' }}>{m.about}</p>
-            <p className="eyebrow eyebrow--plain" style={{ marginTop: 10 }}>Services</p>
+            <p className="eyebrow eyebrow--plain" style={{ marginTop: 'var(--space-10)' }}>Services</p>
             <ul className="ct-mcn__services">{m.services.map((s, i) => <li key={s}><small>{i + 1}</small>{s}</li>)}</ul>
           </div>
           <div className="card card--pad stack" id="contact">
@@ -60,7 +60,7 @@ export default async function McnPublicPage({ params }: P) {
       <section className="wrap sec">
         <SectionHead eyebrow="Roster" title={`Creators signed to|${m.name}.`}>Sample profiles for the mockup.</SectionHead>
         {roster.length ? <div className="cgrid">{roster.map((c) => <CreatorCard key={c.handle} c={c} lang={lang} />)}</div> : <p className="muted">The roster block is empty in this sample.</p>}
-        <div className="row" style={{ marginTop: 26 }}>
+        <div className="row" style={{ marginTop: 'var(--space-28)' }}>
           <Cta lang={lang} to={`/creators/${market.slug}`} cta="mcn_page_search_country">Search creators in {market.short}</Cta>
           <TLink lang={lang} to="/about-agency" cta="mcn_page_agency">Run a multi-country campaign with a manager</TLink>
         </div>
@@ -70,8 +70,8 @@ export default async function McnPublicPage({ params }: P) {
         <div className="band band--accent ct-app" style={{ gridTemplateColumns: 'minmax(0,1fr) auto' }}>
           <div>
             <p className="eyebrow">For creators</p>
-            <h2 className="h2" style={{ marginTop: 12 }}>Creator?<span className="it">Join {m.name}.</span></h2>
-            <p style={{ marginTop: 14, maxWidth: '48ch' }}>Sign up with this link and {m.name} reviews your application.</p>
+            <h2 className="h2" style={{ marginTop: 'var(--space-12)' }}>Creator?<span className="it">Join {m.name}.</span></h2>
+            <p style={{ marginTop: 'var(--space-14)', maxWidth: '48ch' }}>Sign up with this link and {m.name} reviews your application.</p>
           </div>
           <Cta lang={lang} to={`/signup?as=creator&mcn=${m.slug}`} cta="mcn_page_join" variant="dark" size="lg">Join {m.name}</Cta>
         </div>

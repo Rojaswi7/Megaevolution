@@ -159,7 +159,7 @@ export default async function MarketPage({ params }: P) {
 
       {/* nearby */}
       <section className="wrap sec" aria-labelledby="near">
-        <p className="eyebrow" id="near" style={{ marginBottom: 14 }}>Nearby markets</p>
+        <p className="eyebrow" id="near" style={{ marginBottom: 'var(--space-14)' }}>Nearby markets</p>
         <nav className="ag-near" aria-label="Nearby markets">
           {m.near.map((slug) => marketBySlug[slug]).filter(Boolean).map((n) => (
             <Link key={n.id} className="chip" href={href(lang, `/markets/${n.slug}`)} data-cta="market_nearby" prefetch={false}><Flag market={n.id} />Influencer marketing in {n.name}</Link>

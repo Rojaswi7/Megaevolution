@@ -135,8 +135,8 @@ export function SignupForm({ lang }: { lang: string }) {
   if (done) {
     return (
       <div className="stack">
-        <div className="form-ok" role="status" style={{ display: 'grid', gap: 6 }}>
-          <strong style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Icon name="check" />Your {cfg.label.toLowerCase()} account is ready.</strong>
+        <div className="form-ok" role="status" style={{ display: 'grid', gap: 'var(--space-6)' }}>
+          <strong style={{ display: 'flex', gap: 'var(--space-8)', alignItems: 'center' }}><Icon name="check" />Your {cfg.label.toLowerCase()} account is ready.</strong>
           <span>In the mockup you’re now signed in as the dummy {cfg.label.toLowerCase()} account ({account.name}).</span>
           {invited && role === 'creator' && join ? <span>Your application to join <b>{invited.name}</b> was sent. It shows as pending on your profile until they respond.</span> : null}
         </div>
@@ -156,7 +156,7 @@ export function SignupForm({ lang }: { lang: string }) {
     }}>
       <div>
         <span className="label">I’m signing up as</span>
-        <div className="ct-roles" role="group" aria-label="Account type" style={{ marginTop: 8 }}>
+        <div className="ct-roles" role="group" aria-label="Account type" style={{ marginTop: 'var(--space-8)' }}>
           {ROLES.map((r) => <button type="button" key={r.id} aria-pressed={role === r.id} onClick={() => { setR(r.id); track('signup_role_selected', { role: r.id }) }}>{r.label}<small>{r.sub}</small></button>)}
         </div>
       </div>

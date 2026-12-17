@@ -20,10 +20,10 @@ const COLOURS = {
   'Dark neutrals': ['--p-black', '--p-ink-950', '--p-ink-900', '--p-ink-800', '--p-ink-700', '--p-ink-600', '--p-ink-300', '--p-ink-200'],
   Status: ['--p-green-700', '--p-green-100', '--p-amber-700', '--p-amber-100', '--p-red-700', '--p-red-100', '--p-violet-800', '--p-violet-100'],
 }
-const SPACE = ['--p-space-1', '--p-space-2', '--p-space-3', '--p-space-4', '--p-space-5', '--p-space-6', '--p-space-8', '--p-space-10', '--p-space-14', '--p-space-20', '--p-space-28']
-const TYPE: [string, string][] = [['--fs-title', 'Page title'], ['--fs-section', 'Section title'], ['--fs-card-lg', 'Large card title'], ['--fs-card', 'Card title'], ['--fs-lede', 'Lead paragraph'], ['--fs-body', 'Body'], ['--fs-small', 'Small'], ['--fs-label', 'Label']]
-const RADII: [string, string][] = [['--r-control', 'Inputs, small tiles'], ['--r-tile', 'Tiles'], ['--r-card', 'Cards'], ['--r-panel', 'Panels'], ['--r-pill', 'Buttons, chips']]
-const ROLES: [string, string][] = [['--sec-gap', 'Between sections'], ['--hdr-gap', 'Section title to content'], ['--card-pad', 'Inside cards'], ['--stack', 'Between items in a card']]
+const SPACE = ['--space-2', '--space-4', '--space-6', '--space-8', '--space-10', '--space-12', '--space-14', '--space-16', '--space-20', '--space-24', '--space-28', '--space-32', '--space-40', '--space-48', '--space-56', '--space-64', '--space-80', '--space-96', '--space-112', '--space-144']
+const TYPE: [string, string][] = [['--fs-title', 'Page title'], ['--fs-section', 'Section title'], ['--fs-head', 'Large heading in a section'], ['--fs-head-sm', 'Small heading, big figure'], ['--fs-card-lg', 'Large card title'], ['--fs-card', 'Card title'], ['--fs-lede', 'Lead paragraph'], ['--fs-body', 'Body'], ['--fs-small', 'Secondary copy, buttons, table cells'], ['--fs-note', 'Helper text, chips'], ['--fs-caption', 'Captions, meta'], ['--fs-label', 'Small caps labels'], ['--fs-micro', 'Badges on media']]
+const RADII: [string, string][] = [['--r-hair', 'Bars, ticks'], ['--r-xs', 'Tags, small badges'], ['--r-control', 'Inputs, small tiles'], ['--r-box', 'Every card, panel, photo tile and block'], ['--r-pill', 'Buttons, chips']]
+const ROLES: [string, string][] = [['--sec-gap', 'Between sections'], ['--hdr-gap', 'Section title to content'], ['--card-pad', 'Inside cards'], ['--stack', 'Between items in a card'], ['--page-top', 'Breadcrumbs to page header'], ['--title-gap', 'Eyebrow to title']]
 
 export default async function ThemePage({ params }: P) {
   const { lang } = await params
@@ -53,7 +53,7 @@ export default async function ThemePage({ params }: P) {
             <ul className="tm-grid">{names.map((n) => <Swatch key={n} name={n} />)}</ul>
           </div>
         ))}
-        <h3 className="tm-h">Spacing scale</h3>
+        <h3 className="tm-h">Spacing scale (the only paddings, margins and gaps)</h3>
         <ul className="tm-list">{SPACE.map((n) => <Swatch key={n} name={n} kind="space" />)}</ul>
       </section>
 
