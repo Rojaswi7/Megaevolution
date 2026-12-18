@@ -5,3 +5,6 @@ next-env.d.ts
 .DS_Store
 *.tsbuildinfo
 .vercel
+
+# leftover from an earlier build; the served copies are in public/ds
+/public/design-system/

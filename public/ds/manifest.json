@@ -1,0 +1,100 @@
+{
+  "name": "MegaEvolution design system",
+  "theme": "yellow + navy",
+  "files": {
+    "tokens.css": "Every token as a CSS custom property, light and dark, one comment per token",
+    "tokens.json": "The same tokens resolved for light, dark and compact, with the brief's role name",
+    "components.css": "The basic components (ds-*). Needs tokens.css only",
+    "docs.mjs": "Per component: purpose, measurements, rules and the HTML of every example",
+    "standalone.html": "Every component drawn with tokens.css and components.css alone",
+    "README.md": "How to use the system, for developers and for AI tools",
+    "decisions.md": "Each decision and why"
+  },
+  "tokens": 203,
+  "components": [
+    {
+      "id": "button",
+      "name": "Button"
+    },
+    {
+      "id": "field",
+      "name": "Text field"
+    },
+    {
+      "id": "select",
+      "name": "Select and menu"
+    },
+    {
+      "id": "choice",
+      "name": "Checkbox, radio, switch"
+    },
+    {
+      "id": "badge",
+      "name": "Badge and status tag"
+    },
+    {
+      "id": "chip",
+      "name": "Chip"
+    },
+    {
+      "id": "card",
+      "name": "Card"
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs and segmented control"
+    },
+    {
+      "id": "table",
+      "name": "Table"
+    },
+    {
+      "id": "feedback",
+      "name": "Tooltip and toast"
+    },
+    {
+      "id": "modal",
+      "name": "Modal"
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar and empty state"
+    },
+    {
+      "id": "link",
+      "name": "Link"
+    },
+    {
+      "id": "divider",
+      "name": "Divider"
+    },
+    {
+      "id": "sechead",
+      "name": "Section heading"
+    },
+    {
+      "id": "media",
+      "name": "Media tile"
+    },
+    {
+      "id": "alert",
+      "name": "Alert"
+    },
+    {
+      "id": "loading",
+      "name": "Loading"
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion"
+    },
+    {
+      "id": "crumbs",
+      "name": "Breadcrumbs"
+    },
+    {
+      "id": "pages",
+      "name": "Pagination"
+    }
+  ]
+}

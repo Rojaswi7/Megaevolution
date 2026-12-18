@@ -1,5 +1,9 @@
 /* =====================================================================================
-   MegaEvolution design system — one set of rules every page follows.
+   CURRENT SITE ONLY — this is not the design system.
+   The design system is design-system/tokens.css and design-system/components.css; it names no page.
+   This file ties today's page layouts to the system's values and goes away with those layouts.
+
+   One set of rules every current page follows.
    Loaded last. Rules are prefixed with `html:not(#z)` so they outrank page stylesheets,
    which load after the layout's CSS. Change a size, colour or box here, not per page.
 

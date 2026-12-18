@@ -1,8 +1,8 @@
-// Reads design-system/tokens.json (built from styles/tokens.css) for the /design-system page.
+// Reads design-system/tokens.json (built from design-system/tokens.css) for the /design-system pages.
 import data from '@/design-system/tokens.json'
 
 export type Mode = 'light' | 'dark'
-type Token = { layer: string; value: string; light: string; dark?: string; compact?: string; use?: string }
+type Token = { layer: string; value: string; light: string; dark?: string; compact?: string; role?: string; use?: string }
 const TOKENS: Record<string, Token> = data.tokens
 export const TOKEN_COUNT = data.count
 
@@ -13,7 +13,9 @@ export function tokenValue(name: string, mode: Mode = 'light'): string {
 }
 export const compactValue = (name: string): string => TOKENS[name]?.compact ?? tokenValue(name)
 export const tokenUse = (name: string): string => TOKENS[name]?.use ?? ''
+export const tokenRole = (name: string): string => TOKENS[name]?.role ?? ''
 export const primitives = (prefix: string): string[] => Object.keys(TOKENS).filter((n) => n.startsWith(prefix))
+export const rolePairs = (): [string, string][] => Object.entries(TOKENS).filter(([, t]) => t.role).map(([n, t]) => [n, t.role ?? ''])
 
 type Rgba = [number, number, number, number]
 function parse(colour: string): Rgba | null {
