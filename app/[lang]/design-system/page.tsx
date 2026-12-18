@@ -51,8 +51,8 @@ const TEXTS: ColourRow[] = [
 ]
 const BORDERS: ColourRow[] = [
   ['--border', 'Hairlines: card outlines, dividers, table lines. Decorative', '--bg'],
-  ['--border-strong', 'Outline buttons, checkbox and radio at rest', '--bg'],
-  ['--input-border', 'Field outline', '--input-bg', 3],
+  ['--border-strong', 'Outline buttons and decorative outlines', '--bg'],
+  ['--input-border', 'Outline of fields, checkboxes, radios and switches', '--input-bg', 3],
   ['--border-emphasis', 'Selected card, active outline', '--bg', 3],
   ['--border-danger', 'Field with an error', '--bg', 3],
   ['--focus-ring', 'Keyboard focus ring', '--bg', 3],
