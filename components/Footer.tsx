@@ -61,6 +61,7 @@ export default function Footer({ lang, dict }: { lang: string; dict: Dict }) {
             <li><L to="/help/terms">Terms</L></li>
             <li><L to="/help/privacy">Privacy</L></li>
             <li><L to="/help/cookies">Cookies</L></li>
+            <li><L to="/design-system">Design system</L></li>
           </ul>
         </div>
       </div>

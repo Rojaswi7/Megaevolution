@@ -19,13 +19,20 @@
   --p-yellow-400: #ffdc5a;
   --p-yellow-500: #ffd12e; /* the brand yellow */
   --p-yellow-600: #f2c200;
+  --p-yellow-700: #dcb100;
   --p-yellow-800: #8a6500;
   --p-yellow-900: #3a3000;
-  /* navy (light-mode ink) */
-  --p-navy-900: #0e0d39;
+  /* navy: the ink in light mode, the surfaces in dark mode */
+  --p-navy-950: #08082b;
+  --p-navy-900: #0e0d39; /* the brand navy */
+  --p-navy-850: #151447;
   --p-navy-800: #1b1a50;
+  --p-navy-700: #282768;
+  --p-navy-650: #34337a;
   --p-navy-600: #45446b;
   --p-navy-500: #5f5e7e;
+  --p-navy-300: #a9a8c8;
+  --p-navy-200: #cbcae0;
   /* neutrals, light */
   --p-white: #ffffff;
   --p-grey-50: #f4f5f9;
@@ -84,10 +91,14 @@
   --p-radius-28: 28px;
   --p-radius-pill: 999px;
 
-  /* shadows */
+  /* shadows: four levels, navy-tinted in light mode and black in dark mode */
   --p-shadow-1: 0 1px 2px rgb(14 13 57 / 0.06), 0 8px 24px rgb(14 13 57 / 0.08);
+  --p-shadow-raised: 0 2px 6px rgb(14 13 57 / 0.08), 0 12px 32px rgb(14 13 57 / 0.14);
+  --p-shadow-toast: 0 4px 12px rgb(14 13 57 / 0.1), 0 16px 40px rgb(14 13 57 / 0.18);
   --p-shadow-2: 0 24px 64px rgb(14 13 57 / 0.24);
   --p-shadow-1-dark: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.5);
+  --p-shadow-raised-dark: 0 2px 6px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.55);
+  --p-shadow-toast-dark: 0 4px 12px rgb(0 0 0 / 0.5), 0 16px 40px rgb(0 0 0 / 0.6);
   --p-shadow-2-dark: 0 24px 64px rgb(0 0 0 / 0.7);
 
   /* fonts and layout */
@@ -118,22 +129,43 @@
   --btn-primary-bg: var(--accent);
   --btn-primary-text: var(--on-accent);
   --btn-primary-hover: var(--accent-hover);
+  --btn-primary-pressed: var(--p-yellow-700);
   --btn-secondary-bg: var(--p-navy-900);
   --btn-secondary-text: var(--p-white);
   --btn-secondary-hover: var(--p-navy-800);
+  --btn-secondary-pressed: var(--p-navy-700);
 
   --input-bg: var(--p-white);
-  --input-border: var(--border-strong);
+  --input-border: rgb(14 13 57 / 0.5);       /* field outline — 3.6:1 on white */
   --input-text: var(--text);
   --focus-ring: var(--p-navy-900);
 
-  --shadow-card: var(--p-shadow-1);
-  --shadow-modal: var(--p-shadow-2);
+  --shadow-card: var(--p-shadow-1);          /* level 1: a card that floats */
+  --shadow-raised: var(--p-shadow-raised);   /* level 2: menus, popovers */
+  --shadow-toast: var(--p-shadow-toast);     /* level 3: toasts */
+  --shadow-modal: var(--p-shadow-2);         /* level 4: modals */
+
+  --surface-sunken: var(--p-grey-50);        /* wells, tracks, switch rail */
+  --surface-hover: rgb(14 13 57 / 0.05);     /* hovered row or menu item */
+  --surface-selected: var(--p-yellow-100);   /* selected row, card or chip */
+  --surface-inverse: var(--p-navy-900);      /* tooltips and toasts */
+  --text-on-inverse: var(--p-white);
+  --text-placeholder: var(--p-navy-500);     /* placeholder in inputs — 5.6:1 on white */
+  --text-disabled: rgb(14 13 57 / 0.4);      /* disabled labels: exempt from contrast rules */
+  --text-link: var(--p-navy-900);            /* links are navy and underlined */
+  --border-emphasis: var(--p-navy-900);      /* selected or focused outline */
+  --border-danger: var(--p-red-700);         /* outline of a field with an error */
+  --fill-danger: var(--p-red-700);           /* destructive button */
+  --fill-danger-hover: var(--p-red-800);
+  --on-danger: var(--p-white);
+  --fill-disabled: var(--p-grey-100);        /* disabled button or control */
+  --scrim: rgb(14 13 57 / 0.55);             /* behind a modal */
 
   --ok: var(--p-green-700);   --ok-bg: var(--p-green-100);   --ok-ink: var(--p-green-800);
   --warn: var(--p-amber-700); --warn-bg: var(--p-amber-100); --warn-ink: var(--p-amber-800);
   --bad: var(--p-red-700);    --bad-bg: var(--p-red-100);    --bad-ink: var(--p-red-800);
-  --info-bg: var(--p-violet-100); --info-ink: var(--p-violet-800);
+  --info: var(--p-violet-800); --info-bg: var(--p-violet-100); --info-ink: var(--p-violet-800);
+  --neutral: var(--p-navy-500); --neutral-bg: var(--p-grey-50); --neutral-ink: var(--p-navy-600);
 
   /* the one highlighted block allowed per page (navy in light mode) */
   --highlight-bg: var(--p-navy-900);
@@ -155,45 +187,67 @@
   color-scheme: light;
 }
 
-/* ---------- layer 2: semantic, dark mode (black + yellow) ---------- */
+/* ---------- layer 2: semantic, dark mode (navy + yellow) ---------- */
 [data-mode='dark'] {
-  --bg: var(--p-black);
-  --surface: var(--p-ink-950);
-  --surface-raised: var(--p-ink-900);
+  --bg: var(--p-navy-900);
+  --surface: var(--p-navy-850);
+  --surface-raised: var(--p-navy-800);
   --text: var(--p-white);
-  --text-muted: var(--p-ink-200);
-  --text-subtle: var(--p-ink-300);
+  --text-muted: var(--p-navy-200);      /* 11.6:1 on the page */
+  --text-subtle: var(--p-navy-300);     /* 7.9:1 on the page */
   --border: rgb(255 255 255 / 0.14);
-  --border-strong: rgb(255 255 255 / 0.32);
+  --border-strong: rgb(255 255 255 / 0.34);
   --accent-hover: var(--p-yellow-400);
-  --accent-soft: var(--p-yellow-900);
-  --on-accent: var(--p-ink-950);
+  --accent-soft: rgb(255 209 46 / 0.16);
+  --on-accent: var(--p-navy-900);
   --accent-text: var(--p-yellow-500);
 
   --btn-secondary-bg: var(--p-white);
-  --btn-secondary-text: var(--p-ink-950);
-  --btn-secondary-hover: var(--p-ink-200);
+  --btn-secondary-text: var(--p-navy-900);
+  --btn-secondary-hover: var(--p-navy-200);
+  --btn-secondary-pressed: var(--p-navy-300);
+  --btn-primary-pressed: var(--p-yellow-600);
 
-  --input-bg: var(--p-ink-950);
+  --input-bg: var(--p-navy-950);
+  --input-border: rgb(255 255 255 / 0.45);
   --focus-ring: var(--p-yellow-500);
 
   --shadow-card: var(--p-shadow-1-dark);
+  --shadow-raised: var(--p-shadow-raised-dark);
+  --shadow-toast: var(--p-shadow-toast-dark);
   --shadow-modal: var(--p-shadow-2-dark);
+
+  --surface-sunken: var(--p-navy-950);
+  --surface-hover: rgb(255 255 255 / 0.07);
+  --surface-selected: rgb(255 209 46 / 0.16);
+  --surface-inverse: var(--p-white);
+  --text-on-inverse: var(--p-navy-900);
+  --text-placeholder: var(--p-navy-300);
+  --text-disabled: rgb(255 255 255 / 0.4);
+  --text-link: var(--p-white);
+  --border-emphasis: var(--p-yellow-500);
+  --border-danger: var(--p-red-300);
+  --fill-danger: var(--p-red-300);
+  --fill-danger-hover: var(--p-red-200);
+  --on-danger: var(--p-navy-900);
+  --fill-disabled: var(--p-navy-800);
+  --scrim: rgb(0 0 0 / 0.6);
 
   --ok: var(--p-green-300);   --ok-bg: var(--p-green-950);   --ok-ink: var(--p-green-200);
   --warn: var(--p-amber-300); --warn-bg: var(--p-amber-950); --warn-ink: var(--p-amber-200);
   --bad: var(--p-red-300);    --bad-bg: var(--p-red-950);    --bad-ink: var(--p-red-200);
-  --info-bg: var(--p-violet-950); --info-ink: var(--p-violet-200);
+  --info: var(--p-violet-200); --info-bg: var(--p-violet-950); --info-ink: var(--p-violet-200);
+  --neutral: var(--p-navy-300); --neutral-bg: var(--p-navy-800); --neutral-ink: var(--p-navy-200);
 
-  --highlight-bg: var(--p-ink-900);
-  --highlight-bg-2: var(--p-ink-800);
+  --highlight-bg: var(--p-navy-800);
+  --highlight-bg-2: var(--p-navy-700);
 
   --ink-rgb: 255 255 255;
   --shadow-rgb: 0 0 0;
 
-  --t0: var(--p-ink-800); --t0i: var(--p-yellow-500);
-  --t1i: var(--p-ink-950);
-  --t2: var(--p-ink-900); --t3: var(--p-ink-800); --t4: var(--p-ink-950); --t5: var(--p-ink-700); --t6: var(--p-ink-600);
+  --t0: var(--p-navy-700); --t0i: var(--p-yellow-500);
+  --t1i: var(--p-navy-900);
+  --t2: var(--p-navy-800); --t3: var(--p-navy-700); --t4: var(--p-navy-850); --t5: var(--p-navy-650); --t6: var(--p-navy-600);
   --t7: var(--p-yellow-900); --t7i: var(--p-white);
   color-scheme: dark;
 }
@@ -279,3 +333,63 @@
 
 /* page top: the same distance from the breadcrumbs to the page header on every page */
 :root { --page-top: var(--space-8); --title-gap: var(--space-12); }
+
+/* ---------- layer 2: borders, motion, layers, opacity, icons, controls (same in both modes) ---------- */
+:root {
+  /* border widths */
+  --bw-hair: 1px;       /* dividers, card outlines, table lines */
+  --bw-control: 1.5px;  /* outline buttons, checkboxes, radios */
+  --bw-focus: 2px;      /* focus ring, selected card */
+
+  /* duration */
+  --dur-fast: 120ms;    /* hover and press colour changes */
+  --dur-base: 200ms;    /* menus, toggles, tabs */
+  --dur-slow: 320ms;    /* modals, toasts, panels */
+
+  /* easing */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);   /* things that move and stay */
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);      /* things arriving */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);       /* things leaving */
+
+  /* layers */
+  --z-base: 0;
+  --z-raised: 1;        /* a card or badge above its neighbours */
+  --z-sticky: 60;       /* sticky header and bars */
+  --z-dropdown: 70;     /* menus and popovers */
+  --z-overlay: 80;      /* scrim */
+  --z-modal: 90;        /* modal */
+  --z-toast: 100;       /* toast */
+  --z-tooltip: 200;     /* tooltip */
+
+  /* opacity */
+  --op-disabled: 0.45;  /* a whole disabled control */
+  --op-subtle: 0.7;     /* quiet decoration */
+  --op-scrim: 0.55;     /* overlay behind a modal */
+
+  /* icons: one outline set, 24px grid, round caps */
+  --icon-sm: 16px;      /* inside buttons, tags and table cells */
+  --icon-md: 20px;      /* next to body text, nav */
+  --icon-lg: 24px;      /* card and feature icons */
+  --icon-xl: 32px;      /* empty states */
+  --icon-stroke: 1.7;
+
+  /* control heights */
+  --ctl-sm: 36px;
+  --ctl-md: 44px;
+  --ctl-lg: 50px;
+
+  /* density: comfortable is the default (landing pages) */
+  --ctl-h: var(--ctl-md);          /* inputs, selects, default buttons */
+  --row-h: 56px;                   /* table row */
+  --cell-pad: var(--space-16);     /* table cell side padding */
+  --field-gap: var(--space-16);    /* between form fields */
+  --panel-pad: var(--card-pad);    /* inside a panel */
+}
+/* compact: work pages, tables and dashboards */
+[data-density='compact'] {
+  --ctl-h: var(--ctl-sm);
+  --row-h: 40px;
+  --cell-pad: var(--space-12);
+  --field-gap: var(--space-12);
+  --panel-pad: var(--space-16);
+}

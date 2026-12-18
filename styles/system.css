@@ -8,7 +8,7 @@
    Boxes     card (hairline) · tint (grey) · panel (yellow band for the closing call to action)
    Radius    tile 14 · card 20 · panel 28
    Spacing   like Wise: one idea per section, sections --sec-gap apart (112px on desktop)
-   Palette   light: white + yellow, navy as ink · dark: black + yellow (tokens in tokens.css)
+   Palette   light: white + yellow, navy as ink · dark: navy + yellow (tokens in tokens.css)
    ===================================================================================== */
 
 /* ---------- type roles ---------- */
@@ -270,7 +270,7 @@ html:not(#z) .ws .pf-ring b { background: var(--surface); color: var(--ink); }
 html:not(#z) .ws :is(.wb2-band, .bw-head, .bo-head, .pf-hero)::after, html:not(#z) .ws :is(.wb2-band, .bw-head, .bo-head, .pf-hero)::before { display: none; }
 
 /* =====================================================================================
-   Theme, 28 Nov 2026: white + yellow (light) · black + yellow (dark). Structure like Wise:
+   Theme, 28 Nov 2026: white + yellow (light) · navy + yellow (dark). Structure like Wise:
    a light header and footer, one idea per section, the same generous gap between sections.
    ===================================================================================== */
 /* no frame: the page itself is white */
@@ -435,11 +435,9 @@ html:not(#z) .hdr__nav .hdr__ao { display: none; }
 
 /* ---------- emphasis without italics (team feedback: upright text is easier to read) ----------
    The second half of a heading used to be italic serif. It is now upright, in the same face as the
-   rest, with a yellow underline that draws itself in once. */
-html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it { font-family: var(--sans); font-style: normal; font-weight: inherit; letter-spacing: inherit; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 92% / 100% 0.14em; padding-bottom: 0.04em; animation: it-draw 0.7s 0.15s ease both; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+   rest, at the same weight: no italics and no underline. */
+html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it { font-family: var(--sans); font-style: normal; font-weight: inherit; letter-spacing: inherit; background: none; }
 html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it:not(.it--inline) { display: table; }
-@keyframes it-draw { from { background-size: 0 0.14em; } }
-@media (prefers-reduced-motion: reduce) { html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it { animation: none; } }
 html:not(#z) :is(em, i, cite, q, blockquote):not([class]) { font-style: normal; }
 /* fewer words everywhere: a section note that is only a sentence (no link, no figure) is dropped */
 html:not(#z) .shead__note:not(:has(a, b, button)) { display: none; }
@@ -448,8 +446,6 @@ html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it:not(.it--inline)::before { conte
 html:not(#z) .hero3 .h1 { font-size: var(--fs-section); }
 html:not(#z) :is(.hm-studio__copy, .hm-ai__copy) .h2 .it, html:not(#z) .hero3 .h1 .it { display: inline; }
 html:not(#z) main .hero3 h1.h1:not(.sr) { font-size: var(--fs-title); }
-html:not(#z) :is(h1, h2, h3, .h1, .h2, .h3) .it { background-size: 100% 0.1em; background-position: 0 96%; }
-@keyframes it-draw { from { background-size: 0 0.1em; } }
 
 /* ---------- creators: filters in one clear bar, a count / sort / view row, and a table view ---------- */
 html:not(#z) .ct--bar { flex-wrap: wrap; gap: var(--space-8); padding: var(--space-10); border-radius: var(--r-card); }
@@ -509,3 +505,25 @@ html:not(#z) main .crumbs { min-height: 45px; padding-block: 0; display: flex; a
 html:not(#z) main :is(.cs2-top, .cr-top, .cr-prof, .th2-hero, .tp-hero, .ve2-hero, .mh-hero, .ag-mhero, .pr-hero, .cs2h, .cs-feat, .cai-hero, .ct-hero, .ct-mcn__head, .hc-hero, .ha-head, .phero, .ag3-hero) { padding-top: var(--page-top); margin-top: 0; }
 html:not(#z) main header.cs-sec { padding-top: 0; }
 html:not(#z) main :is(.eyebrow, .tp-kicker, .cs-meta, .ha-tags, .ag-mhero__flag) + :is(h1, .h1) { margin-top: var(--title-gap); }
+
+/* ---------- button states and the remaining looks (all shown on /design-system) ----------
+   The .is-* classes repeat the hover, pressed and focus looks so the reference page can show them side by side. */
+html:not(#z) .btn { transition: background var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+html:not(#z) .btn.is-hover { background: var(--btn-primary-hover); }
+html:not(#z) .btn:is(:active, .is-pressed) { background: var(--btn-primary-pressed); }
+html:not(#z) .btn--dark.is-hover { background: var(--btn-secondary-hover); }
+html:not(#z) .btn--dark:is(:active, .is-pressed) { background: var(--btn-secondary-pressed); }
+html:not(#z) .btn--ghost:is(:hover, .is-hover) { background: var(--surface-hover); box-shadow: inset 0 0 0 var(--bw-control) var(--text); }
+html:not(#z) .btn--ghost:is(:active, .is-pressed) { background: rgb(var(--ink-rgb) / 0.1); box-shadow: inset 0 0 0 var(--bw-control) var(--text); }
+html:not(#z) .btn--text { background: transparent; color: var(--text); padding: 0 var(--space-12); }
+html:not(#z) .btn--text:is(:hover, .is-hover) { background: var(--surface-hover); }
+html:not(#z) .btn--text:is(:active, .is-pressed) { background: rgb(var(--ink-rgb) / 0.1); }
+html:not(#z) .btn--danger { background: var(--fill-danger); color: var(--on-danger); }
+html:not(#z) .btn--danger:is(:hover, .is-hover, :active, .is-pressed) { background: var(--fill-danger-hover); }
+html:not(#z) .btn--icon { width: var(--h); padding: 0; flex: none; }
+html:not(#z) .btn:is(:focus-visible, .is-focus) { outline: var(--bw-focus) solid var(--focus-ring); outline-offset: 2px; }
+html:not(#z) .btn:is([disabled], [aria-disabled='true'], .is-disabled) { background: var(--fill-disabled); color: var(--text-disabled); box-shadow: none; opacity: 1; pointer-events: none; }
+html:not(#z) .btn.is-loading { pointer-events: none; }
+html:not(#z) .btn.is-loading::before { content: ''; width: 1em; height: 1em; flex: none; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: btn-spin 0.7s linear infinite; }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { html:not(#z) .btn.is-loading::before { animation-duration: 2s; } }

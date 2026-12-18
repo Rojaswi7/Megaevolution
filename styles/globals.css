@@ -1,7 +1,7 @@
 /* ============================================================
    MegaEvolution — design tokens and shared components
    Light mode: white + yellow, navy as ink and small accents (decided 28 Nov 2026).
-   Dark mode:  black + yellow (data-mode="dark" on <html>).
+   Dark mode:  navy + yellow (data-mode="dark" on <html>).
    Components use the semantic tokens only — never a raw colour.
    ============================================================ */
 /* Tokens live in styles/tokens.css (primitives + semantic). */
@@ -23,7 +23,7 @@ button, input, select, textarea { font: inherit; color: inherit; letter-spacing:
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 p, h1, h2, h3, h4, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; border-radius: var(--r-hair); }
+:focus-visible { outline: var(--bw-focus) solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-hair); }
 .on-dark :focus-visible, .slab :focus-visible, .ftr :focus-visible { outline-color: var(--accent-on-dark); }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
