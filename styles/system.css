@@ -12,7 +12,7 @@
    Boxes     card (hairline) · tint (grey) · panel (yellow band for the closing call to action)
    Radius    tile 14 · card 20 · panel 28
    Spacing   like Wise: one idea per section, sections --sec-gap apart (112px on desktop)
-   Palette   light: white + yellow, navy as ink · dark: navy + yellow (tokens in tokens.css)
+   Palette   light: white + yellow, navy as ink · dark: black + yellow (tokens in design-system/tokens.css)
    ===================================================================================== */
 
 /* ---------- type roles ---------- */
@@ -274,7 +274,7 @@ html:not(#z) .ws .pf-ring b { background: var(--surface); color: var(--ink); }
 html:not(#z) .ws :is(.wb2-band, .bw-head, .bo-head, .pf-hero)::after, html:not(#z) .ws :is(.wb2-band, .bw-head, .bo-head, .pf-hero)::before { display: none; }
 
 /* =====================================================================================
-   Theme, 28 Nov 2026: white + yellow (light) · navy + yellow (dark). Structure like Wise:
+   Theme, 28 Nov 2026: white + yellow (light) · black + yellow (dark). Structure like Wise:
    a light header and footer, one idea per section, the same generous gap between sections.
    ===================================================================================== */
 /* no frame: the page itself is white */

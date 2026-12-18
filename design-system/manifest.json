@@ -10,7 +10,7 @@
     "README.md": "How to use the system, for developers and for AI tools",
     "decisions.md": "Each decision and why"
   },
-  "tokens": 203,
+  "tokens": 205,
   "components": [
     {
       "id": "button",

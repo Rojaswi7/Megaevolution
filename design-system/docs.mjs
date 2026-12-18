@@ -143,9 +143,9 @@ export const COMPONENTS = [
     use: 'Checkbox: any number of options, or one agreement, inside a form. Radio: exactly one of two to four options. Switch: a setting that takes effect straight away.',
     avoid: 'A switch inside a form that needs a Save button (use a checkbox).',
     spec: [
-      ['Checkbox', '20px box, 6px corner, 1.5px --input-border outline; on: --accent fill with a 14px navy check'],
-      ['Radio', '20px circle, same outline; on: 6px --accent ring around a navy dot'],
-      ['Switch', '40 by 24px pill on --surface-sunken with a 16px knob; on: --accent rail, navy knob moved 16px, in --dur-base'],
+      ['Checkbox', '20px box, 6px corner, 1.5px --input-border outline; on: --accent fill with a 14px check in --on-accent'],
+      ['Radio', '20px circle, same outline; on: 6px --accent ring around a dot in --on-accent'],
+      ['Switch', '40 by 24px pill on --surface-sunken with a 16px knob; on: --accent rail, knob in --on-accent moved 16px, in --dur-base'],
       ['Label', '14px --text, 8px to the right; the whole label is clickable'],
       ['Hover', 'Outline turns to --text'],
       ['Focus', '2px --focus-ring outline around the box, 2px away'],
