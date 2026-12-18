@@ -94,7 +94,7 @@ export function HelpBrowser({ lang, articles, topics }: { lang: string; articles
           {topics.map((t) => <button key={t} aria-pressed={topic === t} onClick={() => { setTopic(t); track('filter_changed', { topic: t, source: 'help' }) }}>{t}<small>{articles.filter((a) => a.topic === t).length}</small></button>)}
         </div>
         <div>
-          <p className="small muted" aria-live="polite" style={{ marginBottom: 12 }}>{list.length} {list.length === 1 ? 'article' : 'articles'}{topic ? ` in ${topic}` : ''}{q.trim() ? ` for “${q.trim()}”` : ''}</p>
+          <p className="small muted" aria-live="polite" style={{ marginBottom: 'var(--space-12)' }}>{list.length} {list.length === 1 ? 'article' : 'articles'}{topic ? ` in ${topic}` : ''}{q.trim() ? ` for “${q.trim()}”` : ''}</p>
           {list.length ? (
             <div className="ct-arts">
               {list.map((a) => (

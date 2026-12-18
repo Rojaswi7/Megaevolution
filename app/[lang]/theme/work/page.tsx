@@ -45,7 +45,7 @@ export default async function WorkPage({ params }: P) {
           <h1 className="wk-title">Campaign orders</h1>
         </div>
         <div className="wk-head__act">
-          <TLink lang={lang} to="/theme" cta="work_to_theme">All tokens</TLink>
+          <TLink lang={lang} to="/design-system" cta="work_to_ds">Design system</TLink>
           <button className="btn btn--dark btn--sm"><Icon name="download" size={14} />Export</button>
           <button className="btn btn--sm"><Icon name="plus" size={14} />New order</button>
         </div>

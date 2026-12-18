@@ -34,8 +34,8 @@ export function InquiryForm({ source = 'agency', market }: { source?: string; ma
   const [done, setDone] = useState(false)
   if (done) {
     return (
-      <div className="form-ok" role="status" style={{ display: 'grid', gap: 6 }}>
-        <strong style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Icon name="check" />Thanks — your request is in.</strong>
+      <div className="form-ok" role="status" style={{ display: 'grid', gap: 'var(--space-6)' }}>
+        <strong style={{ display: 'flex', gap: 'var(--space-8)', alignItems: 'center' }}><Icon name="check" />Thanks — your request is in.</strong>
         <span>A campaign manager replies within one business day with two or three options and rough costs. Nothing is charged, and you don’t need a brief.</span>
       </div>
     )

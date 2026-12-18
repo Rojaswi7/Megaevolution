@@ -1,0 +1,79 @@
+/* =====================================================================================
+   Current site only — NOT part of the design system.
+   Values and old names that today's page stylesheets still read. They belong to the
+   current page layouts and go away with them. New work reads design-system/tokens.css.
+   ===================================================================================== */
+:root {
+  /* old raw scales, still read by a few page stylesheets */
+  --p-space-1: 4px; --p-space-2: 8px; --p-space-3: 12px; --p-space-4: 16px; --p-space-5: 20px; --p-space-6: 24px;
+  --p-space-8: 32px; --p-space-10: 40px; --p-space-14: 56px; --p-space-20: 80px; --p-space-28: 112px; --p-space-36: 144px;
+  --p-text-11: 11px; --p-text-13: 13px; --p-text-14: 14px; --p-text-15: 15px; --p-text-16: 16px; --p-text-18: 18px; --p-text-20: 20px;
+  --p-text-26: 26px; --p-text-34: 34px; --p-text-40: 40px; --p-text-48: 48px; --p-text-60: 60px; --p-text-64: 64px;
+  --p-radius-6: 6px; --p-radius-10: 10px; --p-radius-14: 14px; --p-radius-16: 16px; --p-radius-20: 20px; --p-radius-28: 28px; --p-radius-pill: 999px;
+
+  --serif: var(--font-serif), 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --hdr: 68px;                      /* height of the current header */
+  --page-top: var(--space-8);       /* breadcrumbs to the page header */
+  --title-gap: var(--space-12);     /* small label to the title under it */
+
+  --white-rgb: 255 255 255;
+  --black-rgb: 0 0 0;
+  --navy-rgb: 14 13 57;
+}
+
+/* flat tones for media placeholders */
+:root,
+[data-mode='light'] {
+  --t0: var(--p-navy-900); --t0i: var(--p-yellow-500);
+  --t1: var(--p-yellow-500); --t1i: var(--p-navy-900);
+  --t2: var(--p-grey-50); --t2i: var(--text);
+  --t3: var(--p-grey-100); --t3i: var(--text);
+  --t4: var(--p-white); --t4i: var(--text);
+  --t5: var(--p-navy-800); --t5i: var(--p-white);
+  --t6: var(--p-grey-200); --t6i: var(--text);
+  --t7: var(--p-yellow-100); --t7i: var(--p-navy-900);
+}
+[data-mode='dark'] {
+  --t0: var(--p-navy-700); --t0i: var(--p-yellow-500);
+  --t1i: var(--p-navy-900);
+  --t2: var(--p-navy-800); --t3: var(--p-navy-700); --t4: var(--p-navy-850); --t5: var(--p-navy-650); --t6: var(--p-navy-600);
+  --t7: var(--p-yellow-900); --t7i: var(--p-white);
+}
+
+/* old names: each one points at a design system token */
+:root,
+[data-mode] {
+  --navy: var(--p-navy-900);
+  --yellow: var(--p-yellow-500);
+  --lime: var(--accent);
+  --page: var(--bg);
+  --grey: var(--surface-raised);
+  --surface-2: var(--surface-raised);
+  --dark: var(--highlight-bg);
+  --dark-2: var(--highlight-bg-2);
+  --inner: var(--highlight-bg-2);
+  --ink: var(--text);
+  --ink-2: var(--text-muted);
+  --ink-3: var(--text-subtle);
+  --line: var(--border);
+  --line-strong: var(--border-strong);
+  --accent-ink: var(--on-accent);
+  --accent-press: var(--accent-hover);
+  --on-dark: #ffffff;
+  --on-dark-2: rgba(255, 255, 255, 0.74);
+  --on-dark-line: rgba(255, 255, 255, 0.16);
+  --accent-on-dark: var(--accent);
+  --fs-h1: var(--fs-title);
+  --fs-h2: var(--fs-section);
+  --fs-h3l: var(--fs-card-lg);
+  --fs-h3: var(--fs-card);
+  --fs-h4: var(--fs-card);
+  --fs-k: var(--fs-label);
+  --r-tile: var(--r-box);
+  --r-card: var(--r-box);
+  --r-panel: var(--r-box);
+  --r-s: var(--r-control);
+  --r-m: var(--r-box);
+  --r-l: var(--r-box);
+  --r-xl: var(--r-box);
+}

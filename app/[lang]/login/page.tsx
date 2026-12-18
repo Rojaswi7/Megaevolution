@@ -19,7 +19,7 @@ export default async function LoginPage({ params }: P) {
       <section className="ct-auth__form">
         <div>
           <p className="eyebrow">Welcome back <RoadmapTag status="dev" /></p>
-          <h1 style={{ marginTop: 14 }}>Log in<span className="it">to your workspace.</span></h1>
+          <h1 style={{ marginTop: 'var(--space-14)' }}>Log in<span className="it">to your workspace.</span></h1>
         </div>
         <LoginForm lang={lang} />
       </section>

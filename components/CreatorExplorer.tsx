@@ -305,7 +305,7 @@ export default function CreatorExplorer({ lang, creators, initial = {}, pageSize
         <div className="cx__empty card card--pad">
           <h3 className="h3">No creators match all of that.</h3>
           <p className="muted">Clear a filter, or let us shortlist.</p>
-          <div className="row" style={{ justifyContent: 'center', marginTop: 8 }}>
+          <div className="row" style={{ justifyContent: 'center', marginTop: 'var(--space-8)' }}>
             <button className="btn btn--ghost" onClick={reset}>Clear filters</button>
             <Link className="btn" href={href(lang, '/about-agency#inquiry')} data-cta="search_empty_agency">Explore your campaign options<Arrow /></Link>
           </div>

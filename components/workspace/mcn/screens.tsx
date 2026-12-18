@@ -323,7 +323,7 @@ export function McnBuilder({ lang, mcn, roster }: { lang: string; mcn: Mcn; rost
           <div className={`wb-prev wb-prev--${tpl} mc2-prev mc2-prev--${device}`} aria-label="Live preview">
             <div className="wb-prev__bar"><i /><i /><i /><span>megaevolution.io/mcn/{mcn.slug}</span></div>
             <div className="wb-prev__page">
-              {blocks.length === 0 ? <p className="mc2-muted" style={{ padding: 30, textAlign: 'center' }}>Add a section to start your page.</p> : null}
+              {blocks.length === 0 ? <p className="mc2-muted" style={{ padding: 'var(--space-32)', textAlign: 'center' }}>Add a section to start your page.</p> : null}
               {blocks.map((k) => (
                 <section key={k} className={`wb-b wb-b--${k}`}>
                   {k === 'hero' && <><span className="wb-logo">{mcn.initials}</span><h3>{mcn.name}</h3><p>{mcn.tagline}</p><span className="wb-fakebtn">Work with us</span></>}

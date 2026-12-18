@@ -74,7 +74,7 @@ export default async function ForCreators({ params }: P) {
             <div className="ct-win__body ct-rank">
               <div className="ct-rank__top"><b>#14</b><span className="muted small">of 212 beauty creators in Vietnam (sample)</span></div>
               {RANK.map(([l, v]) => <div className="ct-rank__bar" key={l}><span>{l}</span><i style={{ ['--w' as any]: `${v}%` }} /><em>{v}</em></div>)}
-              <p className="wnote" style={{ display: 'flex', gap: 10, padding: '12px 14px', borderRadius: 12, background: 'var(--surface-2)', fontSize: 13.5 }}><Icon name="sparkle" size={15} />Your rate is above similar creators. Adding a bundle package would lift “Rate vs. similar”.</p>
+              <p className="wnote" style={{ display: 'flex', gap: 'var(--space-10)', padding: 'var(--space-12) var(--space-14)', borderRadius: 'var(--r-control)', background: 'var(--surface-2)', fontSize: 13.5 }}><Icon name="sparkle" size={15} />Your rate is above similar creators. Adding a bundle package would lift “Rate vs. similar”.</p>
             </div>
           </div>
         </div>

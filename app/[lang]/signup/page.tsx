@@ -23,19 +23,19 @@ export default async function SignupPage({ params }: P) {
       <section className="ct-auth__form">
         <div>
           <p className="eyebrow">Free account <RoadmapTag status="dev" /></p>
-          <h1 style={{ marginTop: 14 }}>Sign up<span className="it">in under a minute.</span></h1>
+          <h1 style={{ marginTop: 'var(--space-14)' }}>Sign up<span className="it">in under a minute.</span></h1>
         </div>
         <SignupForm lang={lang} />
       </section>
       <section className="slab ct-auth__side">
         <p className="eyebrow">What you get</p>
         <h2>Free to start. Pay when you order.</h2>
-        <ul className="ticks" style={{ marginTop: 6 }}>{GET.map((g) => <li key={g}><Icon name="check" size={16} />{g}</li>)}</ul>
-        <div className="row" style={{ gap: '18px 36px', marginTop: 18 }}>
+        <ul className="ticks" style={{ marginTop: 'var(--space-6)' }}>{GET.map((g) => <li key={g}><Icon name="check" size={16} />{g}</li>)}</ul>
+        <div className="row" style={{ gap: '18px 36px', marginTop: 'var(--space-20)' }}>
           <div className="stat"><b>{PROOF.creators}</b><span>creators worked with</span></div>
           <div className="stat"><b>{PROOF.views}</b><span>views</span></div>
         </div>
-        <p className="muted small" style={{ marginTop: 10 }}>Mockup: signs you in as the dummy account. Nothing is sent.</p>
+        <p className="muted small" style={{ marginTop: 'var(--space-10)' }}>Mockup: signs you in as the dummy account. Nothing is sent.</p>
       </section>
     </div>
   )

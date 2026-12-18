@@ -51,7 +51,7 @@ export default async function BlogPost({ params }: P) {
                 <h2 className="h3">Planning a campaign in {market.short}?</h2>
                 <p>See {market.adjective} creators and rates, or ask our manager.</p>
                 <Cta lang={lang} to={`/creators/${market.slug}`} cta="blog_post_search_country">Search creators in {market.short}</Cta>
-                <Link className="tlink" style={{ color: '#fff' }} href={href(lang, '/about-agency#inquiry')} data-cta="blog_post_talk_manager" prefetch={false}>Talk to our {market.short} manager</Link>
+                <Link className="tlink" style={{ color: 'var(--p-white)' }} href={href(lang, '/about-agency#inquiry')} data-cta="blog_post_talk_manager" prefetch={false}>Talk to our {market.short} manager</Link>
               </>
             ) : (
               <>
