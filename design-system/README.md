@@ -2,7 +2,7 @@
 
 This folder is the whole design system. It does not know about any page. Page layouts are built from it and can change; the system stays.
 
-Light mode is white + yellow with navy as the ink. Dark mode is navy + yellow.
+Light mode is white + yellow with navy as the ink. Dark mode is black + yellow.
 
 ## Files
 

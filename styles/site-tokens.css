@@ -34,9 +34,9 @@
   --t7: var(--p-yellow-100); --t7i: var(--p-navy-900);
 }
 [data-mode='dark'] {
-  --t0: var(--p-navy-700); --t0i: var(--p-yellow-500);
-  --t1i: var(--p-navy-900);
-  --t2: var(--p-navy-800); --t3: var(--p-navy-700); --t4: var(--p-navy-850); --t5: var(--p-navy-650); --t6: var(--p-navy-600);
+  --t0: var(--p-ink-800); --t0i: var(--p-yellow-500);
+  --t1i: var(--p-ink-950);
+  --t2: var(--p-ink-900); --t3: var(--p-ink-800); --t4: var(--p-ink-950); --t5: var(--p-ink-700); --t6: var(--p-ink-600);
   --t7: var(--p-yellow-900); --t7i: var(--p-white);
 }
 

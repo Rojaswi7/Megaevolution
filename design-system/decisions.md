@@ -5,7 +5,7 @@
 | The design system is two files that name no page | Page layouts will be rebuilt one by one. The system has to survive that unchanged |
 | Every component class starts with `ds-` | Old and new pages can sit side by side while layouts are replaced |
 | Light mode is white + yellow with navy as the ink | Agreed by the team; yellow replaced lime after the accent survey of 28 Nov 2026 |
-| Dark mode is navy + yellow, not black + yellow | Agreed in the theme brief; navy keeps the brand colour present in dark mode |
+| Dark mode is black + yellow | Decided by the product owner on 18 Dec 2026. The theme brief had listed navy + yellow; black + yellow was the other option and is the one in use |
 | Brand yellow `#ffd12e`, brand navy `#0e0d39` | Taken from the website revamp |
 | Yellow is never text on a light background | It measures 1.5:1 on white. `--accent-text` (`#8a6500`) measures 5.3:1 |
 | The default button is yellow with navy text | It is the revamp's main action; navy on yellow measures 12.7:1 |

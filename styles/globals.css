@@ -1,7 +1,7 @@
 /* ============================================================
    MegaEvolution — design tokens and shared components
    Light mode: white + yellow, navy as ink and small accents (decided 28 Nov 2026).
-   Dark mode:  navy + yellow (data-mode="dark" on <html>).
+   Dark mode:  black + yellow (data-mode="dark" on <html>).
    Components use the semantic tokens only — never a raw colour.
    ============================================================ */
 /* Tokens live in styles/tokens.css (primitives + semantic). */

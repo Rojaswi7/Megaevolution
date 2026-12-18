@@ -142,6 +142,7 @@ export default async function DesignSystemFoundations({ params }: P) {
           <Palette name="Yellow" prefix="--p-yellow-" />
           <Palette name="Navy" prefix="--p-navy-" />
           <Palette name="Grey" prefix="--p-grey-" />
+          <Palette name="Ink (dark mode)" prefix="--p-ink-" />
           <Palette name="Green" prefix="--p-green-" />
           <Palette name="Amber" prefix="--p-amber-" />
           <Palette name="Red" prefix="--p-red-" />

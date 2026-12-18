@@ -54,7 +54,7 @@
 .ds-btn--danger { background: var(--fill-danger); color: var(--on-danger); }
 .ds-btn--danger:is(:hover, .is-hover, :active, .is-pressed) { background: var(--fill-danger-hover); }
 .ds-btn--white { background: var(--p-white); color: var(--p-navy-900); }
-.ds-btn--white:is(:hover, .is-hover, :active, .is-pressed) { background: var(--p-navy-200); }
+.ds-btn--white:is(:hover, .is-hover, :active, .is-pressed) { background: var(--p-grey-200); }
 .ds-btn:is(:focus-visible, .is-focus) { outline: var(--bw-focus) solid var(--focus-ring); outline-offset: 2px; }
 .ds-btn:is(:disabled, [aria-disabled='true'], .is-disabled) { background: var(--fill-disabled); color: var(--text-disabled); box-shadow: none; cursor: not-allowed; pointer-events: none; }
 .ds-btn.is-loading { pointer-events: none; }

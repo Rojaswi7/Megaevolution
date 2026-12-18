@@ -8,7 +8,7 @@
    Layer 2  semantic     what a value is for; these change with the mode
 
    Screens and components use semantic tokens only.
-   Modes      light is the default; dark is data-mode="dark" on <html> or any element
+   Modes      light (white + yellow, navy ink) is the default; dark (black + yellow) is data-mode="dark" on <html> or any element
    Density    comfortable is the default; compact is data-density="compact"
    After editing run: node scripts/build-tokens-json.mjs   (rebuilds tokens.json)
    ===================================================================================== */
@@ -23,20 +23,23 @@
   --p-yellow-700: #dcb100;
   --p-yellow-800: #8a6500;
   --p-yellow-900: #3a3000;
-  /* navy: the ink in light mode, the surfaces in dark mode */
-  --p-navy-950: #08082b;
+  /* navy: the ink in light mode */
   --p-navy-900: #0e0d39; /* the brand navy */
-  --p-navy-850: #151447;
   --p-navy-800: #1b1a50;
   --p-navy-700: #282768;
-  --p-navy-650: #34337a;
   --p-navy-600: #45446b;
   --p-navy-500: #5f5e7e;
-  --p-navy-300: #a9a8c8;
-  --p-navy-200: #cbcae0;
   /* neutrals */
   --p-white: #ffffff;
   --p-black: #000000;
+  /* ink: the surfaces and greys of dark mode */
+  --p-ink-950: #0e0e10;
+  --p-ink-900: #1b1b1f;
+  --p-ink-800: #27272c;
+  --p-ink-700: #32323a;
+  --p-ink-600: #3a3a42;
+  --p-ink-300: #a3a3ad;
+  --p-ink-200: #c4c4cc;
   --p-grey-50: #f4f5f9;
   --p-grey-100: #e9eaf1;
   --p-grey-200: #dfe1ea;
@@ -133,30 +136,30 @@
   color-scheme: light;
 }
 
-/* ---------- layer 2: colour roles, dark mode (navy + yellow) ---------- */
+/* ---------- layer 2: colour roles, dark mode (black + yellow) ---------- */
 [data-mode='dark'] {
-  --bg: var(--p-navy-900);
-  --surface: var(--p-navy-850);
-  --surface-raised: var(--p-navy-800);
-  --surface-sunken: var(--p-navy-950);
-  --surface-hover: rgb(255 255 255 / 0.07);
+  --bg: var(--p-black);
+  --surface: var(--p-ink-950);
+  --surface-raised: var(--p-ink-900);
+  --surface-sunken: var(--p-black);
+  --surface-hover: rgb(255 255 255 / 0.08);
   --surface-selected: rgb(255 209 46 / 0.16);
   --surface-inverse: var(--p-white);
-  --highlight-bg: var(--p-navy-700);
-  --highlight-bg-2: var(--p-navy-650);
-  --scrim: rgb(0 0 0 / 0.6);
+  --highlight-bg: var(--p-ink-800);
+  --highlight-bg-2: var(--p-ink-700);
+  --scrim: rgb(0 0 0 / 0.7);
 
   --text: var(--p-white);
-  --text-muted: var(--p-navy-200);
-  --text-subtle: var(--p-navy-300);
-  --text-placeholder: var(--p-navy-300);
+  --text-muted: var(--p-ink-200);
+  --text-subtle: var(--p-ink-300);
+  --text-placeholder: var(--p-ink-300);
   --text-disabled: rgb(255 255 255 / 0.4);
   --text-link: var(--p-white);
-  --text-on-inverse: var(--p-navy-900);
+  --text-on-inverse: var(--p-ink-950);
 
   --accent-hover: var(--p-yellow-400);
   --accent-soft: rgb(255 209 46 / 0.16);
-  --on-accent: var(--p-navy-900);
+  --on-accent: var(--p-ink-950);
   --accent-text: var(--p-yellow-500);
 
   --border: rgb(255 255 255 / 0.14);
@@ -167,14 +170,14 @@
 
   --btn-primary-pressed: var(--p-yellow-600);
   --btn-secondary-bg: var(--p-white);
-  --btn-secondary-text: var(--p-navy-900);
-  --btn-secondary-hover: var(--p-navy-200);
-  --btn-secondary-pressed: var(--p-navy-300);
+  --btn-secondary-text: var(--p-ink-950);
+  --btn-secondary-hover: var(--p-ink-200);
+  --btn-secondary-pressed: var(--p-ink-300);
   --fill-danger: var(--p-red-300);
   --fill-danger-hover: var(--p-red-200);
-  --on-danger: var(--p-navy-900);
-  --fill-disabled: var(--p-navy-800);
-  --input-bg: var(--p-navy-950);
+  --on-danger: var(--p-ink-950);
+  --fill-disabled: var(--p-ink-800);
+  --input-bg: var(--p-ink-950);
   --input-border: rgb(255 255 255 / 0.45);
 
   --shadow-card: var(--p-shadow-1-dark);
@@ -186,7 +189,7 @@
   --warn: var(--p-amber-300);     --warn-bg: var(--p-amber-950);     --warn-ink: var(--p-amber-200);
   --bad: var(--p-red-300);        --bad-bg: var(--p-red-950);        --bad-ink: var(--p-red-200);
   --info: var(--p-violet-200);    --info-bg: var(--p-violet-950);    --info-ink: var(--p-violet-200);
-  --neutral: var(--p-navy-300);   --neutral-bg: var(--p-navy-800);   --neutral-ink: var(--p-navy-200);
+  --neutral: var(--p-ink-300);    --neutral-bg: var(--p-ink-900);    --neutral-ink: var(--p-ink-200);
 
   --ink-rgb: 255 255 255;
   --shadow-rgb: 0 0 0;
