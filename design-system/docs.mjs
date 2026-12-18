@@ -85,7 +85,7 @@ export const COMPONENTS = [
       ['Height', '--ctl-h: 44px, or 36px in compact density'],
       ['Padding', '14px sides; 40px on the left with a leading icon'],
       ['Corner', '--r-control, 10px'],
-      ['Fill and outline', '--input-bg with a 1px --input-border outline (3.6:1 light, 4.4:1 dark)'],
+      ['Fill and outline', '--input-bg with a 1px --input-border outline (3.6:1 light, 4.5:1 dark)'],
       ['Text', '14px --input-text; placeholder --text-placeholder'],
       ['Help text', '12px --text-subtle, 6px below the field'],
       ['Hover', 'Outline turns to --text'],
